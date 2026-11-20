@@ -115,22 +115,22 @@ class ProjectDrawerUiTest {
         show(vm, drawerOpen = true)
 
         compose.onNodeWithTag("drawer-new-project").performClick()
-        compose.onNodeWithTag("project-name-field").performTextReplacement("Mika 研发")
+        compose.onNodeWithTag("project-name-field").performTextReplacement("LxGameQA 研发")
         compose.onNodeWithTag("confirm-create-project").performClick()
         compose.waitForIdle()
 
         val created = projects.projects.value.single()
-        assertEquals("Mika 研发", created.name)
+        assertEquals("LxGameQA 研发", created.name)
         assertEquals(created.id, vm.ui.value.projectId)
-        compose.onNodeWithTag("chat-project-pill").assertTextContains("Mika 研发")
+        compose.onNodeWithTag("chat-project-pill").assertTextContains("LxGameQA 研发")
 
         compose.onNodeWithContentDescription("菜单").performClick()
-        compose.onNode(hasTestTag("project-header") and hasText("Mika 研发")).assertExists()
+        compose.onNode(hasTestTag("project-header") and hasText("LxGameQA 研发")).assertExists()
         compose.onNode(hasTestTag("project-new-chat") and hasAnyAncestor(hasTestTag("drawer"))).performClick()
         compose.waitForIdle()
 
         assertEquals(created.id, vm.ui.value.projectId)
-        compose.onNodeWithTag("chat-project-pill").assertTextContains("Mika 研发")
+        compose.onNodeWithTag("chat-project-pill").assertTextContains("LxGameQA 研发")
     }
 
     @Test fun collapseRenameAndDeleteProjectRemoveMembersOnly() {

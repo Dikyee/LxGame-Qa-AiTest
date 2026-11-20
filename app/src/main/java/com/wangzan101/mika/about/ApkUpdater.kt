@@ -35,6 +35,7 @@ class ApkUpdater(
     private val net: NetProxy = NetProxy.shared,
     /** 当前的镜像设置;下载开始时取一次,下载途中改开关或顺序不影响这一次。 */
     private val mirrorSettings: () -> MirrorSettings = { MirrorSettings.OFF },
+    private val updatesEnabled: Boolean = true,
 ) {
     private val manager = context.getSystemService(DownloadManager::class.java)
     private val prefs = context.getSharedPreferences("apk-update", Context.MODE_PRIVATE)
@@ -46,7 +47,7 @@ class ApkUpdater(
 
     @Synchronized
     fun state(release: ReleaseInfo): ApkDownloadState =
-        if (prefs.getString("url", null) != release.apkUrl) ApkDownloadState() else recorded()
+        if (!updatesEnabled || prefs.getString("url", null) != release.apkUrl) ApkDownloadState() else recorded()
 
     /** 记下的那个下载任务现在的状态;系统里查不到这个任务算失败。 */
     private fun recorded(): ApkDownloadState {
@@ -70,6 +71,7 @@ class ApkUpdater(
     @Synchronized
     /** 自动下载传入当前 Wi-Fi，手动下载沿用系统默认网络。 */
     fun download(release: ReleaseInfo, wifi: Network? = null) {
+        check(updatesEnabled) { "Application updates are disabled for this distribution" }
         val official = requireNotNull(release.apkUrl)
         ApkIntegrity.requireOfficialUrl(official)
         val settings = mirrorSettings()
@@ -97,7 +99,7 @@ class ApkUpdater(
         }
         val url = official
         val request = DownloadManager.Request(Uri.parse(url))
-            .setTitle("Mika ${release.version}")
+            .setTitle("LxGameQA ${release.version}")
             .setMimeType("application/vnd.android.package-archive")
             // 只在下载中显示通知:完成后的通知一点就会绕过下面的校验直接打开安装包,所以不留。
             .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE)
@@ -135,6 +137,7 @@ class ApkUpdater(
      */
     @Synchronized
     fun installIntent(release: ReleaseInfo): Intent {
+        check(updatesEnabled) { "Application updates are disabled for this distribution" }
         check(state(release).phase == DownloadPhase.Ready)
         ApkIntegrity.requireOfficialUrl(requireNotNull(release.apkUrl))
         val target = requireNotNull(file)

@@ -969,7 +969,9 @@ class AgentLoopTest {
         // 两种读屏交替,避免触发重复操作保护
         val script = (1..59).map { tools(call(if (it % 2 == 1) "phone_observe" else "phone_list_elements")) } + finish()
         val m = FakeModel(*script.toTypedArray(), contextTokens = 32_000)
-        val l = AgentLoop(m, toolDispatcher(screen), "BASE", 60)
+        // Start with a real read rather than spending the first scripted step opening tools.
+        val dispatcher = toolDispatcher(screen).also { it.expand("phone") }
+        val l = AgentLoop(m, dispatcher, "BASE", 60)
         com.wangzan101.mika.core.testing.assertAnswered(DONE, l.run("长任务"))
         assertEquals(60, m.requests.size)
         val observation = m.requests[1][2].results().single().content

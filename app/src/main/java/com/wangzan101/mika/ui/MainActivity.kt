@@ -232,10 +232,12 @@ class MainActivity : ComponentActivity() {
         monitor.start()
         // 每次打开都悄悄查一次新版本(两分钟内连着打开的只查一次),失败不吭声
         val app = application as MikaApp
-        val check = app.updates.autoCheckInBackground()
-        updateWatch = lifecycleScope.launch {
-            check.join()
-            app.automaticUpdates.watch(app.updates.state)
+        if (BuildConfig.UPSTREAM_UPDATES_ENABLED) {
+            val check = app.updates.autoCheckInBackground()
+            updateWatch = lifecycleScope.launch {
+                check.join()
+                app.automaticUpdates.watch(app.updates.state)
+            }
         }
         // 电脑连接开着、服务却不在(被系统停过、从后台没能起来):界面在前台时补起来
         (application as MikaApp).mcp.ensureRunning()
@@ -646,6 +648,7 @@ private fun MikaRoot(
                 onOpenPersonas = if (personasOn) ({ nav.push(Route.Persona) }) else null,
                 autonomous = autonomous, onAutonomous = app.approvalControl::setAutonomous,
                 updateVersion = updateState.update?.version, onOpenAbout = { nav.push(Route.About) },
+                onOpenLicense = { nav.push(Route.License) },
                 mcpServers = app.mcpServers,
                 openPhoneOps = openPhoneOps, onPhoneOpsOpened = { openPhoneOps = false })
         }

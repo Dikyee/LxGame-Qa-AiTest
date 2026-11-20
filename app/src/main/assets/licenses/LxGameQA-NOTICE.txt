@@ -1,0 +1,18 @@
+LxGameQA
+
+This application is a modified distribution of Mika, licensed under Apache-2.0.
+Original project: https://github.com/wangzan101/Mika
+Original source commit: 55f9d837e23c8aa8f0daf6d08228d0c7eb08db8d
+
+Original NOTICE:
+Mika
+Copyright 2026 wangzan101
+
+Modifications dated 2026-11-20:
+- Changed user-facing application branding to LxGameQA.
+- Replaced icons with the user-supplied Conscience Studio artwork.
+- Replaced the settings About entry with an independent license entry.
+- Disabled upstream application update checking, download and installation.
+
+The original package identifier, internal protocols, tool names, storage paths,
+LICENSE, NOTICE and third-party copyright notices are retained.

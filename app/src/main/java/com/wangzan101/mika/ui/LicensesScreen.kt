@@ -92,6 +92,10 @@ fun LicensesScreen(onBack: () -> Unit) {
             .getOrDefault(emptyList())
     }
     val thirdParty = Licenses.ENTRIES.filter { it.name != "Mika" } + runtime
+    // Preserve the original project's attribution in this branded distribution.
+    val noticeText = remember {
+        context.assets.open("licenses/LxGameQA-NOTICE.txt").use { it.readBytes().decodeToString() }
+    }
     SubPage(AboutCopy.LICENSE_TITLE, onBack) {
         if (licenseText.isNotEmpty()) {
             MikaCard(Modifier.padding(bottom = 12.dp).testTag("license-text")) {
@@ -101,6 +105,10 @@ fun LicensesScreen(onBack: () -> Unit) {
                     color = MikaTheme.colors.ink2,
                 )
             }
+        }
+        MikaCard(Modifier.padding(bottom = 12.dp).testTag("license-notice")) {
+            Text(noticeText.trimEnd(), Modifier.padding(16.dp),
+                style = MikaType.Hint, color = MikaTheme.colors.ink2)
         }
         GroupLabel(stringResource(R.string.licenses_third_party, thirdParty.size))
         GroupCard {

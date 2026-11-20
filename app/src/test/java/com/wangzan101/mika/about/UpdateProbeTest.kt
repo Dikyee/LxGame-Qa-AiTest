@@ -64,7 +64,7 @@ class UpdateProbeTest {
     @Test fun readsReleaseFromGitHubApi() = runTest {
         server.dispatcher = dispatcher {
             MockResponse().setBody(
-                """{"tag_name":"v0.3.0","name":"Mika 0.3.0","body":"- 新东西","published_at":"2026-11-01T00:00:00Z",
+                """{"tag_name":"v0.3.0","name":"LxGameQA 0.3.0","body":"- 新东西","published_at":"2026-11-01T00:00:00Z",
                    "html_url":"https://github.com/wangzan101/Mika/releases/tag/v0.3.0",
                    "assets":[{"name":"Mika-v0.3.0.apk","browser_download_url":"https://github.com/wangzan101/Mika/releases/download/v0.3.0/Mika-v0.3.0.apk","size":123,"digest":"$digest"}]}""",
             )

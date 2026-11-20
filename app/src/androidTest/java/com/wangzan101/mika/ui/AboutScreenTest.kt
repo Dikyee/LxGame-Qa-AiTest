@@ -38,7 +38,7 @@ class AboutScreenTest {
     @get:Rule val compose = createComposeRule()
 
     private val r020 = ReleaseInfo(
-        "0.2.0", "Mika 0.2.0", "### 新增\n- 附件面板", "2026-11-05",
+        "0.2.0", "LxGameQA 0.2.0", "### 新增\n- 附件面板", "2026-11-05",
         "https://github.com/wangzan101/Mika/releases/tag/v0.2.0", "https://github.com/x/mika-0.2.0.apk",
     )
 
@@ -49,9 +49,9 @@ class AboutScreenTest {
         var licenses = 0
     }
 
-    private val sampleDiagnostics = "Mika 诊断信息 / Mika diagnostics\n\n[App]\nversion: 0.1.0 (build abc1234)\n"
+    private val sampleDiagnostics = "LxGameQA 诊断信息 / LxGameQA diagnostics\n\n[App]\nversion: 0.1.0 (build abc1234)\n"
 
-    private fun about(update: UpdateState = UpdateState()): Calls {
+    private fun about(update: UpdateState = UpdateState(), updatesEnabled: Boolean = true): Calls {
         val calls = Calls()
         compose.setContent {
             MikaTheme {
@@ -60,6 +60,7 @@ class AboutScreenTest {
                     onCheck = { calls.checks++ }, onOpenUrl = { calls.urls += it },
                     onSaveQr = { calls.saves++; true }, onOpenLicense = { calls.licenses++ }, onBack = {},
                     diagnostics = { sampleDiagnostics },
+                    updatesEnabled = updatesEnabled,
                 )
             }
         }
@@ -72,9 +73,20 @@ class AboutScreenTest {
     }
 
     @Test
+    fun brandedDistributionHidesUpdateControlsEvenWithCachedRelease() {
+        val calls = about(UpdateState(latest = r020, update = r020), updatesEnabled = false)
+        compose.onNodeWithText("LxGameQA").assertIsDisplayed()
+        compose.onAllNodesWithText("检查更新").assertCountEquals(0)
+        compose.onAllNodesWithText("更新记录").assertCountEquals(0)
+        compose.onAllNodesWithTag("auto-update-switch").assertCountEquals(0)
+        compose.onAllNodesWithTag("mirror-download-switch").assertCountEquals(0)
+        assertEquals(0, calls.checks)
+    }
+
+    @Test
     fun showsHeroRowsNoteAndFooter() {
         about()
-        compose.onNodeWithText("Mika").assertIsDisplayed()
+        compose.onNodeWithText("LxGameQA").assertIsDisplayed()
         compose.onNodeWithText(AboutCopy.TAGLINE).assertIsDisplayed()
         compose.onNodeWithText("版本 0.1.0").assertIsDisplayed()
         compose.onNodeWithText("Beta").assertIsDisplayed()
@@ -302,9 +314,9 @@ class AboutScreenTest {
         compose.onAllNodesWithTag("update-dot", useUnmergedTree = true).assertCountEquals(0)
     }
 
-    /** 设置首页「关于 Mika」一行:有新版写「x 可更新」带红点。 */
+    /** The branded settings page keeps the license entry and hides cached update badges. */
     @Test
-    fun settingsAboutRowShowsUpdate() {
+    fun settingsLicenseRowHidesCachedUpdate() {
         compose.setContent {
             MikaTheme {
                 SettingsContent(
@@ -314,8 +326,10 @@ class AboutScreenTest {
                 )
             }
         }
-        scrollTo("0.2.0 可更新")
-        compose.onNodeWithText("0.2.0 可更新").assertIsDisplayed()
-        compose.onNodeWithTag("update-dot", useUnmergedTree = true).assertExists()
+        scrollTo("Apache-2.0 开源许可")
+        compose.onNodeWithText("Apache-2.0 开源许可").assertIsDisplayed()
+        compose.onNodeWithText("关于 LxGameQA").assertDoesNotExist()
+        compose.onNodeWithText("0.2.0 可更新").assertDoesNotExist()
+        compose.onAllNodesWithTag("update-dot", useUnmergedTree = true).assertCountEquals(0)
     }
 }

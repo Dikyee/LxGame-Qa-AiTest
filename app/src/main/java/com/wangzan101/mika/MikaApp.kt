@@ -369,13 +369,18 @@ class MikaApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
     val updates: com.wangzan101.mika.about.UpdateChecker by lazy {
         com.wangzan101.mika.about.UpdateChecker(java.io.File(filesDir, "update-v1.json"), BuildConfig.VERSION_NAME,
             mirrorSettings = updateMirrors::snapshot,
-            deviceAbis = android.os.Build.SUPPORTED_ABIS.toList())
+            deviceAbis = android.os.Build.SUPPORTED_ABIS.toList(),
+            updatesEnabled = BuildConfig.UPSTREAM_UPDATES_ENABLED)
     }
 
     internal val apkUpdater by lazy {
-        com.wangzan101.mika.about.ApkUpdater(this, mirrorSettings = updateMirrors::snapshot)
+        com.wangzan101.mika.about.ApkUpdater(this, mirrorSettings = updateMirrors::snapshot,
+            updatesEnabled = BuildConfig.UPSTREAM_UPDATES_ENABLED)
     }
-    internal val automaticUpdates by lazy { com.wangzan101.mika.about.AutomaticUpdates(this, apkUpdater) }
+    internal val automaticUpdates by lazy {
+        com.wangzan101.mika.about.AutomaticUpdates(this, apkUpdater,
+            updatesEnabled = BuildConfig.UPSTREAM_UPDATES_ENABLED)
+    }
 
     /** 浮在别的 App 上的悬浮胶囊。 */
     val capsule: CapsuleController by lazy { CapsuleController(this, taskState, foreground, resources.takeoverQueue) }

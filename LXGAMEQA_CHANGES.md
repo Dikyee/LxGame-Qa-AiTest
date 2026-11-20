@@ -1,0 +1,53 @@
+# LxGameQA distribution
+
+Based on Mika main at commit `55f9d837e23c8aa8f0daf6d08228d0c7eb08db8d`.
+Original version: 0.1.49, version code 50. Changes dated 2026-11-20.
+
+## Changes
+
+- Rebranded Android labels, notifications, UI copy in all supported languages,
+  assistant identity, prompts, knowledge descriptions and related test expectations.
+- Used the supplied Conscience Studio Illustrator artwork for launcher icons,
+  in-app logos, monochrome notifications and the complete welcome-page illustration.
+- Replaced the settings About row with a direct Apache-2.0 license entry.
+- Added original attribution and a modification notice to the license page.
+- Disabled upstream update checks, cached update state, automatic downloads,
+  manual APK downloading and update installation. Hidden the corresponding About controls.
+- Kept all source-boundary test assertions while filtering candidate lines before
+  Windows path canonicalization, avoiding expensive path resolution for every code line.
+- Corrected the long-task test fixture to open the phone tool group before its first read,
+  preserving its 6000-character observation and context-budget assertions.
+
+## Compatibility and attribution
+
+The application ID and namespace remain `com.wangzan101.mika`. Package and class
+names, serialized keys, resource keys, tool and bridge command names, original URLs,
+and storage paths such as `Download/Mika` and `Music/Mika` are retained.
+`LICENSE`, `NOTICE`, third-party license entries and original copyright notices
+remain intact. Attribution appears in the independent license page.
+
+There is no LxGameQA application update endpoint configured. The distribution uses
+`UPSTREAM_UPDATES_ENABLED=false` across all build variants. Test fixtures may inject
+update availability to continue verifying the existing generic update mechanisms.
+
+## Build
+
+Use the checked-in Gradle Wrapper, JDK 17, and Android SDK Platform 36.
+The project's `perf` build type is non-debuggable and uses the local Android test
+signing configuration. It produces universal and arm64 APKs. Test signing is not
+the original Mika release signing key.
+
+Commands (Windows):
+
+    gradlew.bat -Pkotlin.daemon.jvmargs=-Xmx4g --max-workers=1 updateReadme :core:test :app:testDebugUnitTest
+    gradlew.bat -Pkotlin.daemon.jvmargs=-Xmx4g --max-workers=1 :app:assemblePerf :app:compileDebugAndroidTestKotlin
+
+Use `-PupdateSnapshots` only when updating and reviewing expected branding changes.
+The legacy system-prompt goldens use `UPDATE_GOLDEN=1`; unset it for final verification.
+On this Windows host, the system hosts mappings reverse-resolve loopback to an
+unrelated domain. Tests use an isolated JVM hosts file mapping loopback to localhost;
+the operating system configuration and application network policy are unchanged.
+POSIX permissions, secure directory handles, Unix symlinks and `/bin/sh` require
+a Linux test host. Their Windows failures are preserved in the delivery report.
+The final build and test results, SHA-256 checksums and installation limitations
+are recorded in the delivery report.

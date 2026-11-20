@@ -26,7 +26,8 @@ class SingleEntryTest {
     private fun outsideAction(f: File) = !f.canonicalPath.startsWith(action)
 
     private fun offenders(pattern: Regex) = codeLines()
-        .filter { (f, _, line) -> outsideAction(f) && pattern.containsMatchIn(line) }
+        // Resolve Windows paths only for candidate lines; the checked set is unchanged.
+        .filter { (f, _, line) -> pattern.containsMatchIn(line) && outsideAction(f) }
         .map { (f, n, line) -> "${f.path}:$n: ${line.trim()}" }
 
     @Test fun sourcesAreFound() {

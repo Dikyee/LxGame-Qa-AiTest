@@ -54,7 +54,27 @@ class UpdateCheckerTest {
     )
 
     private fun release(tag: String, notes: String = "- 新东西") =
-        MockResponse().setBody("""{"tag_name":"$tag","name":"Mika $tag","body":"$notes","html_url":"https://github.com/wangzan101/Mika/releases/tag/$tag","assets":[]}""")
+        MockResponse().setBody("""{"tag_name":"$tag","name":"LxGameQA $tag","body":"$notes","html_url":"https://github.com/wangzan101/Mika/releases/tag/$tag","assets":[]}""")
+
+    @Test
+    fun disabledDistributionIgnoresCachedReleaseAndDoesNotContactUpstream() = runTest {
+        github = release("v0.2.0")
+        val active = checker()
+        active.check(manual = true)
+        assertTrue(active.state.value.hasUpdate)
+        hits.clear()
+        val disabled = UpdateChecker(tmp.root.resolve("update.json"), "0.1.0",
+            releaseApi = server.url("/api").toString(),
+            releasesUrl = server.url("/releases").toString(),
+            updatesEnabled = false)
+        disabled.load()
+        assertFalse(disabled.autoCheck())
+        disabled.check(manual = true)
+        assertNull(disabled.state.value.latest)
+        assertNull(disabled.state.value.update)
+        assertEquals(CheckStatus.Idle, disabled.state.value.status)
+        assertTrue(hits.isEmpty())
+    }
 
     @Test
     fun newerReleaseFromGitHubShowsUpdate() = runTest {
@@ -227,7 +247,7 @@ class UpdateCheckerTest {
     @Test
     fun sameVersionPreservesNotesAndOnlyReusesIntegrityForSameApk() = runTest {
         fun metadata(url: String, notes: String, integrity: String) = MockResponse().setBody(
-            """{"tag_name":"v0.2.0","body":"$notes","assets":[{"name":"Mika.apk","browser_download_url":"$url"$integrity}]}"""
+            """{"tag_name":"v0.2.0","body":"$notes","assets":[{"name":"LxGameQA.apk","browser_download_url":"$url"$integrity}]}"""
         )
         val c = checker()
         github = metadata("https://example.com/a.apk", "release notes", ",\"size\":123,\"digest\":\"sha256:abc\"")
@@ -252,11 +272,11 @@ class UpdateCheckerTest {
     fun moreCompleteAttachmentReplacesDifferentUrl() = runTest {
         val c = checker()
         github = MockResponse().setBody(
-            """{"tag_name":"v0.2.0","assets":[{"name":"Mika.apk","browser_download_url":"https://example.com/a.apk","size":456}]}"""
+            """{"tag_name":"v0.2.0","assets":[{"name":"LxGameQA.apk","browser_download_url":"https://example.com/a.apk","size":456}]}"""
         )
         c.check(manual = true)
         github = MockResponse().setBody(
-            """{"tag_name":"v0.2.0","assets":[{"name":"Mika.apk","browser_download_url":"https://example.com/b.apk","size":123,"digest":"sha256:other"}]}"""
+            """{"tag_name":"v0.2.0","assets":[{"name":"LxGameQA.apk","browser_download_url":"https://example.com/b.apk","size":123,"digest":"sha256:other"}]}"""
         )
         c.check(manual = true)
         assertEquals("https://example.com/b.apk", c.state.value.latest?.apkUrl)
@@ -408,7 +428,7 @@ class UpdateCheckerTest {
         val mirror = UpdateMirror("m", "Mirror", server.url("/mirror/").toString())
         val settings = MirrorSettings(enabled = true, mirrors = listOf(mirror))
         fun metadata(digest: String) = MockResponse().setBody(
-            """{"tag_name":"v0.2.0","assets":[{"name":"Mika.apk","browser_download_url":"https://example.com/Mika.apk","size":123,"digest":"sha256:$digest"}]}"""
+            """{"tag_name":"v0.2.0","assets":[{"name":"LxGameQA.apk","browser_download_url":"https://example.com/Mika.apk","size":123,"digest":"sha256:$digest"}]}"""
         )
         var officialAvailable = true
         var slowOfficial = true
@@ -486,7 +506,7 @@ class UpdateCheckerTest {
                 val isMirror = request.path.orEmpty().contains("/mirror/")
                 val digest = if (isMirror) ",\"digest\":\"sha256:mirror\"" else ""
                 val response = MockResponse().setBody(
-                    """{"tag_name":"v0.2.0","assets":[{"name":"Mika.apk","browser_download_url":"https://example.com/Mika.apk"$digest}]}"""
+                    """{"tag_name":"v0.2.0","assets":[{"name":"LxGameQA.apk","browser_download_url":"https://example.com/Mika.apk"$digest}]}"""
                 )
                 return if (!isMirror) response.setBodyDelay(250, java.util.concurrent.TimeUnit.MILLISECONDS) else response
             }
@@ -503,7 +523,7 @@ class UpdateCheckerTest {
     fun legacyRecordHasUnknownAuthorityUntilOfficialRefresh() = runTest {
         val url = "https://example.com/Mika.apk"
         github = MockResponse().setBody(
-            """{"tag_name":"v0.2.0","assets":[{"name":"Mika.apk","browser_download_url":"$url","digest":"sha256:legacy"}]}"""
+            """{"tag_name":"v0.2.0","assets":[{"name":"LxGameQA.apk","browser_download_url":"$url","digest":"sha256:legacy"}]}"""
         )
         checker().check(manual = true)
         val file = tmp.root.resolve("update.json")
@@ -511,7 +531,7 @@ class UpdateCheckerTest {
         file.writeText(kotlinx.serialization.json.JsonObject(record - "latestOfficial").toString())
 
         github = MockResponse().setBody(
-            """{"tag_name":"v0.2.0","assets":[{"name":"Mika.apk","browser_download_url":"$url"}]}"""
+            """{"tag_name":"v0.2.0","assets":[{"name":"LxGameQA.apk","browser_download_url":"$url"}]}"""
         )
         val migrated = checker()
         migrated.load()
@@ -524,7 +544,7 @@ class UpdateCheckerTest {
         server.dispatcher = object : Dispatcher() {
             override fun dispatch(request: RecordedRequest): MockResponse =
                 if (request.path.orEmpty().contains("/mirror/")) MockResponse().setBody(
-                    """{"tag_name":"v0.2.0","assets":[{"name":"Mika.apk","browser_download_url":"$url","digest":"sha256:mirror"}]}"""
+                    """{"tag_name":"v0.2.0","assets":[{"name":"LxGameQA.apk","browser_download_url":"$url","digest":"sha256:mirror"}]}"""
                 ) else MockResponse().setResponseCode(500)
         }
         val restarted = checker(mirrors = MirrorSettings(enabled = true, mirrors = listOf(mirror)))
@@ -543,7 +563,7 @@ class UpdateCheckerTest {
         }
         val c = checker(mirrors = MirrorSettings(enabled = true, mirrors = listOf(mirror)))
         c.check(manual = true)
-        assertEquals("Mika v0.2.0", c.state.value.latest?.name)
+        assertEquals("LxGameQA v0.2.0", c.state.value.latest?.name)
     }
 
     /** 关掉镜像时一个镜像请求都不发。 */

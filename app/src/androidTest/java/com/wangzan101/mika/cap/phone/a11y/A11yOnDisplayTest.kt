@@ -72,7 +72,7 @@ class A11yOnDisplayTest {
         }
 
         private fun shellCommand(cmd: String): String {
-            // 不压制其他无障碍服务,否则 Mika 的服务会在测试期间被暂停
+            // 不压制其他无障碍服务,否则 LxGameQA 的服务会在测试期间被暂停
             val ua = InstrumentationRegistry.getInstrumentation()
                 .getUiAutomation(UiAutomation.FLAG_DONT_SUPPRESS_ACCESSIBILITY_SERVICES)
             val pfd = ua.executeShellCommand(cmd)
