@@ -78,4 +78,18 @@ class DecisionConfigTest {
             assertFalse(endpoint, DecisionConfig.isGoogleEndpoint(endpoint))
         }
     }
+
+    @Test fun customDecisionsPathDoesNotSelectGoogleForJev() {
+        val endpoint = "https://openai.5054399.com/openrouter/api/alpha/decisions"
+        assertFalse(DecisionConfig.isGoogleEndpoint(endpoint))
+        listOf("typesafe/jev-1.13", "jev-1.14.0", "jev-latest").forEach { model ->
+            assertEquals(model, DecisionProtocol.SystemOne, DecisionConfig(endpoint = endpoint, model = model).protocol)
+        }
+        assertEquals(DecisionProtocol.SystemOne, DecisionConfig.inferredProtocol(endpoint, "custom-decision-model"))
+        // Jev remains System One even if a proxy reuses Google's versioned path.
+        assertEquals(DecisionProtocol.SystemOne,
+            DecisionConfig.inferredProtocol("https://proxy.example/v1beta/decisions/", "typesafe/jev-1.13"))
+        // A Google model behind a custom proxy still selects the Google wire format.
+        assertEquals(DecisionProtocol.Google, DecisionConfig.inferredProtocol(endpoint, DecisionConfig.GOOGLE_MODEL))
+    }
 }

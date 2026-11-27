@@ -18,6 +18,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.put
 import java.io.File
 import java.nio.file.Files
@@ -61,6 +62,7 @@ class DecisionSettings(
             put("endpoint", next.endpoint)
             put("model", next.model)
             put("protocol", next.protocol.name)
+            put("protocolVersion", 1)
             put("apiKey", key)
         }.toString().toByteArray(Charsets.UTF_8)
         dir.mkdirs()
@@ -84,11 +86,7 @@ class DecisionSettings(
     /** Unsaved synthetic probes use the same client and accounting, without enabling the service. */
     internal fun testModel(config: DecisionConfig, apiKey: String): DecisionModel {
         val resolvedKey = effectiveApiKey(config, apiKey)
-        val protocol = if (config.protocol == DecisionProtocol.Google) {
-            DecisionProtocol.Google
-        } else {
-            DecisionConfig.inferredProtocol(config.endpoint, config.model)
-        }
+        val protocol = config.protocol
         val normalized = config.copy(enabled = true, protocol = protocol)
         require(valid(normalized, resolvedKey)) { "Invalid decision model configuration" }
         val endpoint = normalized.endpoint.trim()
@@ -116,9 +114,17 @@ class DecisionSettings(
             val enabled = (o.getValue("enabled") as JsonPrimitive).booleanOrNull ?: error("Invalid enabled state")
             val endpoint = string("endpoint")
             val model = string("model")
-            val protocol = (o["protocol"] as? JsonPrimitive)?.takeIf { it.isString }?.content?.let { raw ->
+            val storedProtocol = (o["protocol"] as? JsonPrimitive)?.takeIf { it.isString }?.content?.let { raw ->
                 DecisionProtocol.entries.firstOrNull { it.name == raw }
             } ?: DecisionConfig.inferredProtocol(endpoint, model)
+            // Before version 1 the form inferred Google for every /decisions URL.
+            // Repair only affected legacy Jev records; preserve new explicit protocols.
+            val protocolVersion = (o["protocolVersion"] as? JsonPrimitive)?.intOrNull ?: 0
+            val legacyJev = protocolVersion == 0 && storedProtocol == DecisionProtocol.Google &&
+                DecisionConfig.isJevModel(model) &&
+                endpoint.trim().trimEnd('/').endsWith("/decisions") &&
+                DecisionConfig.inferredProtocol(endpoint, model) == DecisionProtocol.SystemOne
+            val protocol = if (legacyJev) DecisionProtocol.SystemOne else storedProtocol
             val config = DecisionConfig(enabled, endpoint, model, protocol)
             val key = string("apiKey")
             check(canSave(config, key)) { "Invalid decision model configuration" }

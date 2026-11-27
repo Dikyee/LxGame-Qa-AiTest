@@ -245,4 +245,75 @@ class DecisionSettingsTest {
             assertEquals(3, server.requestCount)
         }
     }
+
+    @Test fun customJevConnectionProbeAndSavedModelUseBearerAndState() = runBlocking {
+        MockWebServer().use { server ->
+            val s = settings()
+            val cfg = DecisionConfig(endpoint = server.url("/openrouter/api/alpha/decisions").toString(),
+                model = "typesafe/jev-1.13")
+            assertTrue(s.canTest(cfg, "mock-gateway-key"))
+            val probe = s.testModel(cfg, "mock-gateway-key")
+            assertTrue(probe is SystemOneDecisionModel)
+            assertFalse(s.state.value.enabled)
+            assertFalse(tmp.root.resolve("decision-model.bin").exists())
+            s.save(cfg.copy(enabled = true), "mock-gateway-key")
+            val restored = settings()
+            assertEquals(DecisionProtocol.SystemOne, restored.state.value.protocol)
+            val saved = restored.createModel()!!
+            assertTrue(saved is SystemOneDecisionModel)
+            listOf(probe, saved).forEach { model ->
+                server.enqueue(MockResponse().setResponseCode(200).setBody(
+                    """{"model":"typesafe/jev-1.13-20260917","answers":{"choice":{"type":"choice","choice":"greeting","probabilities":{"greeting":1,"other":0},"confidence":1}},"usage":{"input_tokens":314,"output_tokens":35,"cost":0.000013188},"provider":"TypeSafe"}"""))
+                assertTrue(testDecisionConnection(model))
+                val request = server.takeRequest(2, TimeUnit.SECONDS)!!
+                assertEquals("POST", request.method)
+                assertEquals("/openrouter/api/alpha/decisions", request.path)
+                assertEquals("Bearer mock-gateway-key", request.getHeader("Authorization"))
+                assertNull(request.getHeader("x-goog-api-key"))
+                val body = Json.parseToJsonElement(request.body.readUtf8()).jsonObject
+                assertEquals(setOf("model", "state", "questions"), body.keys)
+                assertEquals("typesafe/jev-1.13", body["model"]!!.jsonPrimitive.content)
+                assertEquals("Hello!", body["state"]!!.jsonPrimitive.content)
+            }
+        }
+    }
+
+    @Test fun legacyMisidentifiedJevRecordMigratesWithoutLosingItsKeyOrEndpoint() {
+        val endpoint = "https://openai.5054399.com/openrouter/api/alpha/decisions"
+        val bytes = """{"enabled":true,"endpoint":"$endpoint","model":"typesafe/jev-1.13","protocol":"Google","apiKey":"legacy-gateway-key"}"""
+            .toByteArray(Charsets.UTF_8)
+        val file = tmp.root.resolve("decision-model.bin")
+        val encrypted = cipher.encrypt(bytes)
+        file.writeBytes(encrypted)
+        val restored = settings()
+        assertEquals(DecisionProtocol.SystemOne, restored.state.value.protocol)
+        assertEquals(endpoint, restored.state.value.endpoint)
+        assertEquals("typesafe/jev-1.13", restored.state.value.model)
+        assertEquals("legacy-gateway-key", restored.apiKey())
+        assertTrue(restored.createModel() is SystemOneDecisionModel)
+        assertArrayEquals(encrypted, file.readBytes())
+        restored.save(restored.state.value, restored.apiKey())
+        assertEquals(restored.state.value, settings().state.value)
+        assertEquals("legacy-gateway-key", settings().apiKey())
+    }
+
+    @Test fun explicitlyConfiguredProtocolsAreRespectedByBothClientAndPersistence() {
+        val s = settings()
+        val systemOne = DecisionConfig(enabled = true, endpoint = "https://proxy.example/v1beta/decisions",
+            model = "custom-model", protocol = DecisionProtocol.SystemOne)
+        assertTrue(s.testModel(systemOne, "explicit-key") is SystemOneDecisionModel)
+        s.save(systemOne, "explicit-key")
+        assertEquals(systemOne, settings().state.value)
+        assertTrue(settings().createModel() is SystemOneDecisionModel)
+
+        val googleProxy = systemOne.copy(endpoint = "https://proxy.example/decide", protocol = DecisionProtocol.Google)
+        s.save(googleProxy, "explicit-key")
+        assertEquals(googleProxy, settings().state.value)
+        assertTrue(settings().createModel() is GoogleDecisionModel)
+        // New records carry a version so the legacy migration cannot override an explicit protocol.
+        val explicitGoogle = systemOne.copy(model = "jev-custom", protocol = DecisionProtocol.Google)
+        s.save(explicitGoogle, "explicit-key")
+        assertEquals(explicitGoogle, settings().state.value)
+        assertTrue(settings().createModel() is GoogleDecisionModel)
+    }
 }

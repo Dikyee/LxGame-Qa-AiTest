@@ -51,3 +51,21 @@ POSIX permissions, secure directory handles, Unix symlinks and `/bin/sh` require
 a Linux test host. Their Windows failures are preserved in the delivery report.
 The final build and test results, SHA-256 checksums and installation limitations
 are recorded in the delivery report.
+
+## Jev custom endpoint fix (2026-11-27)
+
+- Corrected protocol inference: an arbitrary `/decisions` path no longer means
+  Google. Jev model identifiers select System One, which sends Bearer authorization
+  and `state`; Google models and the Google versioned endpoint retain their format.
+- The connection probe and saved task client now honor the configured protocol
+  instead of re-inferring and overriding System One during client creation.
+- Legacy encrypted Jev records misidentified as Google are normalized on read,
+  preserving the endpoint, model, enabled state and key. New records include
+  `protocolVersion=1` so this migration does not override explicit new settings.
+- Added regression tests for custom proxy requests, encrypted record recovery,
+  explicit protocols, Google compatibility and the Android settings form.
+- The reported gateway returned HTTP 200 and `greeting` for both fixed text and
+  synthetic structured context probes using Bearer/`state`. Captured credentials
+  were kept in memory and are absent from source, APK assets and test fixtures.
+- Physical device acceptance is performed by the user. The delivery includes
+  local test/build results and manual acceptance steps.

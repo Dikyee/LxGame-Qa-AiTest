@@ -36,15 +36,21 @@ data class DecisionConfig(
             val url = endpointUrl(endpoint) ?: return false
             if (isAiPlatformEndpoint(endpoint)) return false
             return url.host == "generativelanguage.googleapis.com" ||
-                url.encodedPath.trimEnd('/').endsWith("/decisions")
+                url.encodedPath.trimEnd('/').endsWith("/v1beta/decisions")
         }
 
-        fun inferredProtocol(endpoint: String, model: String): DecisionProtocol =
-            if (model.trim() == GOOGLE_MODEL || isGoogleEndpoint(endpoint)) {
-                DecisionProtocol.Google
-            } else {
-                DecisionProtocol.SystemOne
-            }
+        fun isJevModel(model: String): Boolean {
+            val name = model.trim().substringAfterLast('/')
+            return name.equals("jev", ignoreCase = true) || name.startsWith("jev-", ignoreCase = true)
+        }
+
+        fun inferredProtocol(endpoint: String, model: String): DecisionProtocol = when {
+            // Several providers expose /decisions. Jev's wire format is System One,
+            // including when a custom proxy reuses a Google-looking path.
+            isJevModel(model) -> DecisionProtocol.SystemOne
+            model.trim() == GOOGLE_MODEL || isGoogleEndpoint(endpoint) -> DecisionProtocol.Google
+            else -> DecisionProtocol.SystemOne
+        }
 
         internal fun endpointUrl(endpoint: String): HttpUrl? {
             val text = endpoint.trim()
