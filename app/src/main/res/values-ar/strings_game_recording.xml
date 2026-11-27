@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_macro_title">تسجيل العمليات وإعادتها</string>
-    <string name="game_macro_help">أدخل اسم الحركة وحالة البداية. جهّز اللعبة ثم ابدأ التسجيل من لوحة التحكم العائمة. تُحفظ اللمسات فقط، حتى 120 ثانية و6000 حدث. تعمل الإعادة على الشاشة الرئيسية دون صور أو Jev؛ جهّز التخطيط وحالة البداية نفسيهما.</string>
-    <string name="game_macro_allow">السماح بالإعادة على الشاشة الرئيسية</string>
+    <string name="game_macro_help">سجّل اللمسات اليدوية على الشاشة الرئيسية بالأزرار العائمة، حتى 120 ثانية و6000 حدث. تتم الإعادة على شاشة المساعد الافتراضية دون صور أو Jev. جهّز نفس حالة البداية والتخطيط، ثم اترك اللعبة في الخلفية.</string>
+    <string name="game_macro_allow">السماح بالإعادة على الشاشة الافتراضية</string>
     <string name="game_macro_new">تسجيل جديد</string>
     <string name="game_macro_name">اسم الحركة</string>
     <string name="game_macro_start">حالة البداية</string>
@@ -17,7 +17,7 @@
     <string name="game_macro_edit">تعديل الاسم وحالة البداية</string>
     <string name="game_macro_export">تصدير الحركة</string>
     <string name="game_macro_import">استيراد الحركة</string>
-    <string name="game_macro_notification">التسجيل أو الإعادة نشط. استخدم لوحة التحكم العائمة للإيقاف.</string>
+    <string name="game_macro_notification">التسجيل أو الإعادة نشطة. أوقفها من هذا الإشعار أو إعدادات أتمتة اللعبة.</string>
     <string name="game_macro_metrics">%1$d ثانية · %2$d حدث</string>
     <string name="game_macro_preparing">تحضير أو عد تنازلي</string>
     <string name="game_macro_armed">جهّز بداية اللعبة ثم ابدأ التسجيل</string>
@@ -28,10 +28,12 @@
     <string name="game_macro_permission">التقاط اللمسات غير متاح أو غير مدعوم. تحقق من مساعد الهاتف؛ بعض الأنظمة لا تسمح بهذه الطريقة.</string>
     <string name="game_macro_empty_recording">لم تُسجل لمسات. ابدأ مجددًا وشغّل اللعبة.</string>
     <string name="game_macro_layout">حجم الشاشة أو اتجاهها مختلف. استعد التخطيط المسجل.</string>
-    <string name="game_macro_disabled">اسمح أولًا بالإعادة على الشاشة الرئيسية لهذا المشروع.</string>
-    <string name="game_macro_virtual">اللعبة على الشاشة الافتراضية. أنهِ المهمة أو تولَّ التحكم.</string>
-    <string name="game_macro_helper">أعد تشغيل مساعد الهاتف بهذه النسخة وفعّل إمكانية الوصول لعرض أزرار الإيقاف.</string>
+    <string name="game_macro_disabled">اسمح أولاً بالإعادة الافتراضية لهذا المشروع.</string>
+    <string name="game_macro_virtual">اللعبة على شاشة المساعد. أنهِ المهمة أو تسلّم التحكم قبل التسجيل اليدوي على الشاشة الرئيسية.</string>
+    <string name="game_macro_helper">أعد تشغيل مساعد الهاتف بهذا الإصدار. يتطلب التسجيل اليدوي أيضاً إمكانية الوصول لعرض الأزرار العائمة.</string>
     <string name="game_macro_limit">بلغت حد الوقت أو الأحداث. سجّل حركة أقصر؛ إجمالي الإعادة حتى 120 ثانية.</string>
     <string name="game_macro_invalid">تحقق من الاسم والملف والتكرارات. يجب أن تكون الأسماء فريدة في المشروع. لا تُحفظ التسجيلات الناقصة أو غير الصالحة.</string>
     <string name="game_macro_replay">إعادة الحركة</string>
+    <string name="game_macro_main_busy">اللعبة مستخدمة على الشاشة الرئيسية. اضغط Home لتركها في الخلفية، ثم أعد محاولة الإعادة الافتراضية.</string>
+    <string name="game_macro_other_busy">مهمة أخرى للمساعد تستخدم اللعبة. أنهِ تلك المهمة أو نفّذ الإعادة داخلها.</string>
 </resources>

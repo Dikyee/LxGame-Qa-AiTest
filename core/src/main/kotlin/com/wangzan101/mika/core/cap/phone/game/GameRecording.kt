@@ -23,6 +23,12 @@ const val GAME_RECORDING_MAX_EVENTS = 6000
     fun matches(profile: GameProfile, w: Int, h: Int, r: Int) =
         profileId == profile.id && packageName == profile.packageName && width == w && height == h && rotation == r &&
             (w > h) == profile.landscape
+
+    // Stored points already use the upright screen axes. A virtual display can have a different
+    // natural rotation from the physical touchscreen; require the same logical pixels, not that rotation.
+    fun matchesReplay(profile: GameProfile, w: Int, h: Int) =
+        profileId == profile.id && packageName == profile.packageName && width == w && height == h &&
+            (w > h) == profile.landscape
 }
 
 /** Linux type-B multitouch parser. Only SYN_REPORT commits a complete hardware report. */

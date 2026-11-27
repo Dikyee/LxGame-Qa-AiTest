@@ -8,6 +8,7 @@ import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.*
 import org.junit.Test
+import java.net.InetAddress
 
 class GameAutomationTest {
     private class Environment : GameEnvironment {
@@ -138,10 +139,14 @@ class GameAutomationTest {
 
     @Test fun multimodalWireFormatUsesStateArrayAndBearerAuthentication() = runTest {
         MockWebServer().use { server ->
+            // Windows may canonicalize the loopback hostname to a machine name. Keep this fixture
+            // explicitly local, as required by the production client's cleartext endpoint policy.
+            server.start(InetAddress.getByName("127.0.0.1"), 0)
             server.enqueue(MockResponse().setBody("""{"answers":{"choice":{"type":"choice","choice":"right","probabilities":{"right":1.0}},"applicable":{"type":"noul","noul":1.0}}}"""))
             val profile = Environment().profile!!
             val state = GameAutomation.decisionState("synthetic goal", profile, GameObservation(1920, 1080, 1000, byteArrayOf(1, 2, 3)), null, 0)
-            val client = SystemOneDecisionModel(server.url("/api/alpha/decisions").toString(), "mock-game-key", "typesafe/jev-1.13")
+            val client = SystemOneDecisionModel(server.url("/api/alpha/decisions").newBuilder().host("127.0.0.1").build().toString(),
+                "mock-game-key", "typesafe/jev-1.13")
             assertEquals("right", client.choose(state, "Pick a skill", mapOf("right" to "Move right"), "Game is active").choice)
             val request = server.takeRequest()
             assertEquals("Bearer mock-game-key", request.getHeader("Authorization"))

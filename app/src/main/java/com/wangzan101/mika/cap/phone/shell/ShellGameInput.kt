@@ -26,6 +26,7 @@ internal class ShellGameInput(
     private val cancelledOwners = linkedMapOf<IBinder, Long>()
 
     fun busy(display: Int) = sessions.containsKey(display)
+    fun busy() = sessions.isNotEmpty()
     fun cancelDisplay(display: Int) { sessions[display]?.cancelled?.set(true) }
     fun cancelAll() { sessions.values.forEach { it.cancelled.set(true) } }
     fun cancel(owner: IBinder) {

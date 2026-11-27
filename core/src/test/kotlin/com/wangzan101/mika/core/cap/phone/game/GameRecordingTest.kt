@@ -117,4 +117,30 @@ class GameRecordingTest {
         assertFalse(r.matches(profile, 1920, 1080, 1)); assertFalse(r.matches(profile, 2000, 1000, 3))
         assertFalse(r.matches(profile.copy(packageName = "com.example.other"), 2000, 1000, 1))
     }
+    @Test fun virtualReplayKeepsUprightPointsWithoutRequiringPhysicalRotation() {
+        val p = parser(1); touch(p, 0, 0, 1, 200, 500); report(p, 0)
+        val r = GameRecording("r", "demo", "Jump", "com.example.game", 2000, 1000, 1, 1, p.finish(1000))
+        val profile = GameProfile("demo", "Demo", "com.example.game")
+        assertTrue(r.matchesReplay(profile, 2000, 1000))
+        assertFalse(r.matches(profile, 2000, 1000, 0))
+        assertEquals(GamePoint(250, 799), r.timeline.events.first().point)
+        assertFalse(r.matchesReplay(profile, 1000, 2000))
+        assertFalse(r.matchesReplay(profile, 1920, 960)) // Even identical aspect ratios must not be stretched.
+        assertFalse(r.matchesReplay(profile.copy(id = "other"), 2000, 1000))
+        assertFalse(r.matchesReplay(profile.copy(packageName = "com.example.other"), 2000, 1000))
+        assertFalse(r.matchesReplay(profile.copy(landscape = false), 2000, 1000))
+    }
+
+    @Test fun losingVirtualTargetDuringLongHoldCancelsAndReleasesOriginalGesture() {
+        val t = GameTimeline(listOf(GameEvent(0, GameTouch.Down, 0, GamePoint(100, 100)),
+            GameEvent(12000, GameTouch.Up, 0, GamePoint(100, 100))))
+        var clock = 0L; val sent = mutableListOf<GameTouch>(); var released: List<GameFinger>? = null
+        val result = GameTimelineRunner.run(t, { clock }, { clock += it }, { clock < 500 }, { false },
+            { frame, _ -> sent += frame.touch; true }, { fingers, _ -> released = fingers; true },
+            GAME_RECORDING_MAX_MS, GAME_RECORDING_MAX_EVENTS)
+        assertEquals("target_changed", result.status)
+        assertEquals(listOf(GameTouch.Down), sent)
+        assertEquals(1, released!!.size)
+        assertTrue(result.released)
+    }
 }

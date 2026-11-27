@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_macro_title">Record and replay</string>
-    <string name="game_macro_help">Enter a name and starting state. Open the game, prepare the starting position, then press Start recording in the floating controls. Only touches are saved. Recordings last up to 120 seconds and 6000 events. Replays use the main screen without screenshots or Jev; prepare the same layout and starting state.</string>
-    <string name="game_macro_allow">Allow main-screen replay</string>
+    <string name="game_macro_help">Record manual touches on the main screen with the floating controls, up to 120 seconds and 6000 events. Replay uses the assistant virtual display without screenshots or Jev. Prepare the same starting state and layout; leave the game in the background before replaying.</string>
+    <string name="game_macro_allow">Allow virtual-screen replay</string>
     <string name="game_macro_new">New recording</string>
     <string name="game_macro_name">Action name</string>
     <string name="game_macro_start">Starting state</string>
@@ -17,7 +17,7 @@
     <string name="game_macro_edit">Edit name and starting state</string>
     <string name="game_macro_export">Export action</string>
     <string name="game_macro_import">Import action</string>
-    <string name="game_macro_notification">Game recording or replay is active. Use the floating controls to stop.</string>
+    <string name="game_macro_notification">Game recording or replay is active. Stop it from this notification or Game automation settings.</string>
     <string name="game_macro_metrics">%1$d seconds · %2$d events</string>
     <string name="game_macro_preparing">Preparing / countdown</string>
     <string name="game_macro_armed">Prepare the game, then start recording</string>
@@ -28,10 +28,12 @@
     <string name="game_macro_permission">Touch capture is unavailable or unsupported. Check the phone helper. Some systems do not allow this capture method.</string>
     <string name="game_macro_empty_recording">No touches were recorded. Start again and operate the game.</string>
     <string name="game_macro_layout">Screen size or direction differs. Restore the recorded layout.</string>
-    <string name="game_macro_disabled">Enable main-screen replay for this project first.</string>
-    <string name="game_macro_virtual">The game is on the assistant display. End that task or take over before using main-screen macros.</string>
-    <string name="game_macro_helper">Restart the phone helper with this app version and enable accessibility so stop controls can be shown.</string>
+    <string name="game_macro_disabled">Enable virtual-screen replay for this project first.</string>
+    <string name="game_macro_virtual">The game is on an assistant display. Finish or take over that task before recording manually on the main screen.</string>
+    <string name="game_macro_helper">Restart the phone helper with this app version. Manual recording also requires accessibility for its floating controls.</string>
     <string name="game_macro_limit">Duration or event limit reached. Record a shorter action; replay total is limited to 120 seconds.</string>
     <string name="game_macro_invalid">Check the name, file and repetition count. Names must be unique within a project. Incomplete or invalid recordings are not saved.</string>
     <string name="game_macro_replay">Replay action</string>
+    <string name="game_macro_main_busy">The game is in use on the main screen. Press Home to leave it in the background, then retry virtual-screen replay.</string>
+    <string name="game_macro_other_busy">Another assistant task is using this game. Finish that task or replay within the task that owns it.</string>
 </resources>

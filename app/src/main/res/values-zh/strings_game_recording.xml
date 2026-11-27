@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_macro_title">操作录制与回放</string>
-    <string name="game_macro_help">填写动作名称和起点说明，打开游戏后准备好起点，再点击悬浮控件的开始录制。只保存触摸操作，单次最多120秒、6000个事件。回放在主屏执行，无需截图或Jev；请恢复相同布局和起点。</string>
-    <string name="game_macro_allow">允许此项目主屏回放</string>
+    <string name="game_macro_help">在主屏通过悬浮控件录制人工触摸，单次最多120秒、6000个事件。回放在助手虚拟屏执行，无需截图或Jev。请恢复相同起点与布局，并将游戏留在后台后回放。</string>
+    <string name="game_macro_allow">允许此项目虚拟屏回放</string>
     <string name="game_macro_new">新建录制</string>
     <string name="game_macro_name">动作名称</string>
     <string name="game_macro_start">起点说明</string>
@@ -17,7 +17,7 @@
     <string name="game_macro_edit">修改名称与起点说明</string>
     <string name="game_macro_export">导出动作</string>
     <string name="game_macro_import">导入动作</string>
-    <string name="game_macro_notification">游戏录制或回放正在运行，可通过悬浮控件停止。</string>
+    <string name="game_macro_notification">游戏录制或回放正在运行，可通过本通知或游戏自动化设置停止。</string>
     <string name="game_macro_metrics">%1$d 秒 · %2$d 个事件</string>
     <string name="game_macro_preparing">准备中或倒计时</string>
     <string name="game_macro_armed">准备好游戏起点后开始录制</string>
@@ -28,10 +28,12 @@
     <string name="game_macro_permission">触摸采集不可用或设备不支持。请检查手机操作助手；部分系统不允许此采集方式。</string>
     <string name="game_macro_empty_recording">未录到触摸操作，请重新开始并操作游戏。</string>
     <string name="game_macro_layout">屏幕尺寸或方向不一致，请恢复录制时的布局。</string>
-    <string name="game_macro_disabled">请先允许此项目的主屏回放。</string>
-    <string name="game_macro_virtual">游戏在助手虚拟屏上，请先结束该任务或接管游戏，再使用主屏录制回放。</string>
-    <string name="game_macro_helper">请用新版应用重新启动手机操作助手，并启用无障碍服务以显示停止控件。</string>
+    <string name="game_macro_disabled">请先允许此项目的虚拟屏回放。</string>
+    <string name="game_macro_virtual">游戏在助手虚拟屏上。请结束或接管该任务后，再在主屏人工录制。</string>
+    <string name="game_macro_helper">请用新版应用重新启动手机操作助手；人工录制还需启用无障碍服务以显示悬浮控件。</string>
     <string name="game_macro_limit">已达时长或事件上限，请录制更短的动作；一次回放累计最多120秒。</string>
     <string name="game_macro_invalid">请检查名称、文件和重复次数。项目内名称不能重复；不完整或无效录制不会保存。</string>
     <string name="game_macro_replay">回放动作</string>
+    <string name="game_macro_main_busy">游戏正在主屏使用，请按Home将游戏留在后台，再重试虚拟屏回放。</string>
+    <string name="game_macro_other_busy">其他助手任务正在使用该游戏。请结束该任务，或在拥有游戏的任务内回放。</string>
 </resources>

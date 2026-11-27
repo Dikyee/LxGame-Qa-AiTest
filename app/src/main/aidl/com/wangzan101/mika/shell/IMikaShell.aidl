@@ -155,12 +155,15 @@ interface IMikaShell {
     Bundle updateGameControl(IBinder owner, String command) = 65;
     Bundle gameControlState(IBinder owner) = 66;
 
-    // Explicit main-screen game macros. Separate from virtual-display input; never capture keys.
+    // Explicit main-screen capture. Legacy replay transaction 70 is retained but no longer injects on the main screen.
     Bundle startGameRecording(String packageName, int width, int height, int rotation, in int[] excludedBounds, IBinder owner) = 67;
     Bundle gameRecordingState(IBinder owner) = 68;
     Bundle stopGameRecording(IBinder owner, boolean save) = 69;
     Bundle executeGameRecording(int taskId, String packageName, int width, int height, int rotation, String timeline, IBinder owner) = 70;
     void cancelGameRecordingPlayback(IBinder owner) = 71;
+
+    // Long saved timelines, explicitly bound to a helper-owned virtual display. Never fall back to display 0.
+    Bundle executeGameRecordingOnDisplay(int displayId, int taskId, String packageName, int width, int height, int rotation, String timeline, IBinder owner) = 72;
 
     // 沿用早先定下的销毁事务号;AIDL 要求要么全部方法编号要么都不编号
     void destroy() = 16777114;

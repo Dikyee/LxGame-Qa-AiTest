@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ 1255f4722ae2 -->
+<!-- translated-from: README.md @ e8851b37725b -->
 
 <p align="center"><img src="../media/lxgameqa-icon.png" alt="LxGameQA" width="96" /></p>
 
@@ -28,11 +28,11 @@ System One usa Bearer y `state`. Las decisiones visuales necesitan imágenes est
 
 ## Grabar y reproducir por nombre
 
-Permite reproducción en pantalla principal, asigna un nombre único y describe el estado inicial. Prepara el juego, inicia la grabación, espera el intervalo de preparación, realiza las acciones y detén para guardar. Los registros sobreviven al reinicio y permiten editar, borrar e importar/exportar JSON.
+Permite reproducción en pantalla virtual y asigna un nombre único y un estado inicial. Graba los toques manuales en la pantalla principal con controles flotantes y guarda. Puedes editar, borrar e importar/exportar JSON; los registros y permisos anteriores siguen siendo válidos.
 
-Vuelve al mismo estado y distribución y pide reproducir una acción una vez. La IA obtiene los ID reales y llama a `phone_game_replay`. No necesita imágenes ni Jev; muestra cuenta atrás y parada flotante. `phone_game_stop` comparte el canal de parada; tras parar manualmente hay que habilitarlo en ajustes.
+Prepara el mismo estado y disposición en la pantalla del asistente y pide una reproducción por nombre. La IA obtiene ID reales, comprueba `virtualScreenReplay` y llama a `phone_game_replay`. El chat reutiliza la pantalla virtual de su tarea y abre el juego de forma segura si es necesario. Puedes preparar el inicio con `phone_launch_app` en esa misma tarea. Desde ajustes se crea una pantalla virtual dedicada con las dimensiones grabadas y se libera al terminar. No necesita imágenes ni Jev; detén desde la notificación o ajustes. Si preparas en la principal, pulsa Home para dejar el juego en segundo plano. No se fuerza el traslado de juegos usados por ti u otras tareas. `phone_game_stop` comparte la parada; tras parar manualmente, habilita el control en ajustes.
 
-Máximo tres contactos, 120 segundos y 6000 eventos por registro; diez repeticiones y 120 segundos totales por reproducción. El helper necesita acceso a una única pantalla táctil directa Type-B. `replay_complete` confirma entrega de entrada, con `gameplayVerified=false`, no éxito en el juego. [Guía](../LXGAMEQA_RECORDING.md).
+Máximo tres contactos, 120 segundos y 6000 eventos por registro; diez repeticiones y 120 segundos totales. El helper necesita acceso a una única pantalla táctil directa Type-B. `replay_complete` confirma entrada, con `gameplayVerified=false`. [Guía](../LXGAMEQA_RECORDING.md).
 
 ## Compilar
 
@@ -48,7 +48,7 @@ En Linux/macOS: `./gradlew :app:assemblePerf`. perf no es depurable y usa el cer
 
 Los APK 0.1.52 proceden de `6e92a5b512f00123ec1a7207c67ae1714a3f08b3`. Pasaron 165 pruebas JVM core y 42 Android seleccionadas, recursos, firma, alineación e integridad; no todas las pruebas del repositorio. No se probaron dispositivos, emuladores ni juegos reales; los verifica el usuario.
 
-`frame_unavailable` en la pantalla virtual sigue sin resolverse. Jev depende de esa observación; la reproducción principal usa otra ruta. Deben coincidir juego, usuario Android, dimensiones y rotación. Aleatoriedad y estado inicial afectan al resultado; no hay solucionador universal. Las imágenes se envían a tu Jev; las grabaciones no contienen claves, vídeos ni imágenes. Expórtalas antes de desinstalar.
+`frame_unavailable` sigue sin resolverse. Jev depende de esa observación, pero la reproducción grabada en pantalla virtual no necesita capturar imágenes. Deben coincidir juego, usuario Android y dimensiones lógicas exactas. La rotación natural puede diferir de la grabación física; cambiar rotación o destino durante la reproducción la detiene. Aleatoriedad y estado inicial afectan al resultado. Las imágenes van a tu Jev; los registros no contienen claves, vídeos ni imágenes. Expórtalos antes de desinstalar.
 
 ## Documentación
 
@@ -62,4 +62,4 @@ Informa en [este repositorio](https://github.com/Dikyee/LxGame-Qa-AiTest/issues)
 
 ## Licencia y agradecimientos
 
-Personalización del Mika de wangzan101 desde `55f9d837e23c8aa8f0daf6d08228d0c7eb08db8d` (0.1.49/50), no edición oficial. La ilustración fue proporcionada para esta personalización. Se conservan [Apache-2.0](../../LICENSE), [NOTICE](../../NOTICE) y [avisos de terceros](../../licenses/THIRD_PARTY_NOTICES.md). Se mantienen `com.wangzan101.mika`, paquetes, clases, herramientas, rutas y claves de protocolo por compatibilidad. Versión actual: 0.1.52/53.
+Personalización del Mika de wangzan101 desde `55f9d837e23c8aa8f0daf6d08228d0c7eb08db8d` (0.1.49/50), no edición oficial. La ilustración fue proporcionada para esta personalización. Se conservan [Apache-2.0](../../LICENSE), [NOTICE](../../NOTICE) y [avisos de terceros](../../licenses/THIRD_PARTY_NOTICES.md). Se mantienen `com.wangzan101.mika`, paquetes, clases, herramientas, rutas y claves de protocolo por compatibilidad. Versión actual: 0.1.53/54.

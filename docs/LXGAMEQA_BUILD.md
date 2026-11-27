@@ -1,6 +1,6 @@
 # LxGameQA 构建与开发
 
-对应版本 0.1.52 / versionCode 53。模块为 `core`（Kotlin 核心）和 `app`（Android 宿主）。使用方式见[项目说明](readme/README.zh-CN.md)和[录制回放](LXGAMEQA_RECORDING.md)。
+对应版本 0.1.53 / versionCode 54。模块为 `core`（Kotlin 核心）和 `app`（Android 宿主）。使用方式见[项目说明](readme/README.zh-CN.md)和[录制回放](LXGAMEQA_RECORDING.md)。
 
 ## 环境准备
 
@@ -57,10 +57,10 @@ app/build/outputs/apk/perf/app-universal-perf.apk
 
 ```powershell
 New-Item -ItemType Directory -Path .\dist -Force | Out-Null
-Copy-Item -LiteralPath .\app\build\outputs\apk\perf\app-arm64-v8a-perf.apk -Destination .\dist\LxGameQA-0.1.52-arm64-v8a.apk
-Copy-Item -LiteralPath .\app\build\outputs\apk\perf\app-universal-perf.apk -Destination .\dist\LxGameQA-0.1.52-universal.apk
-Get-FileHash -Algorithm SHA256 -LiteralPath .\dist\LxGameQA-0.1.52-arm64-v8a.apk
-Get-FileHash -Algorithm SHA256 -LiteralPath .\dist\LxGameQA-0.1.52-universal.apk
+Copy-Item -LiteralPath .\app\build\outputs\apk\perf\app-arm64-v8a-perf.apk -Destination .\dist\LxGameQA-0.1.53-arm64-v8a.apk
+Copy-Item -LiteralPath .\app\build\outputs\apk\perf\app-universal-perf.apk -Destination .\dist\LxGameQA-0.1.53-universal.apk
+Get-FileHash -Algorithm SHA256 -LiteralPath .\dist\LxGameQA-0.1.53-arm64-v8a.apk
+Get-FileHash -Algorithm SHA256 -LiteralPath .\dist\LxGameQA-0.1.53-universal.apk
 ```
 
 APK 和构建产物不加入 Git 源码历史。安装包、使用说明及校验值可由维护者作为本仓库 Releases 附件发布；应用不会自动拉取这些附件升级。

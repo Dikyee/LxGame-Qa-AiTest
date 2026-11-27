@@ -15,7 +15,7 @@ LxGameQA retains Mika's chat, phone-control, browser, memory, file and sandbox a
 | Natural-language automation | The main model discovers tools and operates supported apps and web pages. |
 | Calibrated game controls | Joystick movement can overlap with jumping or attacking without releasing the movement pointer between actions. |
 | Jev decisions | Select calibrated skills or update movement and button intentions while observing the game's virtual screen. |
-| Recording and replay | Record manual actions on the main screen, save them under a game project, and request a named replay in chat. |
+| Recording and replay | Record manual actions on the main screen, save them under a game project, and replay by name on the assistant virtual display. |
 | Branding | LxGameQA labels and assistant identity, the supplied main mark as the launcher icon, and the full artwork on the welcome screen. |
 
 The settings entries for About Mika, AI phone calls, WeChat, proactive capabilities, opening the personal assistant at startup, and open-source licenses are hidden. Existing subsystem code and saved settings are retained. Licensing remains documented in the repository.
@@ -52,12 +52,12 @@ The main model uses `phone_game_profiles` and `phone_game_run`; Jev supplies dec
 
 ## Record once, replay by name
 
-1. Open a project's “Operation recording and replay” page, allow main-screen replay, and enter a unique action name and starting-state description.
+1. Open a project's “Operation recording and replay” page, allow virtual-screen replay, and enter a unique action name and starting-state description.
 2. Open the game for recording and prepare the starting point yourself. Tap Start recording, wait for the preparation interval, then perform your actions.
 3. Tap Stop and save. Recordings survive app restarts and support renaming, starting-state edits, deletion and JSON import/export.
-4. Restore the same starting point, dimensions, orientation and control layout. Say: “Replay ‘start to finish’ from the ‘Chicken Adventure’ project once.”
+4. Prepare the same starting point, logical dimensions and control layout on the assistant display. Say: “Replay ‘start to finish’ from the ‘Chicken Adventure’ project once on the virtual screen.”
 
-The assistant queries `phone_game_profiles` for actual IDs, then calls `phone_game_replay`. Playback opens the game on the main screen with a countdown and floating stop control; it needs neither screenshots nor Jev. `phone_game_stop` uses the common stop channel. After a manual stop, re-enable game control in settings.
+The assistant queries `phone_game_profiles` for actual IDs, checks `virtualScreenReplay`, then calls `phone_game_replay`. Chat playback reuses the task's virtual display, safely opening the game there if needed. You may first use `phone_launch_app` in the same task to prepare the starting state. Settings playback creates a dedicated virtual display with the recording's dimensions and releases it after playback. It needs neither screenshots nor Jev; stop from the notification or Game automation settings. If preparing on the main screen, press Home and leave the game in the background before replaying. User foreground games and other tasks are never forcibly moved. Old archives and project permissions remain valid. `phone_game_stop` uses the common stop channel; after a manual stop, re-enable game control in settings.
 
 Limits: three touch pointers, 120 seconds and 6,000 events per recording; ten repeats and 120 seconds of combined action time per replay. Capture requires helper access to a unique directly attached Type-B touchscreen. Unsupported hardware or insufficient permission produces an explicit error.
 
@@ -84,8 +84,8 @@ The `perf` variant is non-debuggable and uses the build machine's Android debug/
 The delivered 0.1.52 APKs were built from commit `6e92a5b512f00123ec1a7207c67ae1714a3f08b3`. Focused verification passed 165 core JVM tests and 42 Android JVM tests, resource checks, APK signatures, alignment and archive integrity. These are selected suites, not all repository tests. See [the delivery record](docs/LXGAMEQA_RELEASE_0.1.52.md).
 
 - No physical-device, emulator or actual-game tests were performed; device acceptance is performed by the user.
-- Virtual-screen first-frame failure `frame_unavailable` remains unresolved. Jev modes need that observation channel; recorded main-screen replay uses a separate input route.
-- Replay requires matching game, current Android user, dimensions and rotation. Target or layout changes stop playback.
+- Virtual-screen first-frame failure `frame_unavailable` remains unresolved. Jev modes need that observation channel; virtual-screen recorded replay does not require a captured frame.
+- Replay requires matching game, current Android user and exact logical dimensions. A virtual display's natural rotation may differ from the original capture; changes to the playback target, dimensions or rotation stop input.
 - Random obstacles, timing and a different starting state can change results. There is no universal game solver or local physics predictor.
 - Observations go to your configured Jev endpoint. Private recordings contain touch/project data, not API keys, video or screenshots. Export recordings before uninstalling if you want to keep them.
 
@@ -134,4 +134,4 @@ Based on Mika by **wangzan101**, starting at commit `55f9d837e23c8aa8f0daf6d0822
 
 [Apache-2.0](LICENSE) · [Original NOTICE](NOTICE) · [Third-party notices](licenses/THIRD_PARTY_NOTICES.md)
 
-Original copyrights and third-party attribution are retained. `com.wangzan101.mika`, package/class names, existing tool names, storage paths and protocol keys remain for compatibility. Current app version: **0.1.52 / versionCode 53**.
+Original copyrights and third-party attribution are retained. `com.wangzan101.mika`, package/class names, existing tool names, storage paths and protocol keys remain for compatibility. Current app version: **0.1.53 / versionCode 54**.

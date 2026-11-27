@@ -43,4 +43,17 @@ class GameRecordingStoreTest {
         val store = GameRecordingStore(temp.root)
         assertTrue(store.state.value.recordings.isEmpty()); assertTrue(store.state.value.replayProjects.isEmpty())
     }
+    @Test fun versionOneMainScreenArchivesReplayOnVirtualScreenWithoutMigration() {
+        val store = GameRecordingStore(temp.root)
+        store.saveRecording(record()); store.setReplayAllowed("demo", true)
+        val raw = File(temp.root, "game-recordings.json").readText()
+        val restored = GameRecordingStore(temp.root)
+        val old = restored.find("demo", "r")!!
+        assertEquals(1, restored.state.value.version)
+        assertTrue(old.matchesReplay(GameProfile("demo", "Demo", "com.example.game"), 2000, 1000))
+        assertEquals(1, old.rotation)
+        assertEquals(record().timeline, old.timeline)
+        assertEquals(setOf("demo"), restored.state.value.replayProjects)
+        assertEquals(raw, File(temp.root, "game-recordings.json").readText())
+    }
 }

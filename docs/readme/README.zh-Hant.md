@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ 1255f4722ae2 -->
+<!-- translated-from: README.md @ e8851b37725b -->
 
 <p align="center"><img src="../media/lxgameqa-icon.png" alt="LxGameQA" width="96" /></p>
 
@@ -28,11 +28,11 @@ System One 使用 Bearer 與 `state`；圖像決策需介面支援結構化圖�
 
 ## 錄製一次，按名稱回放
 
-在專案的錄製回放頁允許主螢幕回放，填寫唯一動作名稱及起點。自行準備遊戲，開始錄製並等待準備時間，操作完成後停止並儲存。可改名、修改起點、刪除及匯入匯出 JSON，重啟後仍可讀取。
+在專案頁允許虛擬螢幕回放，填寫唯一名稱和起點。在主螢幕透過浮動控制項錄製人工觸控，停止並儲存。可改名、修改起點、刪除及匯入匯出 JSON；舊存檔及專案開關繼續有效。
 
-恢復相同起點及佈局後，說「回放該專案的『起點到終點』一次」。AI 先查真實 ID，再用 `phone_game_replay` 回放；不需要截圖或 Jev。主螢幕有倒數與浮動停止控制，`phone_game_stop` 共用停止通道。手動停止後需重新啟用。
+在助手虛擬螢幕恢復起點與配置，說「在虛擬螢幕回放該專案的『起點到終點』一次」。AI 查真實 ID 及 `virtualScreenReplay`，再呼叫 `phone_game_replay`。聊天回放使用目前任務的虛擬螢幕，必要時安全開啟遊戲；可先以 `phone_launch_app` 準備起點。設定回放建立原尺寸的專用虛擬螢幕，完成後釋放。無需截圖或 Jev，可由通知或設定停止。主螢幕準備後先按 Home 留在背景；不搶占使用者或其他任務的遊戲。手動停止後需在設定重新啟用，`phone_game_stop` 共用停止通道。
 
-最多三指、單條 120 秒／6000 事件；最多十次重複及累計 120 秒。需 helper 有權限讀取唯一直接連接的 Type-B 觸控裝置。`replay_complete` 僅表示輸入已投遞，`gameplayVerified=false`。見[錄製指南](../LXGAMEQA_RECORDING.md)。
+最多三指、單條 120 秒／6000 事件；最多十次重複及累計 120 秒。helper 需能讀取唯一直接連接的 Type-B 裝置。`replay_complete` 僅表示输入投遞，`gameplayVerified=false`。見[錄製指南](../LXGAMEQA_RECORDING.md)。
 
 ## 從原始碼建置
 
@@ -48,7 +48,7 @@ Linux/macOS 使用 `./gradlew :app:assemblePerf`。perf 不可除錯，使用本
 
 0.1.52 APK 源提交為 `6e92a5b512f00123ec1a7207c67ae1714a3f08b3`。選定的 165 項 core、42 項 Android JVM 測試及資源、簽章、對齊和完整性檢查通過，非全倉庫測試。未執行真機、模擬器或遊戲驗證，由使用者驗收。
 
-虛擬螢幕 `frame_unavailable` 仍未修復；Jev 依賴該通道，主螢幕回放使用獨立路徑。回放需相同遊戲、Android 使用者、尺寸及旋轉。隨機障礙及起點差異影響結果，沒有通用遊戲求解器。觀察圖像發送到自己的 Jev 介面；存檔不含金鑰、影片或截圖，卸載前先匯出。
+虛擬螢幕 `frame_unavailable` 仍未修復；Jev 依賴該觀察通道，虛擬螢幕存檔回放不要求取得畫面。需相同遊戲、Android 使用者和精確邏輯尺寸；原錄製與虛擬螢幕自然旋轉可不同，回放期間旋轉或目標變化會停止。隨機障礙與起點會影響結果。觀察圖片發送至自己的 Jev；存檔不含金鑰、影片或截圖，卸載前先匯出。
 
 ## 文件導航
 
@@ -62,4 +62,4 @@ Linux/macOS 使用 `./gradlew :app:assemblePerf`。perf 不可除錯，使用本
 
 ## 授權與致謝
 
-基於 wangzan101 的 Mika 提交 `55f9d837e23c8aa8f0daf6d08228d0c7eb08db8d`（0.1.49／50），非上游官方版本；圖稿由定製方提供。[Apache-2.0](../../LICENSE)、[NOTICE](../../NOTICE)及[第三方授權](../../licenses/THIRD_PARTY_NOTICES.md)保留。為相容性保留 `com.wangzan101.mika` 及包、類別、工具、儲存路徑和協議鍵。現版本為 0.1.52／53。
+基於 wangzan101 的 Mika 提交 `55f9d837e23c8aa8f0daf6d08228d0c7eb08db8d`（0.1.49／50），非上游官方版本；圖稿由定製方提供。[Apache-2.0](../../LICENSE)、[NOTICE](../../NOTICE)及[第三方授權](../../licenses/THIRD_PARTY_NOTICES.md)保留。為相容性保留 `com.wangzan101.mika` 及包、類別、工具、儲存路徑和協議鍵。現版本為 0.1.53／54。

@@ -14,6 +14,8 @@ import com.wangzan101.mika.R
 import com.wangzan101.mika.ui.gameMacroStatusResource
 import com.wangzan101.mika.cap.phone.PhoneServices
 import com.wangzan101.mika.cap.phone.a11y.ScreenAccessibility
+import com.wangzan101.mika.cap.phone.display.AgentDisplay
+import com.wangzan101.mika.cap.phone.shell.ShellService
 import com.wangzan101.mika.core.cap.phone.game.*
 import com.wangzan101.mika.settings.GameSettings
 import com.wangzan101.mika.settings.GameRecordingStore
@@ -25,7 +27,7 @@ import java.io.Closeable
 import java.util.UUID
 import java.util.concurrent.Executors
 
-/** Visible foreground session; explicit controls stay above the actual game on the main display. */
+/** Main-screen manual capture; replay is restricted to a helper-owned virtual display. */
 class GameMacroService : Service() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var work: Job? = null
@@ -45,6 +47,8 @@ class GameMacroService : Service() {
     private var saving = false
     private var result = GameInputResult("cancelled")
     private var playbackCompletion: CompletableDeferred<GameInputResult>? = null
+    private var replayTarget: GameReplayTarget? = null
+    private var ownedReplayDisplay: AgentDisplay? = null
     private var finished = false
 
     override fun onBind(intent: Intent?) = null
@@ -77,9 +81,9 @@ class GameMacroService : Service() {
                 val sh = PhoneServices.of(this@GameMacroService).hub.shell.value
                     ?: return@launch end(GameInputResult("helper_unavailable"))
                 shell = sh; owner = Binder()
-                showOverlay()
                 val mode = intent?.getStringExtra("mode")
                 if (mode == "record") {
+                    showOverlay()
                     recordName = intent.getStringExtra("name").orEmpty().trim()
                     startingState = intent.getStringExtra("startingState").orEmpty().trim()
                     require(recordName.isNotBlank() && recordName.length <= 80 && startingState.length <= 500)
@@ -95,20 +99,27 @@ class GameMacroService : Service() {
                         ?: return@launch end(GameInputResult("recording_unavailable"))
                     val repeats = intent.getIntExtra("repeats", 1)
                     require(repeats in 1..10 && r.durationMs * repeats <= GAME_RECORDING_MAX_MS)
-                    openGame(p)
+                    r.validate()
+                    if (!settingsValid(p)) throw MacroError("target_changed")
+                    val target = GameMacroRuntime.replayHost?.prepare(r) ?: openReplayGame(p, r)
+                    if (target.displayId <= Display.DEFAULT_DISPLAY || !r.matchesReplay(p, target.width, target.height))
+                        throw MacroError("layout_mismatch")
+                    replayTarget = target
+                    shell = target.shell
                     publish("replay_countdown", name = r.name)
-                    delay(3000)
-                    val g = currentGeometry()
-                    if (!r.matches(p, g.first, g.second, g.third)) return@launch end(GameInputResult("layout_mismatch"))
-                    geometry = g
+                    repeat(30) {
+                        if (!settingsValid(p) || !target.valid()) throw MacroError("target_changed")
+                        delay(100)
+                    }
                     repeat(repeats) {
-                        if (!settingsValid(p)) return@launch end(GameInputResult("target_changed"))
-                        val task = withContext(Dispatchers.IO) { sh.topTaskId(0) }
+                        if (!settingsValid(p) || !target.valid()) return@launch end(GameInputResult("target_changed"))
                         publish("replaying", name = r.name)
                         val returned = CompletableDeferred<GameInputResult>(); playbackCompletion = returned
+                        val token = owner!!
                         EXECUTOR.execute {
                             val value = runCatching {
-                                val b = sh.executeGameRecording(task, p.packageName, g.first, g.second, g.third, Json.encodeToString(r.timeline), owner!!)
+                                val b = target.shell.executeGameRecordingOnDisplay(target.displayId, target.taskId, p.packageName,
+                                    target.width, target.height, target.rotation, Json.encodeToString(r.timeline), token)
                                 decode(b)
                             }.getOrDefault(GameInputResult("transport_failed", released = false))
                             returned.complete(value)
@@ -118,25 +129,19 @@ class GameMacroService : Service() {
                     }
                     end(GameInputResult("replay_complete", r.timeline.events.size * repeats))
                 } else end(GameInputResult("invalid_configuration"))
-            } catch (e: CancellationException) { throw e }
+            } catch (_: TimeoutCancellationException) { end(GameInputResult("input_timeout", released = false)) }
+            catch (e: CancellationException) { throw e }
             catch (e: MacroError) { end(GameInputResult(e.reason)) }
+            catch (e: GameReplayError) { end(GameInputResult(e.reason)) }
             catch (_: IllegalArgumentException) { end(GameInputResult("invalid_configuration")) }
             catch (_: Exception) { end(GameInputResult("recording_failed")) }
         }
         return START_NOT_STICKY
     }
     private suspend fun whilePlayback(returned: CompletableDeferred<GameInputResult>, p: GameProfile): GameInputResult {
-        try {
-            return withTimeout(GAME_RECORDING_MAX_MS + 2000) {
-                while (!returned.isCompleted) {
-                    if (!settingsValid(p)) throw MacroError("target_changed")
-                    delay(100)
-                }
-                returned.await()
-            }
-        } finally {
-            if (!returned.isCompleted) withContext(NonCancellable + Dispatchers.IO) { shell?.cancelGameRecordingPlayback(owner!!) }
-        }
+        return awaitGamePlayback(returned,
+            valid = { settingsValid(p) && replayTarget?.valid?.invoke() == true },
+            cancel = { withContext(Dispatchers.IO) { shell?.cancelGameRecordingPlayback(owner!!) } })
     }
     private fun settingsValid(p: GameProfile): Boolean {
         val saved = GameSettings.get(this).state.value
@@ -162,11 +167,61 @@ class GameMacroService : Service() {
         if (!ready) throw MacroError("target_changed")
     }
     private fun currentGeometry(): Triple<Int, Int, Int> {
-        val d = getSystemService(DisplayManager::class.java).getDisplay(0) ?: throw MacroError("layout_mismatch")
+        return displayGeometry(Display.DEFAULT_DISPLAY) ?: throw MacroError("layout_mismatch")
+    }
+    private fun displayGeometry(id: Int): Triple<Int, Int, Int>? {
+        val d = getSystemService(DisplayManager::class.java).getDisplay(id) ?: return null
         val size = Point()
         @Suppress("DEPRECATION")
         d.getRealSize(size)
         return Triple(size.x, size.y, d.rotation)
+    }
+    private suspend fun openReplayGame(p: GameProfile, r: GameRecording): GameReplayTarget {
+        if (!r.matchesReplay(p, r.width, r.height)) throw MacroError("layout_mismatch")
+        val sh = shell ?: throw MacroError("helper_unavailable")
+        val manager = getSystemService(DisplayManager::class.java)
+        val metrics = android.util.DisplayMetrics()
+        @Suppress("DEPRECATION")
+        manager.getDisplay(Display.DEFAULT_DISPLAY).getRealMetrics(metrics)
+        // Use the original logical pixel dimensions, keeping the normalized recording unchanged.
+        // AgentDisplay drains its ImageReader even when preview capture is unavailable.
+        var created: AgentDisplay? = null
+        val display = try {
+            withContext(Dispatchers.IO) {
+                AgentDisplay(sh, r.width, r.height, metrics.densityDpi, manager).also { created = it }
+            }
+        } catch (e: CancellationException) {
+            // withContext can discard a newly created display if stop arrives during its Binder call.
+            withContext(NonCancellable + Dispatchers.IO) { created?.release() }
+            throw e
+        }
+        ownedReplayDisplay = display
+        val code = withContext(Dispatchers.IO) { sh.startApp(display.displayId, p.packageName) }
+        when (code) {
+            ShellService.START_OK -> Unit
+            ShellService.START_IN_USE_ON_MAIN -> throw MacroError("app_in_use_by_user")
+            ShellService.START_IN_USE_BY_OTHER -> throw MacroError("app_in_use_by_other_task")
+            else -> throw MacroError("game_launch_failed")
+        }
+        val task = withTimeoutOrNull(10000) {
+            while (true) {
+                if (!settingsValid(p)) throw MacroError("target_changed")
+                val id = withContext(Dispatchers.IO) { sh.topTaskId(display.displayId) }
+                val pkg = withContext(Dispatchers.IO) { sh.packageOfTask(id) }
+                val g = displayGeometry(display.displayId)
+                if (id >= 0 && pkg == p.packageName && g != null && r.matchesReplay(p, g.first, g.second))
+                    return@withTimeoutOrNull id
+                delay(100)
+            }
+            @Suppress("UNREACHABLE_CODE") -1
+        } ?: throw MacroError("layout_mismatch")
+        val g = displayGeometry(display.displayId) ?: throw MacroError("target_changed")
+        return GameReplayTarget(sh, display.displayId, task, g.first, g.second, g.third) {
+            withContext(Dispatchers.IO) {
+                sh.topTaskId(display.displayId) == task && sh.packageOfTask(task) == p.packageName &&
+                    displayGeometry(display.displayId) == g
+            }
+        }
     }
     internal fun beginRecording() {
         if (recording || saving || GameMacroRuntime.state.value.status != "armed") return
@@ -235,6 +290,8 @@ class GameMacroService : Service() {
                 val cleaned = withTimeoutOrNull(1500) { returned.await() }
                 if (cleaned?.released != true) { result = GameInputResult("release_unconfirmed", released = false); GameRunControls.stopAll() }
             }
+            ownedReplayDisplay?.let { display -> withContext(Dispatchers.IO) { display.release() } }
+            ownedReplayDisplay = null
             stopSelf()
         }
     }
@@ -270,6 +327,7 @@ class GameMacroService : Service() {
     override fun onDestroy() {
         work?.cancel()
         shell?.let { sh -> owner?.let { token -> EXECUTOR.execute { runCatching { sh.stopGameRecording(token, false) }; runCatching { sh.cancelGameRecordingPlayback(token) } } } }
+        ownedReplayDisplay?.let { display -> EXECUTOR.execute { display.release() } }; ownedReplayDisplay = null
         overlay?.let { runCatching { windowManager?.removeView(it) } }; overlay = null
         control?.close(); control = null
         scope.cancel()

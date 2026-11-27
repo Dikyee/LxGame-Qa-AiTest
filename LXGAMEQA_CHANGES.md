@@ -101,3 +101,26 @@ are recorded in the delivery report.
   user's existing local proxy. The prepared source-snapshot fallback was not
   published. Details are recorded in [the publication note](docs/LXGAMEQA_PUBLICATION.md).
 - No APKs, local credentials or signing keys are added to the source repository.
+
+## Virtual-screen recording replay (2026-11-27)
+
+- Version 0.1.53 / versionCode 54 moves saved touch playback to helper-owned
+  virtual displays. Manual capture continues on the physical main screen.
+- Chat playback borrows the owning task's display and guarded launch flow;
+  Settings playback creates a dedicated display using the recording's logical
+  pixel dimensions. User foreground games and other tasks are not taken away.
+- Version-one archives, normalized touch coordinates, IDs and project replay
+  permissions are retained. The physical capture rotation need not equal the
+  virtual display's natural rotation; exact logical dimensions are required.
+- AIDL transaction 72 explicitly binds long playback to its virtual display.
+  Transactions 67–71 retain their numbers; legacy main-screen replay 70 now
+  rejects input. Stop, cancellation, target changes and display disposal share
+  the virtual-input release path. No screenshot or Jev is required for replay.
+- Updated all twelve recording UI languages, tool contracts and translated
+  instructions. Added archive compatibility, target-loss and playback monitor
+  regression tests. The existing mock game protocol fixture now uses an
+  explicit loopback address so Windows hostname canonicalization cannot make
+  its local cleartext endpoint look remote.
+- Package identifiers, brand artwork, hidden settings, disabled upstream
+  updates and original/third-party attribution are unchanged. Device and
+  actual-game verification remain user acceptance work.

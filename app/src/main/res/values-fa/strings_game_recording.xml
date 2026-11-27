@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_macro_title">ضبط و بازپخش عملیات</string>
-    <string name="game_macro_help">نام حرکت و وضعیت آغاز را وارد کنید. بازی را آماده کنید و از کنترل شناور ضبط را آغاز کنید. فقط لمس‌ها ذخیره می‌شوند؛ حداکثر ۱۲۰ ثانیه و ۶۰۰۰ رویداد. بازپخش روی صفحه اصلی بدون تصویر یا Jev انجام می‌شود؛ همان چیدمان و وضعیت آغاز را آماده کنید.</string>
-    <string name="game_macro_allow">اجازه بازپخش این پروژه روی صفحه اصلی</string>
+    <string name="game_macro_help">لمس‌های دستی را با کنترل شناور روی صفحه اصلی ضبط کنید؛ حداکثر ۱۲۰ ثانیه و ۶۰۰۰ رویداد. بازپخش روی صفحه مجازی دستیار و بدون تصویر یا Jev انجام می‌شود. حالت شروع و چیدمان یکسان را آماده کرده و بازی را در پس‌زمینه بگذارید.</string>
+    <string name="game_macro_allow">اجازه بازپخش روی صفحه مجازی</string>
     <string name="game_macro_new">ضبط جدید</string>
     <string name="game_macro_name">نام حرکت</string>
     <string name="game_macro_start">وضعیت آغاز</string>
@@ -17,7 +17,7 @@
     <string name="game_macro_edit">ویرایش نام و وضعیت آغاز</string>
     <string name="game_macro_export">صدور حرکت</string>
     <string name="game_macro_import">ورود حرکت</string>
-    <string name="game_macro_notification">ضبط یا بازپخش بازی فعال است. از کنترل شناور متوقف کنید.</string>
+    <string name="game_macro_notification">ضبط یا بازپخش فعال است. از این اعلان یا تنظیمات خودکارسازی بازی متوقف کنید.</string>
     <string name="game_macro_metrics">%1$d ثانیه · %2$d رویداد</string>
     <string name="game_macro_preparing">آماده‌سازی یا شمارش معکوس</string>
     <string name="game_macro_armed">آغاز بازی را آماده کنید و ضبط را شروع کنید</string>
@@ -28,10 +28,12 @@
     <string name="game_macro_permission">دریافت لمس در دسترس نیست یا پشتیبانی نمی‌شود. دستیار تلفن را بررسی کنید؛ برخی سیستم‌ها اجازه این روش را نمی‌دهند.</string>
     <string name="game_macro_empty_recording">لمسی ضبط نشده است. دوباره شروع کنید و بازی را کنترل کنید.</string>
     <string name="game_macro_layout">اندازه یا جهت صفحه متفاوت است. چیدمان زمان ضبط را بازگردانید.</string>
-    <string name="game_macro_disabled">ابتدا بازپخش این پروژه روی صفحه اصلی را مجاز کنید.</string>
-    <string name="game_macro_virtual">بازی روی صفحه مجازی است. کار را پایان دهید یا کنترل را بگیرید.</string>
-    <string name="game_macro_helper">دستیار تلفن را با این نسخه دوباره راه‌اندازی کنید و دسترس‌پذیری را برای نمایش توقف فعال کنید.</string>
+    <string name="game_macro_disabled">ابتدا بازپخش مجازی این پروژه را فعال کنید.</string>
+    <string name="game_macro_virtual">بازی روی صفحه دستیار است. پیش از ضبط دستی روی صفحه اصلی، کار را پایان دهید یا کنترل را تحویل بگیرید.</string>
+    <string name="game_macro_helper">دستیار تلفن را با این نسخه دوباره راه‌اندازی کنید. ضبط دستی برای کنترل شناور به دسترس‌پذیری هم نیاز دارد.</string>
     <string name="game_macro_limit">به سقف زمان یا رویداد رسیدید. حرکت کوتاه‌تری ضبط کنید؛ کل بازپخش تا ۱۲۰ ثانیه است.</string>
     <string name="game_macro_invalid">نام، فایل و تکرارها را بررسی کنید. نام‌ها در پروژه باید یکتا باشند. ضبط ناقص یا نامعتبر ذخیره نمی‌شود.</string>
     <string name="game_macro_replay">بازپخش حرکت</string>
+    <string name="game_macro_main_busy">بازی روی صفحه اصلی در حال استفاده است. با Home آن را در پس‌زمینه بگذارید و بازپخش مجازی را دوباره امتحان کنید.</string>
+    <string name="game_macro_other_busy">کار دیگری از دستیار از این بازی استفاده می‌کند. آن کار را پایان دهید یا بازپخش را در همان کار انجام دهید.</string>
 </resources>

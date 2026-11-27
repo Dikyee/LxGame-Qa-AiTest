@@ -89,7 +89,9 @@ class GameToolsTest {
         val dispatcher = toolDispatcher(FakeScreen(), game = Port(), runSpec = spec)
         val result = dispatcher.execute(Part.ToolCall("profiles", "phone_game_profiles", "{}")).content
         val profile = result.getValue("profiles").jsonArray.single().jsonObject
-        assertTrue(profile.getValue("mainScreenReplay").jsonPrimitive.boolean)
+        assertFalse(profile.getValue("mainScreenReplay").jsonPrimitive.boolean)
+        assertTrue(profile.getValue("virtualScreenReplay").jsonPrimitive.boolean)
+        assertEquals("assistant", profile.getValue("replayDisplay").jsonPrimitive.content)
         assertEquals("Starting platform", profile.getValue("recordings").jsonArray.single().jsonObject.getValue("startingState").jsonPrimitive.content)
     }
     @Test fun savedActionAndExplicitRepeatCountReachReplayPort() = runTest {
@@ -99,6 +101,7 @@ class GameToolsTest {
         assertEquals(Triple("demo", "recorded", 3), port.replayed)
         assertTrue(result.getValue("ok").jsonPrimitive.boolean)
         assertFalse(result.getValue("gameplayVerified").jsonPrimitive.boolean)
+        assertEquals("assistant", result.getValue("replayDisplay").jsonPrimitive.content)
         assertEquals(0, screen.snapshots); assertTrue(screen.calls.isEmpty())
     }
     @Test fun disabledUnknownOrOverBudgetReplayDoesNotCallInputPort() = runTest {

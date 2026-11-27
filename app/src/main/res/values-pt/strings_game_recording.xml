@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_macro_title">Gravar e reproduzir</string>
-    <string name="game_macro_help">Informe nome e estado inicial. Prepare o jogo e toque em Iniciar gravação no controle flutuante. Apenas toques são salvos: até 120 segundos e 6000 eventos. A reprodução usa a tela principal sem imagens ou Jev; prepare o mesmo layout e estado inicial.</string>
-    <string name="game_macro_allow">Permitir reprodução na tela principal</string>
+    <string name="game_macro_help">Grave toques manuais na tela principal com controles flutuantes: até 120 segundos e 6000 eventos. A reprodução usa a tela virtual do assistente sem capturas nem Jev. Prepare o mesmo estado e layout, deixando o jogo em segundo plano.</string>
+    <string name="game_macro_allow">Permitir reprodução na tela virtual</string>
     <string name="game_macro_new">Nova gravação</string>
     <string name="game_macro_name">Nome da ação</string>
     <string name="game_macro_start">Estado inicial</string>
@@ -17,7 +17,7 @@
     <string name="game_macro_edit">Editar nome e estado inicial</string>
     <string name="game_macro_export">Exportar ação</string>
     <string name="game_macro_import">Importar ação</string>
-    <string name="game_macro_notification">Gravação ou reprodução ativa. Use o controle flutuante para parar.</string>
+    <string name="game_macro_notification">Gravação ou reprodução ativa. Pare nesta notificação ou nos ajustes de automação do jogo.</string>
     <string name="game_macro_metrics">%1$d segundos · %2$d eventos</string>
     <string name="game_macro_preparing">Preparação ou contagem regressiva</string>
     <string name="game_macro_armed">Prepare o início do jogo e comece a gravar</string>
@@ -28,10 +28,12 @@
     <string name="game_macro_permission">A captura de toques está indisponível ou não é compatível. Verifique o assistente do telefone; alguns sistemas não permitem este método.</string>
     <string name="game_macro_empty_recording">Nenhum toque gravado. Reinicie e jogue.</string>
     <string name="game_macro_layout">Tamanho ou orientação diferentes. Restaure o layout gravado.</string>
-    <string name="game_macro_disabled">Permita primeiro a reprodução na tela principal deste projeto.</string>
-    <string name="game_macro_virtual">O jogo está na tela virtual. Encerre a tarefa ou assuma o controle.</string>
-    <string name="game_macro_helper">Reinicie o assistente do telefone nesta versão e ative acessibilidade para mostrar o botão de parada.</string>
+    <string name="game_macro_disabled">Primeiro permita a reprodução virtual deste projeto.</string>
+    <string name="game_macro_virtual">O jogo está na tela do assistente. Encerre a tarefa ou assuma o controle antes de gravar manualmente na tela principal.</string>
+    <string name="game_macro_helper">Reinicie o assistente do telefone com esta versão. A gravação manual também exige acessibilidade para os controles flutuantes.</string>
     <string name="game_macro_limit">Limite de duração ou eventos atingido. Grave uma ação menor; o total de reprodução é de 120 segundos.</string>
     <string name="game_macro_invalid">Verifique nome, arquivo e repetições. Nomes devem ser únicos no projeto. Gravações incompletas ou inválidas não são salvas.</string>
     <string name="game_macro_replay">Reproduzir ação</string>
+    <string name="game_macro_main_busy">O jogo está em uso na tela principal. Pressione Home para deixá-lo em segundo plano e tente a reprodução virtual novamente.</string>
+    <string name="game_macro_other_busy">Outra tarefa usa este jogo. Encerre essa tarefa ou reproduza dentro dela.</string>
 </resources>

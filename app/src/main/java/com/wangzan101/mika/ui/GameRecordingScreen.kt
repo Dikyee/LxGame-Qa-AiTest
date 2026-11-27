@@ -158,6 +158,9 @@ internal fun gameMacroStatusResource(status: String): Int = when (status) {
     "layout_mismatch" -> R.string.game_macro_layout
     "replay_disabled" -> R.string.game_macro_disabled
     "game_on_virtual_display" -> R.string.game_macro_virtual
+    "virtual_display_required" -> R.string.game_macro_helper
+    "app_in_use_by_user" -> R.string.game_macro_main_busy
+    "app_in_use_by_other_task" -> R.string.game_macro_other_busy
     "helper_unavailable", "overlay_unavailable", "foreground_service_unavailable", "transport_failed" -> R.string.game_macro_helper
     "duration_limit", "event_limit", "replay_duration_limit" -> R.string.game_macro_limit
     "duplicate_recording_name", "recording_save_failed", "invalid_configuration", "input_invalid", "input_dropped",

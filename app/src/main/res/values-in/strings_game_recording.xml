@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="game_macro_title">Rekam dan putar ulang</string>
-    <string name="game_macro_help">Isi nama dan kondisi awal. Siapkan game lalu mulai dari kontrol mengambang. Hanya sentuhan yang disimpan: hingga 120 detik dan 6000 peristiwa. Pemutaran di layar utama tidak memerlukan gambar atau Jev; siapkan tata letak dan kondisi awal yang sama.</string>
-    <string name="game_macro_allow">Izinkan pemutaran di layar utama</string>
+    <string name="game_macro_help">Rekam sentuhan manual di layar utama dengan kontrol mengambang: maksimal 120 detik dan 6000 peristiwa. Putar ulang di layar virtual asisten tanpa tangkapan layar atau Jev. Siapkan keadaan awal dan tata letak yang sama, lalu biarkan game di latar belakang.</string>
+    <string name="game_macro_allow">Izinkan putar ulang layar virtual</string>
     <string name="game_macro_new">Rekaman baru</string>
     <string name="game_macro_name">Nama aksi</string>
     <string name="game_macro_start">Kondisi awal</string>
@@ -17,7 +17,7 @@
     <string name="game_macro_edit">Ubah nama dan kondisi awal</string>
     <string name="game_macro_export">Ekspor aksi</string>
     <string name="game_macro_import">Impor aksi</string>
-    <string name="game_macro_notification">Perekaman atau pemutaran game aktif. Hentikan melalui kontrol mengambang.</string>
+    <string name="game_macro_notification">Perekaman atau putar ulang aktif. Hentikan dari notifikasi ini atau pengaturan otomatisasi game.</string>
     <string name="game_macro_metrics">%1$d detik · %2$d peristiwa</string>
     <string name="game_macro_preparing">Persiapan atau hitung mundur</string>
     <string name="game_macro_armed">Siapkan posisi awal lalu mulai merekam</string>
@@ -28,10 +28,12 @@
     <string name="game_macro_permission">Perekaman sentuhan tidak tersedia atau tidak didukung. Periksa asisten telepon; beberapa sistem tidak mengizinkannya.</string>
     <string name="game_macro_empty_recording">Tidak ada sentuhan terekam. Mulai lagi dan mainkan game.</string>
     <string name="game_macro_layout">Ukuran atau orientasi layar berbeda. Pulihkan tata letak rekaman.</string>
-    <string name="game_macro_disabled">Izinkan pemutaran di layar utama untuk proyek ini dahulu.</string>
-    <string name="game_macro_virtual">Game ada di layar virtual. Akhiri tugas atau ambil alih.</string>
-    <string name="game_macro_helper">Mulai ulang asisten telepon dengan versi ini dan aktifkan aksesibilitas agar kontrol berhenti tampil.</string>
+    <string name="game_macro_disabled">Izinkan putar ulang virtual untuk proyek ini terlebih dahulu.</string>
+    <string name="game_macro_virtual">Game ada di layar asisten. Akhiri tugas atau ambil alih sebelum merekam manual di layar utama.</string>
+    <string name="game_macro_helper">Mulai ulang asisten ponsel dengan versi ini. Perekaman manual juga memerlukan aksesibilitas untuk kontrol mengambang.</string>
     <string name="game_macro_limit">Batas durasi atau peristiwa tercapai. Rekam aksi lebih pendek; total pemutaran maksimal 120 detik.</string>
     <string name="game_macro_invalid">Periksa nama, berkas, dan pengulangan. Nama harus unik dalam proyek. Rekaman tidak lengkap atau tidak valid tidak disimpan.</string>
     <string name="game_macro_replay">Putar aksi</string>
+    <string name="game_macro_main_busy">Game sedang digunakan di layar utama. Tekan Home untuk membiarkannya di latar belakang, lalu coba putar ulang virtual.</string>
+    <string name="game_macro_other_busy">Tugas asisten lain sedang menggunakan game ini. Akhiri tugas itu atau putar ulang di dalamnya.</string>
 </resources>

@@ -231,6 +231,9 @@ class ShizukuShellUserService : IMikaShell.Stub {
     override fun executeGameRecording(taskId: Int, packageName: String, width: Int, height: Int, rotation: Int, timeline: String, owner: IBinder): Bundle =
         delegate.executeGameRecording(taskId, packageName, width, height, rotation, timeline, owner)
     override fun cancelGameRecordingPlayback(owner: IBinder) = delegate.cancelGameRecordingPlayback(owner)
+    override fun executeGameRecordingOnDisplay(displayId: Int, taskId: Int, packageName: String, width: Int, height: Int,
+                                               rotation: Int, timeline: String, owner: IBinder): Bundle =
+        delegate.executeGameRecordingOnDisplay(displayId, taskId, packageName, width, height, rotation, timeline, owner)
 
     override fun onTransact(code: Int, data: Parcel, reply: Parcel?, flags: Int): Boolean {
         if (code == DESTROY_AIDL_TRANSACTION || code == DESTROY_RAW_TRANSACTION) {

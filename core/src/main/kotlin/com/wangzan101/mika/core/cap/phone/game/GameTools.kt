@@ -22,7 +22,10 @@ internal object PhoneGameProfiles : PhoneTool {
             put("id", p.id); put("name", p.name); put("app", p.packageName); put("landscape", p.landscape)
             put("jev", p.useJev); put("skillMs", p.skillMs); put("realtime", p.realtime)
             put("decisionMs", p.decisionMs); put("controlLeaseMs", p.controlLeaseMs); put("observationMs", p.observationMs)
-            put("mainScreenReplay", ctx.phone.game!!.replayAllowed(p.id))
+            put("virtualScreenReplay", ctx.phone.game!!.replayAllowed(p.id))
+            // Retain the old response key without suggesting that main-screen input is still supported.
+            put("mainScreenReplay", false)
+            put("replayDisplay", "assistant")
             put("recordings", JsonArray(ctx.phone.game!!.recordings(p.id).map { r -> buildJsonObject {
                 put("id", r.id); put("name", r.name); put("startingState", r.startingState)
                 put("durationMs", r.durationMs); put("width", r.width); put("height", r.height); put("rotation", r.rotation)
@@ -36,7 +39,7 @@ internal object PhoneGameReplay : PhoneTool {
     override val verb = Verb.GameReplay
     override val risk = Risk.Write
     override val label = "回放游戏录制"
-    override val offScreen = true // A deliberately authorized main-screen macro, independent of virtual-screen frames.
+    override val offScreen = true // Can prepare the task's virtual display without requiring an observed frame.
     override val showsScreenAfter = false
     override val logged = true
     override val sandboxCallable = false
@@ -62,6 +65,7 @@ internal object PhoneGameReplay : PhoneTool {
         return ToolExecution(buildJsonObject {
             put("ok", result.status == "replay_complete" && result.released)
             put("status", result.status); put("eventsSent", result.eventsSent); put("released", result.released)
+            put("replayDisplay", "assistant")
             put("gameplayVerified", false)
         })
     }

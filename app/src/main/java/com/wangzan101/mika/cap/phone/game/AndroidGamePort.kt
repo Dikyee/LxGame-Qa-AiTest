@@ -10,6 +10,7 @@ import com.wangzan101.mika.cap.phone.a11y.AndroidScreen
 import com.wangzan101.mika.core.cap.phone.game.*
 import com.wangzan101.mika.core.decision.DecisionProtocol
 import com.wangzan101.mika.core.uistate.ScreenPort
+import com.wangzan101.mika.core.uistate.ActionResult
 import com.wangzan101.mika.settings.DecisionSettings
 import com.wangzan101.mika.settings.GameSettings
 import kotlinx.coroutines.*
@@ -41,7 +42,29 @@ class AndroidGamePort(
         .filter { it.profileId == profileId && it.packageName == profiles().find { p -> p.id == profileId }?.packageName }
     override fun replayAllowed(profileId: String) = profileId in com.wangzan101.mika.settings.GameRecordingStore.get(context).state.value.replayProjects
     override suspend fun replay(profileId: String, recordingId: String, repeats: Int): GameInputResult =
-        GameMacroRuntime.replay(context, profileId, recordingId, repeats)
+        GameMacroRuntime.replay(context, profileId, recordingId, repeats, GameReplayHost { r ->
+            val p = currentProfile(profileId) ?: throw GameReplayError("profile_unavailable")
+            val before = screen()
+            if (before?.handedOver() == true) throw GameReplayError("target_changed")
+            if (before != null && !gateReady()) throw GameReplayError("target_changed")
+            // Opening through the existing guarded task port retains app reservations, audio policy,
+            // takeover protection and task cleanup. It may wait briefly for a frame, but does not require one.
+            if (before?.target?.value?.packageName != p.packageName || before?.hasDisplay != true) {
+                val opened = guarded.openApp(p.packageName, false)
+                if (opened is ActionResult.Failed) throw GameReplayError(opened.reason)
+            }
+            val s = screen() ?: throw GameReplayError("helper_unavailable")
+            val t = s.target.value ?: throw GameReplayError("target_changed")
+            if (!r.matchesReplay(p, s.screenWidth, s.screenHeight)) throw GameReplayError("layout_mismatch")
+            if (!valid(p)) throw GameReplayError("target_changed")
+            val width = s.screenWidth; val height = s.screenHeight
+            val rotation = context.getSystemService(DisplayManager::class.java).getDisplay(s.displayId)?.rotation
+                ?: throw GameReplayError("target_changed")
+            GameReplayTarget(s.shell, s.displayId, t.taskId, width, height, rotation) {
+                screen() === s && s.target.value == t && s.screenWidth == width && s.screenHeight == height &&
+                    context.getSystemService(DisplayManager::class.java).getDisplay(s.displayId)?.rotation == rotation && valid(p)
+            }
+        })
     override fun currentProfile(id: String) = profiles().find { enabled() && it.id == id }
 
     override suspend fun run(request: GameRequest): GameRunResult = supervisorScope {
