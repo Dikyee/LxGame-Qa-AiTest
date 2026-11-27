@@ -95,6 +95,9 @@ are recorded in the delivery report.
   checks. No test assertions were removed for the documentation change.
 - Added portable build instructions and a versioned delivery record with APK
   checksums. The documentation commit does not rebuild the existing APKs.
-- Project publication targets `Dikyee/LxGame-Qa-AiTest`; the original upstream
-  remote and history are retained. No APKs, local credentials or signing keys
-  are added to the source repository.
+- Project publication targets `Dikyee/LxGame-Qa-AiTest`. The first GitHub main
+  is a complete current-source snapshot; the original development branch and
+  history remain local. Historical blob downloads repeatedly failed, so the
+  initial publication does not include the earlier commit chain. Details are
+  recorded in [the publication note](docs/LXGAMEQA_PUBLICATION.md).
+- No APKs, local credentials or signing keys are added to the source repository.
