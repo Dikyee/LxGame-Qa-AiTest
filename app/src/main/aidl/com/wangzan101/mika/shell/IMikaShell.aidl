@@ -150,6 +150,10 @@ interface IMikaShell {
     // Bounded calibrated multi-pointer stream, bound to one top task on a helper-owned display.
     Bundle executeGameTimeline(int displayId, int taskId, String packageName, int width, int height, int rotation, String timeline, IBinder owner) = 62;
     void cancelGameTimeline(IBinder owner) = 63;
+    // Persistent calibrated controller. execute blocks until release; updates and state use separate Binder calls.
+    Bundle executeGameControl(int displayId, int taskId, String packageName, int width, int height, int rotation, String spec, IBinder owner) = 64;
+    Bundle updateGameControl(IBinder owner, String command) = 65;
+    Bundle gameControlState(IBinder owner) = 66;
 
     // 沿用早先定下的销毁事务号;AIDL 要求要么全部方法编号要么都不编号
     void destroy() = 16777114;
