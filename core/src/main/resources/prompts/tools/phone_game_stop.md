@@ -1,1 +1,1 @@
-Request cancellation and release of touches owned by this task's game controller. The Settings game page also has a Stop control. stop_requested does not confirm game success or completion of input cleanup.
+Request cancellation and touch release for active game controllers. The Settings game page also has a Stop control. Stopping latches game control until the human presses Re-enable game control in Settings; models cannot clear this latch. stop_requested does not confirm game success or completion of input cleanup.

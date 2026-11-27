@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_realtime">قرارات Jev المستمرة</string>
+    <string name="game_realtime_help">تستمر المراقبة أثناء الحركة ويحدد الاتجاه والأزرار بطلب واحد. انتهاء صلاحية الأمر يحرر اللمس. قس التأخير باختبار الصورة أولا. الصلاحية مقيدة بالأمر ومهلة الصورة؛ التصوير الأسرع لا يضمن قرارا أسرع.</string>
+    <string name="game_observation_ms">فاصل التقاط الصورة</string>
+    <string name="game_lease_ms">أقصى صلاحية للأمر</string>
+    <string name="game_cooldown_ms">فاصل تكرار الزر</string>
+    <string name="game_realtime_validation">راجع المعايرة والاسم والحزمة. الصورة 100…1000 مللي ثانية، الأمر 250…3000، الأزرار 100…5000. يلزم تفعيل Jev.</string>
+    <string name="game_copy_realtime">نسخ مثال التحكم المستمر</string>
+    <string name="game_sample_realtime">افتح %1$s بملفه واستخدم realtime للمراقبة أثناء التحرك يمينا والقفز فوق العوائق المرئية. بحد أقصى 10 قرارات و15 ثانية. توقف عند الشك وأبلغ التأخير وتحرير اللمس.</string>
+    <string name="game_copy_probe">نسخ اختبار الصورة</string>
+    <string name="game_sample_probe">افتح %1$s بملفه واستخدم probe لمراقبة الصور عبر Jev دون لمس الأزرار. بحد أقصى 5 طلبات و15 ثانية. أبلغ P50 وP95 والقرارات المنتهية. هذا اختبار نقل الصورة وليس دقة التعرف.</string>
+    <string name="game_paused">تم إيقاف التحكم. أعد تفعيله هنا قبل تشغيل جديد.</string>
+    <string name="game_resume">إعادة تفعيل التحكم</string>
+    <string name="game_status_probe">اكتمل اختبار الصورة دون لمس</string>
+    <string name="game_status_control_expired">انتهى الأمر أو تأكيد الإدخال؛ توقف</string>
+    <string name="game_status_realtime_disabled">فعّل القرارات المستمرة في الملف</string>
+    <string name="game_decision_metrics">الطلبات %1$d · المطبقة %2$d · P50 %3$d مللي ثانية · P95 %4$d · عمر الصورة P95 %5$d</string>
+    <string name="game_decision_errors">مهلات القرار %1$d · الردود المنتهية %2$d</string>
+    <string name="game_decision_http">خدمة القرار HTTP %1$d</string>
+    <string name="game_control_metrics">أحداث الإدخال %1$d · آخر أمر مطبق %2$d</string>
+    <string name="game_status_auth">فشلت مصادقة القرار. راجع مفتاح API وأذونات الوصول.</string>
+</resources>

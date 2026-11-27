@@ -193,6 +193,12 @@ class ShellService(
 
     override fun cancelGameTimeline(owner: IBinder) = gameInput.cancel(owner)
 
+    override fun executeGameControl(displayId: Int, taskId: Int, packageName: String, width: Int, height: Int,
+                                    rotation: Int, spec: String, owner: IBinder): Bundle =
+        gameInput.executeControl(displayId, taskId, packageName, width, height, rotation, spec, owner)
+    override fun updateGameControl(owner: IBinder, command: String): Bundle = gameInput.updateControl(owner, command)
+    override fun gameControlState(owner: IBinder): Bundle = gameInput.controlState(owner)
+
     override fun releaseDisplay(displayId: Int) {
         gameInput.cancelDisplay(displayId)
         awake.stop(displayId)

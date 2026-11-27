@@ -34,6 +34,8 @@ class DecisionSettings(
     private val file = File(dir, "decision-model.bin")
     private val mutable = MutableStateFlow(runCatching { read()?.first }.getOrNull() ?: DecisionConfig())
     val state: StateFlow<DecisionConfig> = mutable.asStateFlow()
+    private val changes = MutableStateFlow(0L)
+    val revision: StateFlow<Long> = changes.asStateFlow()
 
     @Synchronized fun apiKey(): String = runCatching {
         read()?.takeIf { it.first == state.value }?.second.orEmpty()
@@ -71,6 +73,7 @@ class DecisionSettings(
             tmp.writeBytes(cipher.encrypt(bytes))
             Files.move(tmp.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE)
             mutable.value = next
+            changes.value = changes.value + 1
         } finally { bytes.fill(0); tmp.delete() }
     }
 

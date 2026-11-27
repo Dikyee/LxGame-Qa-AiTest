@@ -19,7 +19,8 @@ internal object PhoneGameProfiles : PhoneTool {
         put("ok", true)
         put("profiles", JsonArray(ctx.phone.game!!.profiles().map { p -> buildJsonObject {
             put("id", p.id); put("name", p.name); put("app", p.packageName); put("landscape", p.landscape)
-            put("jev", p.useJev); put("skillMs", p.skillMs)
+            put("jev", p.useJev); put("skillMs", p.skillMs); put("realtime", p.realtime)
+            put("decisionMs", p.decisionMs); put("controlLeaseMs", p.controlLeaseMs); put("observationMs", p.observationMs)
             putJsonObject("skills") { p.skills().forEach { (k, v) -> put(k, v) } }
         } }))
     }, followUpTools = listOf(Verb.GameRun))
@@ -34,15 +35,15 @@ internal object PhoneGameRun : PhoneTool {
     override val logged = true
     override val def = ToolDef("phone_game_run", Prompts.tool("phone_game_run"), mapOf(
         "profile" to str("ID returned by phone_game_profiles. Launch that exact app before using this tool."),
-        "mode" to str("skill, explicit move, or bounded Jev adaptive selection.", listOf("skill", "move", "adaptive")),
+        "mode" to str("skill, move, adaptive short skills, realtime continuous Jev control, or probe observations without touches.", listOf("skill", "move", "adaptive", "realtime", "probe")),
         "skill" to str("A configured skill key. Required only for skill mode."),
         "direction" to str("Required only for move mode; joystick direction.", GameDirection.entries.map { it.name }),
         "durationMs" to int("Move duration in milliseconds, default 1200; one uninterrupted joystick hold.", 200, 5000),
         "jumpAtMs" to int("Optional jump DOWN offset within a move, before its end minus button hold.", 0, 4960),
         "attackAtMs" to int("Optional attack DOWN offset within a move, before its end minus button hold.", 0, 4960),
-        "goal" to str("Required only for adaptive mode; user's gameplay goal, at most 2000 characters."),
-        "steps" to int("Adaptive skill limit, default 5.", 1, 20),
-        "repeats" to int("Explicit skill/move repetitions, default 1. Adaptive requires 1.", 1, 10),
+        "goal" to str("Required for adaptive/realtime/probe; user's gameplay or observation goal, at most 2000 characters."),
+        "steps" to int("Adaptive skills or realtime/probe decision request limit, default 5. One realtime request judges all controls.", 1, 20),
+        "repeats" to int("Explicit skill/move repetitions, default 1. Other modes require 1.", 1, 10),
         "budgetMs" to int("Whole call deadline including observations and decisions, default 15000.", 1000, 60000),
     ), listOf("profile", "mode"))
     override fun available(ctx: ToolContext) = gameAvailable(ctx)

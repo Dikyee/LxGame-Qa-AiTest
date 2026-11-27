@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_realtime">Keputusan Jev berkelanjutan</string>
+    <string name="game_realtime_help">Amati saat bergerak; arah dan tombol dipilih dalam satu permintaan. Perintah kedaluwarsa melepas semua sentuhan. Ukur dahulu dengan tes gambar. Masa berlaku dibatasi perintah dan tenggat gambar; pengambilan cepat tidak menjamin keputusan cepat.</string>
+    <string name="game_observation_ms">Interval gambar</string>
+    <string name="game_lease_ms">Masa berlaku maksimum perintah</string>
+    <string name="game_cooldown_ms">Interval pengulangan tombol</string>
+    <string name="game_realtime_validation">Periksa kalibrasi, nama dan paket. Gambar 100…1000 ms, perintah 250…3000 ms, tombol 100…5000 ms. Mode berkelanjutan memerlukan Jev.</string>
+    <string name="game_copy_realtime">Salin contoh berkelanjutan</string>
+    <string name="game_sample_realtime">Buka %1$s dengan profilnya. Gunakan realtime untuk terus mengamati sambil bergerak ke kanan dan melompati rintangan terlihat. Maksimal 10 keputusan dan 15 detik. Berhenti jika ragu, laporkan latensi dan pelepasan sentuhan.</string>
+    <string name="game_copy_probe">Salin tes gambar</string>
+    <string name="game_sample_probe">Buka %1$s dengan profilnya. Gunakan probe untuk mengamati melalui Jev tanpa menyentuh kontrol. Maksimal 5 permintaan dan 15 detik. Laporkan P50, P95 dan kedaluwarsa. Ini tes komunikasi gambar, bukan akurasi pengenalan.</string>
+    <string name="game_paused">Kontrol game dihentikan. Aktifkan kembali di sini sebelum menjalankan lagi.</string>
+    <string name="game_resume">Aktifkan kembali kontrol</string>
+    <string name="game_status_probe">Tes gambar selesai tanpa sentuhan</string>
+    <string name="game_status_control_expired">Perintah atau konfirmasi input kedaluwarsa; berhenti</string>
+    <string name="game_status_realtime_disabled">Aktifkan keputusan berkelanjutan di profil</string>
+    <string name="game_decision_metrics">Permintaan %1$d · diterapkan %2$d · P50 %3$d ms · P95 %4$d ms · usia gambar P95 %5$d ms</string>
+    <string name="game_decision_errors">Waktu habis %1$d · respons kedaluwarsa %2$d</string>
+    <string name="game_decision_http">Layanan keputusan HTTP %1$d</string>
+    <string name="game_control_metrics">Peristiwa input %1$d · perintah terakhir %2$d</string>
+    <string name="game_status_auth">Autentikasi keputusan gagal. Periksa kunci API dan izin akses.</string>
+</resources>

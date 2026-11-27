@@ -32,7 +32,7 @@ class SystemOneDecisionModel(
     private val model: String,
     http: OkHttpClient = NetProxy.shared.client(),
     private val onUsage: (Usage?, Int) -> Unit = { _, _ -> },
-) : DecisionModel {
+) : DecisionBatchModel {
     private val url = DecisionConfig.endpointUrl(endpoint) ?: throw DecisionError.InvalidRequest()
     private val key = apiKey.trim().also {
         if (it.isEmpty() || it.any { character -> character.code !in 33..126 } || model.isBlank()) {
@@ -52,23 +52,31 @@ class SystemOneDecisionModel(
         instructions: String,
         options: Map<String, String>,
         applicability: String?,
-    ): DecisionChoice {
+    ): DecisionChoice = chooseBatch(state, mapOf("choice" to DecisionBatchQuestion(instructions, options)), applicability).getValue("choice")
+
+    override suspend fun chooseBatch(state: JsonElement, questions: Map<String, DecisionBatchQuestion>,
+                                     applicability: String?): Map<String, DecisionChoice> {
         val context = currentCoroutineContext()
         var issued = false
         var usage: Usage? = null
         try {
             context.ensureActive()
-            if (instructions.isBlank() || options.isEmpty() || options.size > 255 ||
-                options.any { it.key.isBlank() || it.value.isBlank() } || applicability?.isBlank() == true
+            if (questions.isEmpty() || questions.size > 8 || questions.any { (id, q) ->
+                    !id.matches(Regex("[A-Za-z][A-Za-z0-9_]{0,39}")) || id == "applicable" ||
+                        q.instructions.isBlank() || q.options.isEmpty() || q.options.size > 255 ||
+                        q.options.any { it.key.isBlank() || it.value.isBlank() }
+                } || applicability?.isBlank() == true
             ) throw DecisionError.InvalidRequest()
             val payload = buildJsonObject {
                 put("model", model)
                 put("state", state)
                 putJsonObject("questions") {
-                    putJsonObject("choice") {
-                        put("type", "choice")
-                        put("instructions", instructions)
-                        putJsonObject("criteria") { options.forEach { (id, description) -> put(id, description) } }
+                    questions.forEach { (id, question) ->
+                        putJsonObject(id) {
+                            put("type", "choice")
+                            put("instructions", question.instructions)
+                            putJsonObject("criteria") { question.options.forEach { (key, description) -> put(key, description) } }
+                        }
                     }
                     if (applicability != null) putJsonObject("applicable") {
                         put("type", "noul")
@@ -93,7 +101,8 @@ class SystemOneDecisionModel(
                 catch (_: Exception) { null }
                 ?: throw DecisionError.InvalidResponse()
             usage = usage(root)
-            return choice(root, options, applicability != null)
+            val applicable = if (applicability != null) readApplicability(root) else null
+            return questions.mapValues { (id, question) -> choice(root, id, question.options, applicable) }
         } catch (error: CancellationException) {
             throw error
         } catch (error: DecisionError) {
@@ -115,9 +124,9 @@ class SystemOneDecisionModel(
         }
     }
 
-    private fun choice(root: JsonObject, options: Map<String, String>, needsApplicability: Boolean): DecisionChoice {
+    private fun choice(root: JsonObject, id: String, options: Map<String, String>, applicable: Double?): DecisionChoice {
         val answers = root["answers"] as? JsonObject ?: throw DecisionError.InvalidResponse()
-        val answer = answers["choice"] as? JsonObject ?: throw DecisionError.InvalidResponse()
+        val answer = answers[id] as? JsonObject ?: throw DecisionError.InvalidResponse()
         if (string(answer["type"]) != "choice") throw DecisionError.InvalidResponse()
         val selected = string(answer["choice"])?.takeIf { it in options } ?: throw DecisionError.InvalidResponse()
         val probabilities = answer["probabilities"] as? JsonObject ?: throw DecisionError.InvalidResponse()
@@ -126,12 +135,13 @@ class SystemOneDecisionModel(
         if (abs(values.values.sum() - 1.0) > 0.01) throw DecisionError.InvalidResponse()
         val selectedProbability = values.getValue(selected)
         if (values.values.any { it > selectedProbability + 1e-9 }) throw DecisionError.InvalidResponse()
-        val applicable = if (needsApplicability) {
-            val answer = answers["applicable"] as? JsonObject ?: throw DecisionError.InvalidResponse()
-            if (string(answer["type"]) != "noul") throw DecisionError.InvalidResponse()
-            probability(answer["noul"])
-        } else null
         return DecisionChoice(selected, selectedProbability, applicable)
+    }
+
+    private fun readApplicability(root: JsonObject): Double {
+        val answer = (root["answers"] as? JsonObject)?.get("applicable") as? JsonObject ?: throw DecisionError.InvalidResponse()
+        if (string(answer["type"]) != "noul") throw DecisionError.InvalidResponse()
+        return probability(answer["noul"])
     }
 
     private fun probability(value: JsonElement?): Double {

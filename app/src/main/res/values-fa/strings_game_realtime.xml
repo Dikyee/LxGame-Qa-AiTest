@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_realtime">تصمیم پیوسته Jev</string>
+    <string name="game_realtime_help">هنگام حرکت مشاهده ادامه دارد و جهت و دکمه‌ها در یک درخواست انتخاب می‌شوند. با انقضای فرمان لمس آزاد می‌شود. ابتدا تأخیر را با آزمون تصویر بسنجید. اعتبار به فرمان و مهلت تصویر محدود است؛ تصویربرداری سریع‌تر تصمیم سریع‌تر را تضمین نمی‌کند.</string>
+    <string name="game_observation_ms">فاصله دریافت تصویر</string>
+    <string name="game_lease_ms">بیشترین اعتبار فرمان</string>
+    <string name="game_cooldown_ms">فاصله تکرار دکمه</string>
+    <string name="game_realtime_validation">کالیبراسیون، نام و بسته را بررسی کنید. تصویر 100…1000 میلی‌ثانیه، فرمان 250…3000، دکمه 100…5000. Jev باید فعال باشد.</string>
+    <string name="game_copy_realtime">کپی نمونه کنترل پیوسته</string>
+    <string name="game_sample_realtime">%1$s را با پروفایل باز کن. با realtime هنگام حرکت به راست و پرش از موانع قابل مشاهده، پیوسته مشاهده کن. حداکثر 10 تصمیم و15 ثانیه. هنگام تردید توقف و تأخیر و آزاد شدن لمس را گزارش کن.</string>
+    <string name="game_copy_probe">کپی آزمون تصویر</string>
+    <string name="game_sample_probe">%1$s را با پروفایل باز کن. با probe فقط از طریق Jev مشاهده کن و هیچ کنترلی را لمس نکن. حداکثر 5 درخواست و15 ثانیه. P50، P95 و تصمیم‌های منقضی را گزارش کن. این آزمون ارتباط تصویر است، نه دقت تشخیص.</string>
+    <string name="game_paused">کنترل متوقف شده است. پیش از اجرای بعدی اینجا دوباره فعال کنید.</string>
+    <string name="game_resume">فعال‌سازی دوباره کنترل</string>
+    <string name="game_status_probe">آزمون تصویر کامل شد، بدون لمس</string>
+    <string name="game_status_control_expired">فرمان یا تأیید ورودی منقضی شد؛ توقف</string>
+    <string name="game_status_realtime_disabled">تصمیم پیوسته را در پروفایل فعال کنید</string>
+    <string name="game_decision_metrics">درخواست %1$d · اعمال %2$d · P50 %3$d میلی‌ثانیه · P95 %4$d · عمر تصویر P95 %5$d</string>
+    <string name="game_decision_errors">مهلت‌های گذشته %1$d · پاسخ منقضی %2$d</string>
+    <string name="game_decision_http">سرویس تصمیم HTTP %1$d</string>
+    <string name="game_control_metrics">رویداد ورودی %1$d · آخرین فرمان %2$d</string>
+    <string name="game_status_auth">احراز هویت تصمیم ناموفق بود. کلید API و مجوز دسترسی را بررسی کنید.</string>
+</resources>

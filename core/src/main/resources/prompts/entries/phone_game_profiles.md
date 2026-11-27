@@ -1,1 +1,1 @@
-List calibrated game controls and skills for continuous joystick movement, simultaneous button presses and optional Jev selection.
+List calibrated game controls, short skills, Jev availability, continuous-decision opt-in and observation/command timing for game control. Launch the exact listed app before running its profile. Continuous Jev mode keeps observing during movement; the probe mode tests image requests without touching controls.

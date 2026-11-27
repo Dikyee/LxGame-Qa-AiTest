@@ -15,6 +15,13 @@ fun interface DecisionModel {
 /** [probability] is the chosen option's probability, not the distribution's confidence statistic. */
 data class DecisionChoice(val choice: String, val probability: Double, val applicable: Double? = null)
 
+/** Independent bounded judgments sharing one state and one HTTP request. */
+data class DecisionBatchQuestion(val instructions: String, val options: Map<String, String>)
+interface DecisionBatchModel : DecisionModel {
+    suspend fun chooseBatch(state: JsonElement, questions: Map<String, DecisionBatchQuestion>,
+                            applicability: String?): Map<String, DecisionChoice>
+}
+
 object DecisionPolicy {
     const val MIN_PROBABILITY = 0.85
     const val MIN_APPLICABLE = 0.85

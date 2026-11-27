@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_realtime">Jev 連続判断</string>
+    <string name="game_realtime_help">移動中も画像を取得して方向とボタンを一度に判断します。期限切れで全タッチを解放します。まず画像テストで遅延を測定してください。有効期間は指令と画像の期限の両方で制限されます。取得間隔を短くしても判断速度は保証されません。</string>
+    <string name="game_observation_ms">画像取得間隔</string>
+    <string name="game_lease_ms">指令の最大有効期間</string>
+    <string name="game_cooldown_ms">ボタンの再入力間隔</string>
+    <string name="game_realtime_validation">画像間隔 100…1000 ms、指令 250…3000 ms、ボタン間隔 100…5000 ms。Jev を有効にし、名前、パッケージ、座標、動作時間も確認してください。</string>
+    <string name="game_copy_realtime">連続制御の例をコピー</string>
+    <string name="game_sample_realtime">%1$s を設定済みプロファイルで開き、realtime モードで観察を続けながら右に移動し見える障害をジャンプしてください。最大 10 判断、15 秒。不確実なら停止し、遅延とタッチ解放を報告してください。</string>
+    <string name="game_copy_probe">画像テストの例をコピー</string>
+    <string name="game_sample_probe">%1$s を開き、probe モードで操作せずに Jev で画面を観察してください。最大 5 要求、15 秒。P50、P95、期限切れを報告してください。画像通信のテストであり認識精度の保証ではありません。</string>
+    <string name="game_paused">ゲーム制御は停止中です。次の実行前にここで再度有効にしてください。</string>
+    <string name="game_resume">ゲーム制御を再度有効にする</string>
+    <string name="game_status_probe">画像テスト完了、操作なし</string>
+    <string name="game_status_control_expired">指令期限または入力確認がタイムアウト、停止しました</string>
+    <string name="game_status_realtime_disabled">プロファイルで連続判断を有効にしてください</string>
+    <string name="game_decision_metrics">要求 %1$d · 適用 %2$d · P50 %3$d ms · P95 %4$d ms · 画像経過 P95 %5$d ms</string>
+    <string name="game_decision_errors">判断タイムアウト %1$d · 期限切れ %2$d</string>
+    <string name="game_decision_http">判断サービス HTTP %1$d</string>
+    <string name="game_control_metrics">入力イベント %1$d · 最後の適用指令 %2$d</string>
+    <string name="game_status_auth">判断サービスの認証に失敗しました。API キーと権限を確認してください。</string>
+</resources>

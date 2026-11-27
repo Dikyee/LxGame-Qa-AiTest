@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_realtime">Jev continuous decisions</string>
+    <string name="game_realtime_help">Observe and judge while moving. One request selects direction and buttons. Expired commands release all touches. Measure your endpoint with the observation example first. Effective command lifetime is limited by both its lease and the frame decision deadline; shorter capture intervals do not guarantee faster decisions.</string>
+    <string name="game_observation_ms">Observation interval</string>
+    <string name="game_lease_ms">Maximum command lifetime</string>
+    <string name="game_cooldown_ms">Button repeat interval</string>
+    <string name="game_realtime_validation">Check calibration and timing. Observation 100…1000 ms, command lifetime 250…3000 ms, button repeat 100…5000 ms. Continuous mode requires Jev. Check the name, package and existing action settings too.</string>
+    <string name="game_copy_realtime">Copy continuous Jev example</string>
+    <string name="game_sample_realtime">Open %1$s with its game profile. Use realtime Jev control to move right and jump over visible obstacles while continuing to observe, at most 10 decisions and 15 seconds. Stop if uncertain and report latency and touch release.</string>
+    <string name="game_copy_probe">Copy observation test example</string>
+    <string name="game_sample_probe">Open %1$s with its game profile. Use probe mode to observe gameplay through Jev without touching any controls, at most 5 requests and 15 seconds. Report P50, P95 and expired decisions. This tests the configured image request, not recognition accuracy.</string>
+    <string name="game_paused">Game control was stopped. Re-enable here before requesting another game run.</string>
+    <string name="game_resume">Re-enable game control</string>
+    <string name="game_status_probe">Observation test complete; no controls touched</string>
+    <string name="game_status_control_expired">Command expired or input acknowledgement timed out; stopped</string>
+    <string name="game_status_realtime_disabled">Enable continuous decisions in the game profile first</string>
+    <string name="game_decision_metrics">Requests %1$d · applied %2$d · P50 %3$d ms · P95 %4$d ms · frame age P95 %5$d ms</string>
+    <string name="game_decision_errors">Decision timeouts %1$d · expired responses %2$d</string>
+    <string name="game_decision_http">Decision service returned HTTP %1$d</string>
+    <string name="game_control_metrics">Input events %1$d · last applied command %2$d</string>
+    <string name="game_status_auth">Decision authentication failed. Check the API key and access permissions.</string>
+</resources>

@@ -48,6 +48,7 @@ fun GameSettingsScreen(onBack: () -> Unit) {
     val settings = remember { GameSettings.get(context) }
     val saved by settings.state.collectAsState()
     val running by GameRunControls.running.collectAsState()
+    val paused by GameRunControls.paused.collectAsState()
     val scope = rememberCoroutineScope()
     var editing by rememberSaveable { mutableStateOf(false) }
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
@@ -80,6 +81,12 @@ fun GameSettingsScreen(onBack: () -> Unit) {
                 if (profile.useJev) {
                     val adaptive = stringResource(R.string.game_sample_adaptive, profile.name)
                     TextButton({ clipboard.setText(AnnotatedString(adaptive)) }) { Text(stringResource(R.string.game_copy_adaptive)) }
+                    val probe = stringResource(R.string.game_sample_probe, profile.name)
+                    TextButton({ clipboard.setText(AnnotatedString(probe)) }) { Text(stringResource(R.string.game_copy_probe)) }
+                    if (profile.realtime) {
+                        val realtime = stringResource(R.string.game_sample_realtime, profile.name)
+                        TextButton({ clipboard.setText(AnnotatedString(realtime)) }) { Text(stringResource(R.string.game_copy_realtime)) }
+                    }
                 }
                 TextButton({ deleting = profile }) { Text(stringResource(R.string.game_delete)) }
             }
@@ -90,6 +97,11 @@ fun GameSettingsScreen(onBack: () -> Unit) {
             MikaButton(stringResource(R.string.game_stop), { GameRunControls.stopAll() }, kind = ButtonKind.Tonal,
                 modifier = Modifier.testTag("game-stop"))
         } else FooterNote(stringResource(R.string.game_idle))
+        if (paused) {
+            FooterNote(stringResource(R.string.game_paused))
+            if (running == 0) MikaButton(stringResource(R.string.game_resume), { GameRunControls.resume() },
+                kind = ButtonKind.Tonal, modifier = Modifier.testTag("game-resume"))
+        }
         if (saved.history.isNotEmpty()) {
             GroupLabel(stringResource(R.string.game_history))
             saved.history.take(5).forEach { result ->
@@ -99,7 +111,14 @@ fun GameSettingsScreen(onBack: () -> Unit) {
                         RowValue(stringResource(R.string.game_step_count, result.steps.size))
                     }
                     FooterNote(stringResource(R.string.game_run_metrics, result.elapsedMs,
-                        result.steps.maxOfOrNull { it.maxLateMs } ?: 0))
+                        result.control?.maxLateMs ?: result.steps.maxOfOrNull { it.maxLateMs } ?: 0))
+                    result.decisions?.let { d ->
+                        FooterNote(stringResource(R.string.game_decision_metrics, d.samples, d.accepted,
+                            d.latencyP50Ms, d.latencyP95Ms, d.frameAgeP95Ms))
+                        FooterNote(stringResource(R.string.game_decision_errors, d.timedOut, d.expired))
+                        d.providerHttpStatus?.let { FooterNote(stringResource(R.string.game_decision_http, it), color = MikaTheme.colors.bad) }
+                    }
+                    result.control?.let { c -> FooterNote(stringResource(R.string.game_control_metrics, c.eventsSent, c.sequence)) }
                 }
             }
         }
@@ -115,6 +134,10 @@ fun GameSettingsScreen(onBack: () -> Unit) {
 
 internal fun gameStatusResource(status: String): Int = when (status) {
     "sequence_injected" -> R.string.game_status_injected
+    "probe_complete" -> R.string.game_status_probe
+    "control_expired", "stale_command", "input_ack_timeout" -> R.string.game_status_control_expired
+    "realtime_disabled" -> R.string.game_status_realtime_disabled
+    "decision_auth_failed" -> R.string.game_status_auth
     "goal_appears_done" -> R.string.game_status_done
     "step_limit", "budget_exhausted" -> R.string.game_status_limit
     "low_probability", "low_applicability", "needs_observation" -> R.string.game_status_uncertain
@@ -123,7 +146,7 @@ internal fun gameStatusResource(status: String): Int = when (status) {
     "frame_unavailable" -> R.string.game_status_frame
     "jev_unavailable" -> R.string.game_status_jev
     "stalled" -> R.string.game_status_stalled
-    "decision_stopped", "cancelled" -> R.string.game_status_stopped
+    "decision_stopped", "cancelled", "manual_stop", "control_closed" -> R.string.game_status_stopped
     "busy" -> R.string.game_status_busy
     "release_failed", "release_unconfirmed" -> R.string.game_status_release
     else -> R.string.game_status_failed
@@ -151,6 +174,10 @@ private fun GameProfileEditor(original: GameProfile?, onBack: () -> Unit, onSave
     var buttonMs by rememberSaveable(p.id) { mutableStateOf(p.buttonMs.toString()) }
     var jumpAtMs by rememberSaveable(p.id) { mutableStateOf(p.jumpAtMs.toString()) }
     var jev by rememberSaveable(p.id) { mutableStateOf(p.useJev) }
+    var realtime by rememberSaveable(p.id) { mutableStateOf(p.realtime) }
+    var observationMs by rememberSaveable(p.id) { mutableStateOf(p.observationMs.toString()) }
+    var leaseMs by rememberSaveable(p.id) { mutableStateOf(p.controlLeaseMs.toString()) }
+    var cooldownMs by rememberSaveable(p.id) { mutableStateOf(p.buttonCooldownMs.toString()) }
     var deadline by rememberSaveable(p.id) { mutableStateOf(p.decisionMs.toString()) }
     var threshold by rememberSaveable(p.id) { mutableStateOf((p.minProbability * 100).roundToInt().toString()) }
     var calibration by rememberSaveable(p.id) { mutableStateOf("joystick") }
@@ -238,9 +265,23 @@ private fun GameProfileEditor(original: GameProfile?, onBack: () -> Unit, onSave
         GroupLabel(stringResource(R.string.game_jev))
         FooterNote(stringResource(R.string.game_jev_help))
         GroupCard {
-            ListRow(MikaIcons.Spark, stringResource(R.string.game_jev), first = true) { MikaSwitch(jev, { jev = it }) }
+            ListRow(MikaIcons.Spark, stringResource(R.string.game_jev), first = true) { MikaSwitch(jev, { jev = it; if (!it) realtime = false }) }
             InputRow(stringResource(R.string.game_deadline), deadline, { deadline = it }, "250…5000 ms", keyboard = KeyboardType.Number)
             InputRow(stringResource(R.string.game_threshold), threshold, { threshold = it }, "50…100 %", keyboard = KeyboardType.Number)
+        }
+        if (jev) {
+            GroupLabel(stringResource(R.string.game_realtime))
+            FooterNote(stringResource(R.string.game_realtime_help))
+            GroupCard {
+                ListRow(MikaIcons.Spark, stringResource(R.string.game_realtime), first = true) {
+                    MikaSwitch(realtime, { realtime = it }, Modifier.testTag("game-realtime"))
+                }
+                if (realtime) {
+                    InputRow(stringResource(R.string.game_observation_ms), observationMs, { observationMs = it }, "100…1000 ms", keyboard = KeyboardType.Number)
+                    InputRow(stringResource(R.string.game_lease_ms), leaseMs, { leaseMs = it }, "250…3000 ms", keyboard = KeyboardType.Number)
+                    InputRow(stringResource(R.string.game_cooldown_ms), cooldownMs, { cooldownMs = it }, "100…5000 ms", keyboard = KeyboardType.Number)
+                }
+            }
         }
         notice?.let { FooterNote(stringResource(it), color = MikaTheme.colors.bad) }
         MikaButton(stringResource(if (saving) R.string.game_saving else R.string.game_save), {
@@ -251,9 +292,13 @@ private fun GameProfileEditor(original: GameProfile?, onBack: () -> Unit, onSave
                         jump = if (jumpOn) GamePoint(jumpX.toInt(), jumpY.toInt()) else null,
                         attack = if (attackOn) GamePoint(attackX.toInt(), attackY.toInt()) else null,
                         skillMs = skillMs.toInt(), buttonMs = buttonMs.toInt(), jumpAtMs = jumpAtMs.toInt(),
-                        useJev = jev, decisionMs = deadline.toInt(), minProbability = threshold.toInt() / 100.0).also { it.validate() }
+                        useJev = jev, decisionMs = deadline.toInt(), minProbability = threshold.toInt() / 100.0,
+                        realtime = realtime && jev, observationMs = observationMs.toInt(), controlLeaseMs = leaseMs.toInt(),
+                        buttonCooldownMs = cooldownMs.toInt()).also { it.validate() }
                 }.getOrNull()
-                if (next == null) notice = R.string.game_validation_error else scope.launch {
+                if (next == null) {
+                    notice = if (realtime) R.string.game_realtime_validation else R.string.game_validation_error
+                } else scope.launch {
                     saving = true
                     try { onSave(next) } catch (_: Exception) { notice = R.string.game_save_error }
                     finally { saving = false }

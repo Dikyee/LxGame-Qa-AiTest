@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_realtime">Decisiones continuas de Jev</string>
+    <string name="game_realtime_help">Observa durante el movimiento y decide dirección y botones en una solicitud. Al caducar se liberan los toques. Mide primero con la prueba de imagen. La vigencia depende del comando y del plazo de la imagen; capturar más rápido no garantiza decisiones más rápidas.</string>
+    <string name="game_observation_ms">Intervalo de captura</string>
+    <string name="game_lease_ms">Vigencia máxima del comando</string>
+    <string name="game_cooldown_ms">Intervalo entre pulsaciones</string>
+    <string name="game_realtime_validation">Revisa calibración, nombre y paquete. Captura 100…1000 ms, comando 250…3000 ms, botones 100…5000 ms. El modo continuo requiere Jev.</string>
+    <string name="game_copy_realtime">Copiar ejemplo continuo</string>
+    <string name="game_sample_realtime">Abre %1$s con su perfil y usa realtime para observar mientras te mueves a la derecha y saltas obstáculos visibles. Máximo 10 decisiones y 15 segundos. Detente ante dudas e informa latencia y liberación de toques.</string>
+    <string name="game_copy_probe">Copiar prueba de imagen</string>
+    <string name="game_sample_probe">Abre %1$s con su perfil y usa probe para observar con Jev sin tocar controles. Máximo 5 solicitudes y 15 segundos. Informa P50, P95 y caducidad. Prueba la comunicación con imágenes, no la precisión visual.</string>
+    <string name="game_paused">Control detenido. Vuelve a habilitarlo aquí antes de otra ejecución.</string>
+    <string name="game_resume">Habilitar control de nuevo</string>
+    <string name="game_status_probe">Prueba de imagen terminada sin toques</string>
+    <string name="game_status_control_expired">Comando caducado o confirmación agotada; detenido</string>
+    <string name="game_status_realtime_disabled">Activa decisiones continuas en el perfil</string>
+    <string name="game_decision_metrics">Solicitudes %1$d · aplicadas %2$d · P50 %3$d ms · P95 %4$d ms · edad de imagen P95 %5$d ms</string>
+    <string name="game_decision_errors">Tiempos agotados %1$d · respuestas caducadas %2$d</string>
+    <string name="game_decision_http">Servicio de decisiones HTTP %1$d</string>
+    <string name="game_control_metrics">Eventos %1$d · último comando aplicado %2$d</string>
+    <string name="game_status_auth">Falló la autenticación. Revisa la clave API y los permisos.</string>
+</resources>

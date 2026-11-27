@@ -16,8 +16,12 @@ internal class ShellGameInput(
     private val targetValid: (Int, Int, String, Int, Int, Int) -> Boolean,
     private val inject: (MotionEvent, Int) -> Boolean,
 ) {
-    private class Session(val owner: IBinder, val cancelled: AtomicBoolean = AtomicBoolean())
+    private class Session(val owner: IBinder, val cancelled: AtomicBoolean = AtomicBoolean(),
+                          val mailbox: GameControlMailbox? = null) {
+        @Volatile var state = GameInputResult("running")
+    }
     private val sessions = ConcurrentHashMap<Int, Session>()
+    private val completed = linkedMapOf<IBinder, Pair<Long, GameInputResult>>()
     // Cancellation may arrive before the worker's execute transaction. Tokens are one-use and bounded.
     private val cancelledOwners = linkedMapOf<IBinder, Long>()
 
@@ -33,6 +37,99 @@ internal class ShellGameInput(
         sessions.values.filter { it.owner == owner }.forEach { it.cancelled.set(true) }
     }
     private fun prune() { cancelledOwners.entries.removeAll { SystemClock.elapsedRealtime() - it.value > 60000 } }
+
+    private fun reply(r: GameInputResult) = Bundle().apply {
+        putString("status", r.status); putInt("eventsSent", r.eventsSent); putLong("maxLateMs", r.maxLateMs)
+        putBoolean("released", r.released); putLong("sequence", r.sequence)
+    }
+
+    fun updateControl(owner: IBinder, encoded: String): Bundle {
+        if (encoded.length > 4096) return reply(GameInputResult("invalid_command"))
+        val command = runCatching { Json.decodeFromString<GameControlCommand>(encoded) }.getOrNull()
+            ?: return reply(GameInputResult("invalid_command"))
+        val session = sessions.values.find { it.owner == owner && it.mailbox != null }
+            ?: return controlState(owner)
+        if (session.cancelled.get() || !owner.isBinderAlive) return reply(GameInputResult("cancelled", released = false))
+        return reply(session.state.copy(status = session.mailbox!!.offer(command)))
+    }
+
+    fun controlState(owner: IBinder): Bundle {
+        sessions.values.find { it.owner == owner && it.mailbox != null }?.let { return reply(it.state) }
+        synchronized(completed) {
+            completed.entries.removeAll { SystemClock.elapsedRealtime() - it.value.first > 60000 }
+            return reply(completed[owner]?.second ?: GameInputResult("control_unavailable"))
+        }
+    }
+
+    fun executeControl(display: Int, task: Int, pkg: String, width: Int, height: Int, rotation: Int,
+                       encoded: String, owner: IBinder): Bundle {
+        if (encoded.length > 16384 || width !in 2..8192 || height !in 2..8192 || rotation !in 0..3)
+            return reply(GameInputResult("invalid_configuration"))
+        val spec = runCatching { Json.decodeFromString<GameControlSpec>(encoded).also { it.validate(width, height) } }.getOrNull()
+            ?: return reply(GameInputResult("invalid_configuration"))
+        if (pkg != spec.profile.packageName || !targetValid(display, task, pkg, width, height, rotation))
+            return reply(GameInputResult("target_changed"))
+        val clock = { System.nanoTime() / 1_000_000 }
+        val session = Session(owner, mailbox = GameControlMailbox(spec, clock))
+        if (sessions.putIfAbsent(display, session) != null) return reply(GameInputResult("busy"))
+        val died = IBinder.DeathRecipient { session.cancelled.set(true) }
+        var result = GameInputResult("cancelled")
+        try {
+            owner.linkToDeath(died, 0)
+            synchronized(cancelledOwners) { prune(); if (owner in cancelledOwners) session.cancelled.set(true) }
+            var checkedAt = Long.MIN_VALUE
+            var isValid = true
+            fun valid(): Boolean {
+                val now = clock()
+                if (checkedAt == Long.MIN_VALUE || now - checkedAt >= 80) {
+                    checkedAt = now
+                    isValid = targetValid(display, task, pkg, width, height, rotation)
+                }
+                return isValid
+            }
+            var gestureDown = Long.MIN_VALUE
+            var eventDown = 0L
+            fun send(fingers: List<GameFinger>, action: Int, down: Long): Boolean {
+                val props = fingers.map { MotionEvent.PointerProperties().apply { id = it.id; toolType = MotionEvent.TOOL_TYPE_FINGER } }.toTypedArray()
+                val coords = fingers.map { finger -> MotionEvent.PointerCoords().apply {
+                    x = (finger.point.x * (width - 1) / 999.0).roundToInt().toFloat()
+                    y = (finger.point.y * (height - 1) / 999.0).roundToInt().toFloat(); pressure = 1f; size = 1f
+                } }.toTypedArray()
+                // Both clocks are Android monotonic uptime; MotionEvent times must use uptimeMillis.
+                val eventNow = SystemClock.uptimeMillis()
+                if (gestureDown != down) {
+                    gestureDown = down
+                    eventDown = eventNow - (clock() - down).coerceAtLeast(0)
+                }
+                val event = MotionEvent.obtain(eventDown, eventNow, action, fingers.size, props, coords,
+                    0, 0, 1f, 1f, 0, 0, InputDevice.SOURCE_TOUCHSCREEN, 0)
+                return try { inject(event, display) } finally { event.recycle() }
+            }
+            result = GameControlRunner.run(session.mailbox!!, width, height, clock, SystemClock::sleep, ::valid,
+                cancelled = { session.cancelled.get() || !owner.isBinderAlive }, send = { frame, down ->
+                    val action = when (frame.touch) {
+                        GameTouch.Down -> if (frame.fingers.size == 1) MotionEvent.ACTION_DOWN else
+                            MotionEvent.ACTION_POINTER_DOWN or (frame.actionIndex shl MotionEvent.ACTION_POINTER_INDEX_SHIFT)
+                        GameTouch.Move -> MotionEvent.ACTION_MOVE
+                        GameTouch.Up -> if (frame.fingers.size == 1) MotionEvent.ACTION_UP else
+                            MotionEvent.ACTION_POINTER_UP or (frame.actionIndex shl MotionEvent.ACTION_POINTER_INDEX_SHIFT)
+                    }
+                    send(frame.fingers, action, down)
+                }, release = { fingers, down ->
+                    send(fingers, MotionEvent.ACTION_CANCEL, down) || send(fingers, MotionEvent.ACTION_CANCEL, down)
+                }, progress = { session.state = it })
+        } catch (_: Exception) { result = GameInputResult("cancelled") }
+        finally {
+            session.mailbox?.close()
+            runCatching { owner.unlinkToDeath(died, 0) }
+            synchronized(completed) {
+                completed[owner] = SystemClock.elapsedRealtime() to result
+                if (completed.size > 128) completed.remove(completed.keys.first())
+            }
+            sessions.remove(display, session)
+        }
+        return reply(result)
+    }
 
     fun execute(display: Int, task: Int, pkg: String, width: Int, height: Int, rotation: Int,
                 encoded: String, owner: IBinder): Bundle {

@@ -28,6 +28,10 @@ import kotlin.math.hypot
     val decisionMs: Int = 2000,
     val minProbability: Double = 0.85,
     val revision: Long = 1,
+    val realtime: Boolean = false,
+    val observationMs: Int = 150,
+    val controlLeaseMs: Int = 1500,
+    val buttonCooldownMs: Int = 500,
 ) {
     fun validate() {
         require(id.matches(Regex("[A-Za-z0-9_-]{1,80}"))) { "id" }
@@ -38,6 +42,8 @@ import kotlin.math.hypot
         require(skillMs in 200..5000 && buttonMs in 40..500 && jumpAtMs in 0..skillMs - buttonMs) { "timing" }
         require(decisionMs in 250..5000 && minProbability.isFinite() && minProbability in 0.5..1.0) { "decision" }
         require(revision > 0) { "revision" }
+        require(!realtime || useJev) { "realtime_requires_jev" }
+        require(observationMs in 100..1000 && controlLeaseMs in 250..3000 && buttonCooldownMs in 100..5000) { "realtime_timing" }
     }
 
     fun skills(): Map<String, String> = buildMap {
@@ -55,7 +61,7 @@ import kotlin.math.hypot
     }
 }
 
-enum class GameDirection(val dx: Double, val dy: Double) {
+@Serializable enum class GameDirection(val dx: Double, val dy: Double) {
     left(-1.0, 0.0), right(1.0, 0.0), up(0.0, -1.0), down(0.0, 1.0),
     up_left(-0.70710678, -0.70710678), up_right(0.70710678, -0.70710678),
     down_left(-0.70710678, 0.70710678), down_right(0.70710678, 0.70710678),
@@ -78,6 +84,14 @@ object GameCalibration {
 }
 
 object GamePlanner {
+    fun joystickPoint(profile: GameProfile, direction: GameDirection, width: Int, height: Int): GamePoint {
+        require(width >= 2 && height >= 2 && (width > height) == profile.landscape) { "orientation_mismatch" }
+        val r = profile.radius / 999.0 * (min(width, height) - 1)
+        return GamePoint(
+            (profile.joystick.x + direction.dx * r * 999 / (width - 1)).roundToInt(),
+            (profile.joystick.y + direction.dy * r * 999 / (height - 1)).roundToInt(),
+        ).also { it.validate() }
+    }
     fun skill(profile: GameProfile, skill: String, width: Int, height: Int): GameTimeline {
         profile.validate()
         require(skill in profile.skills()) { "unknown_skill" }
@@ -96,11 +110,7 @@ object GamePlanner {
         require(width >= 2 && height >= 2) { "dimensions" }
         require((width > height) == profile.landscape) { "orientation_mismatch" }
         require(durationMs in 200..5000) { "duration" }
-        val r = profile.radius / 999.0 * (min(width, height) - 1)
-        val end = GamePoint(
-            (profile.joystick.x + direction.dx * r * 999 / (width - 1)).roundToInt(),
-            (profile.joystick.y + direction.dy * r * 999 / (height - 1)).roundToInt(),
-        ).also { it.validate() }
+        val end = joystickPoint(profile, direction, width, height)
         val events = mutableListOf(GameEvent(0, GameTouch.Down, 0, profile.joystick),
             GameEvent(24, GameTouch.Move, 0, end), GameEvent(durationMs.toLong(), GameTouch.Up, 0, end))
         fun button(at: Int?, point: GamePoint?, pointer: Int) {

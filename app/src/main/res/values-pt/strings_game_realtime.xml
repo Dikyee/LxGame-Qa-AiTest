@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_realtime">Decisões contínuas Jev</string>
+    <string name="game_realtime_help">Observa durante o movimento e escolhe direção e botões em uma solicitação. Comandos vencidos liberam os toques. Meça primeiro com o teste de imagem. A validade depende do comando e do prazo da imagem; capturas mais rápidas não garantem decisões mais rápidas.</string>
+    <string name="game_observation_ms">Intervalo de captura</string>
+    <string name="game_lease_ms">Validade máxima do comando</string>
+    <string name="game_cooldown_ms">Intervalo entre botões</string>
+    <string name="game_realtime_validation">Confira calibração, nome e pacote. Captura 100…1000 ms, comando 250…3000 ms, botões 100…5000 ms. O modo contínuo requer Jev.</string>
+    <string name="game_copy_realtime">Copiar exemplo contínuo</string>
+    <string name="game_sample_realtime">Abra %1$s com seu perfil e use realtime para observar enquanto anda à direita e salta obstáculos visíveis. No máximo 10 decisões e 15 segundos. Pare na dúvida e informe latência e liberação dos toques.</string>
+    <string name="game_copy_probe">Copiar teste de imagem</string>
+    <string name="game_sample_probe">Abra %1$s com seu perfil e use probe para observar com Jev sem tocar controles. No máximo 5 solicitações e 15 segundos. Informe P50, P95 e expiração. Testa comunicação com imagens, não precisão visual.</string>
+    <string name="game_paused">Controle parado. Ative novamente aqui antes de outra execução.</string>
+    <string name="game_resume">Ativar controle novamente</string>
+    <string name="game_status_probe">Teste de imagem concluído sem toques</string>
+    <string name="game_status_control_expired">Comando expirado ou confirmação esgotada; parado</string>
+    <string name="game_status_realtime_disabled">Ative decisões contínuas no perfil</string>
+    <string name="game_decision_metrics">Solicitações %1$d · aplicadas %2$d · P50 %3$d ms · P95 %4$d ms · idade da imagem P95 %5$d ms</string>
+    <string name="game_decision_errors">Tempos esgotados %1$d · respostas expiradas %2$d</string>
+    <string name="game_decision_http">Serviço de decisões HTTP %1$d</string>
+    <string name="game_control_metrics">Eventos %1$d · último comando aplicado %2$d</string>
+    <string name="game_status_auth">Falha de autenticação. Confira a chave API e as permissões.</string>
+</resources>

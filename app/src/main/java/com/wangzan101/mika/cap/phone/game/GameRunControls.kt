@@ -9,11 +9,23 @@ import java.util.concurrent.ConcurrentHashMap
 object GameRunControls {
     private val stops = ConcurrentHashMap<Any, () -> Unit>()
     private val active = MutableStateFlow(0)
+    private val latch = MutableStateFlow(false)
     val running = active.asStateFlow()
-    @Synchronized fun register(stop: () -> Unit): Closeable {
+    val paused = latch.asStateFlow()
+    @Synchronized fun register(stop: () -> Unit): Closeable? {
+        if (latch.value) return null
         val token = Any()
         stops[token] = stop; active.value = stops.size
         return Closeable { synchronized(this) { stops.remove(token); active.value = stops.size } }
     }
-    fun stopAll() { stops.values.toList().forEach { it() } }
+    fun stopAll() {
+        val callbacks = synchronized(this) { latch.value = true; stops.values.toList() }
+        callbacks.forEach { it() }
+    }
+    /** Only an explicit Settings action re-arms game control; models cannot clear the stop latch. */
+    @Synchronized fun resume(): Boolean {
+        if (stops.isNotEmpty()) return false
+        latch.value = false
+        return true
+    }
 }

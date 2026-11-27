@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_realtime">Jev sürekli kararlar</string>
+    <string name="game_realtime_help">Hareket sırasında gözlem sürer; yön ve düğmeler tek istekte seçilir. Süresi dolan komut tüm dokunuşları bırakır. Önce görüntü testiyle gecikmeyi ölçün. Süre hem komut hem görüntü sınırına bağlıdır; sık yakalama hızlı karar garantisi değildir.</string>
+    <string name="game_observation_ms">Görüntü aralığı</string>
+    <string name="game_lease_ms">Komutun en uzun süresi</string>
+    <string name="game_cooldown_ms">Düğme tekrar aralığı</string>
+    <string name="game_realtime_validation">Kalibrasyon, ad ve paketi kontrol edin. Görüntü 100…1000 ms, komut 250…3000 ms, düğme 100…5000 ms. Sürekli mod için Jev gerekir.</string>
+    <string name="game_copy_realtime">Sürekli örneği kopyala</string>
+    <string name="game_sample_realtime">%1$s profilini aç ve realtime ile sürekli gözlem yaparak sağa ilerle, görünen engellerden atla. En fazla 10 karar ve 15 saniye. Belirsizlikte dur, gecikmeyi ve dokunuş bırakmayı bildir.</string>
+    <string name="game_copy_probe">Görüntü testini kopyala</string>
+    <string name="game_sample_probe">%1$s profilini aç, probe ile düğmelere dokunmadan Jev üzerinden gözlemle. En fazla 5 istek ve 15 saniye. P50, P95 ve süresi dolan kararları bildir. Bu görüntü iletişimi testidir, tanıma doğruluğu değildir.</string>
+    <string name="game_paused">Oyun kontrolü durduruldu. Yeni çalıştırmadan önce burada yeniden etkinleştirin.</string>
+    <string name="game_resume">Kontrolü yeniden etkinleştir</string>
+    <string name="game_status_probe">Görüntü testi tamamlandı, dokunuş yok</string>
+    <string name="game_status_control_expired">Komut veya giriş onayı zaman aşımı; durduruldu</string>
+    <string name="game_status_realtime_disabled">Profilde sürekli kararları etkinleştirin</string>
+    <string name="game_decision_metrics">İstek %1$d · uygulanan %2$d · P50 %3$d ms · P95 %4$d ms · görüntü yaşı P95 %5$d ms</string>
+    <string name="game_decision_errors">Zaman aşımı %1$d · eski yanıt %2$d</string>
+    <string name="game_decision_http">Karar hizmeti HTTP %1$d</string>
+    <string name="game_control_metrics">Giriş olayı %1$d · son komut %2$d</string>
+    <string name="game_status_auth">Karar kimlik doğrulaması başarısız. API anahtarını ve izinleri kontrol edin.</string>
+</resources>

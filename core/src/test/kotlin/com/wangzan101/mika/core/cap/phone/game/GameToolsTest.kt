@@ -65,4 +65,14 @@ class GameToolsTest {
         assertFalse(result.getValue("ok").jsonPrimitive.boolean)
         assertNull(port.request)
     }
+
+    @Test fun realtimeAndProbeModesReachPortWithBoundedGoalAndRequests() = runTest {
+        for (mode in listOf("realtime", "probe")) {
+            val port = Port()
+            val dispatcher = toolDispatcher(FakeScreen(), game = port, runSpec = spec)
+            dispatcher.execute(Part.ToolCall(mode, "phone_game_run",
+                """{"profile":"demo","mode":"$mode","goal":"Go right","steps":10,"budgetMs":15000}"""))
+            assertEquals(mode, port.request!!.mode); assertEquals(10, port.request!!.steps)
+        }
+    }
 }

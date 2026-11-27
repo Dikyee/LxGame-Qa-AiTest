@@ -31,6 +31,7 @@ class AndroidGamePort(
     private val owner = AtomicReference<Pair<AndroidScreen, IBinder>?>(null)
     private val running = AtomicReference<Job?>(null)
     @Volatile private var cleanup: GameInputResult? = null
+    @Volatile private var decisionRevision: Long? = null
     private val engine = GameAutomation(this, model = {
         DecisionSettings.get(context).takeIf { it.state.value.protocol == DecisionProtocol.SystemOne }?.createModel()
     })
@@ -43,7 +44,12 @@ class AndroidGamePort(
         val work = async(start = CoroutineStart.LAZY) { engine.run(request) }
         if (!running.compareAndSet(null, work)) { work.cancel(); return@supervisorScope GameRunResult("busy", request.profileId) }
         cleanup = null
-        val control = GameRunControls.register { stop() }
+        val control = GameRunControls.register { cancelCurrent() }
+        if (control == null) {
+            work.cancel(); running.compareAndSet(work, null)
+            return@supervisorScope GameRunResult("manual_stop", request.profileId)
+        }
+        decisionRevision = if (request.mode in setOf("adaptive", "realtime", "probe")) DecisionSettings.get(context).revision.value else null
         try {
             val result = try { work.await() } catch (e: CancellationException) {
                 currentCoroutineContext().ensureActive()
@@ -52,12 +58,18 @@ class AndroidGamePort(
                 }.orEmpty())
             } catch (_: IllegalArgumentException) { GameRunResult("invalid_configuration", request.profileId) }
             catch (_: Exception) { GameRunResult("control_failed", request.profileId) }
-            withContext(Dispatchers.IO) { runCatching { settings.record(result) } }
-            result
-        } finally { releaseInput(); running.compareAndSet(work, null); control.close() }
+            val checked = if (cleanup?.released == false) result.copy(status = "release_unconfirmed", control = cleanup) else result
+            withContext(Dispatchers.IO) { runCatching { settings.record(checked) } }
+            checked
+        } finally {
+            releaseInput()
+            if (cleanup?.released == false) GameRunControls.stopAll()
+            running.compareAndSet(work, null); decisionRevision = null; control.close()
+        }
     }
 
-    override fun stop() { running.get()?.cancel(); releaseInput() }
+    override fun stop() = GameRunControls.stopAll()
+    private fun cancelCurrent() { running.get()?.cancel(); releaseInput() }
     override fun release() = releaseInput()
     private fun releaseInput() {
         owner.get()?.let { (s, token) -> workers.execute { runCatching { s.shell.cancelGameTimeline(token) } } }
@@ -65,6 +77,7 @@ class AndroidGamePort(
 
     override suspend fun valid(profile: GameProfile): Boolean {
         if (!gateReady() || currentProfile(profile.id) != profile) return false
+        if (decisionRevision?.let { it != DecisionSettings.get(context).revision.value } == true) return false
         val s = screen() ?: return false
         val t = s.target.value ?: return false
         if (t.packageName != profile.packageName || t.taskId < 0 || s.displayId < 0 || s.handedOver()) return false
@@ -143,6 +156,78 @@ class AndroidGamePort(
             owner.compareAndSet(binding, null)
         }
     }
+
+    override suspend fun openControl(profile: GameProfile, spec: GameControlSpec): GameControlChannel? {
+        if (!valid(profile)) return null
+        val s = screen() ?: return null
+        val target = s.target.value ?: return null
+        val width = s.screenWidth; val height = s.screenHeight
+        val rotation = context.getSystemService(DisplayManager::class.java).getDisplay(s.displayId)?.rotation ?: return null
+        spec.validate(width, height)
+        val token = Binder()
+        val binding = s to token
+        if (!owner.compareAndSet(null, binding)) return null
+        val finished = CompletableDeferred<GameInputResult>()
+        workers.execute {
+            val result = runCatching {
+                decode(s.shell.executeGameControl(s.displayId, target.taskId, profile.packageName, width, height,
+                    rotation, Json.encodeToString(spec), token))
+            }.getOrDefault(GameInputResult("transport_failed", released = false))
+            finished.complete(result)
+        }
+        val channel = object : GameControlChannel {
+            override suspend fun state(): GameInputResult {
+                if (finished.isCompleted) return finished.await()
+                return binder { decode(s.shell.gameControlState(token)) }
+            }
+            override suspend fun update(command: GameControlCommand): GameInputResult {
+                if (!valid(profile) || screen() !== s || s.target.value != target || s.screenWidth != width || s.screenHeight != height)
+                    return GameInputResult("target_changed", released = false)
+                val queued = binder { decode(s.shell.updateGameControl(token, Json.encodeToString(command))) }
+                if (queued.status != "control_queued") return queued
+                // Confirm the helper consumed the command, rather than treating mailbox acceptance as input delivery.
+                return withTimeoutOrNull(350) {
+                    while (true) {
+                        val input = state()
+                        if (input.status != "running") return@withTimeoutOrNull input
+                        if (input.sequence == command.sequence) return@withTimeoutOrNull input.copy(status = "control_queued")
+                        if (input.sequence > command.sequence) return@withTimeoutOrNull input.copy(status = "superseded_command")
+                        delay(8)
+                    }
+                    @Suppress("UNREACHABLE_CODE") queued
+                } ?: GameInputResult("input_ack_timeout", released = false)
+            }
+            override suspend fun close(): GameInputResult = withContext(NonCancellable) {
+                releaseInput()
+                cleanup = withTimeoutOrNull(1000) { finished.await() }
+                    ?: GameInputResult("release_unconfirmed", released = false)
+                if (cleanup?.released == true) s.frameGuardSince = System.nanoTime()
+                owner.compareAndSet(binding, null)
+                cleanup!!
+            }
+        }
+        try {
+            val ready = withTimeoutOrNull(750) {
+                while (!finished.isCompleted) {
+                    if (channel.state().status == "running") return@withTimeoutOrNull true
+                    delay(8)
+                }
+                false
+            } ?: false
+            if (!ready) { channel.close(); return null }
+            return channel
+        } catch (e: CancellationException) { channel.close(); throw e }
+        catch (_: Exception) { channel.close(); return null }
+    }
+
+    private suspend fun <T> binder(block: () -> T): T = suspendCancellableCoroutine { continuation ->
+        workers.execute {
+            val value = runCatching(block)
+            if (continuation.isActive) continuation.resumeWith(value)
+        }
+    }
+    private fun decode(b: android.os.Bundle) = GameInputResult(b.getString("status") ?: "input_failed",
+        b.getInt("eventsSent"), b.getLong("maxLateMs"), b.getBoolean("released", false), b.getLong("sequence"))
 
     private companion object {
         val workers = Executors.newCachedThreadPool { r -> Thread(r, "game-input").apply { isDaemon = true } }

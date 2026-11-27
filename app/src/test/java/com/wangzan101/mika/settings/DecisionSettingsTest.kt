@@ -32,6 +32,19 @@ class DecisionSettingsTest {
     private fun settings() = DecisionSettings(tmp.root, cipher)
     private val config = DecisionConfig(enabled = true)
 
+    @Test fun savingTheSameConfigWithANewKeyInvalidatesActiveGameRevision() {
+        val s = settings()
+        assertEquals(0L, s.revision.value)
+        s.save(config, "synthetic-first-key")
+        val previous = s.revision.value
+        s.save(config, "synthetic-second-key")
+        assertEquals(config, s.state.value)
+        assertTrue(s.revision.value > previous)
+        val beforeInvalid = s.revision.value
+        try { s.save(config, ""); fail("Invalid key accepted") } catch (_: IllegalArgumentException) {}
+        assertEquals(beforeInvalid, s.revision.value)
+    }
+
     @Test fun freshInstallIsOffAndDoesNotCreateAClientOrCredentials() {
         val s = settings()
         assertEquals(DecisionConfig(), s.state.value)

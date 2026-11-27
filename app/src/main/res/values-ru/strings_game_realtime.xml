@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_realtime">Непрерывные решения Jev</string>
+    <string name="game_realtime_help">Наблюдение продолжается при движении. Направление и кнопки определяются одним запросом. По истечении срока касания снимаются. Сначала измерьте задержку тестом изображения. Срок ограничен командой и возрастом кадра; частая съёмка не гарантирует быстрые решения.</string>
+    <string name="game_observation_ms">Интервал кадров</string>
+    <string name="game_lease_ms">Максимальный срок команды</string>
+    <string name="game_cooldown_ms">Интервал нажатий</string>
+    <string name="game_realtime_validation">Проверьте калибровку, имя и пакет. Кадры 100…1000 мс, команда 250…3000 мс, кнопки 100…5000 мс. Нужен включённый Jev.</string>
+    <string name="game_copy_realtime">Копировать пример управления</string>
+    <string name="game_sample_realtime">Открой %1$s с профилем. Используй realtime для движения вправо и прыжков через видимые препятствия с постоянным наблюдением. Не более 10 решений и 15 секунд. При сомнении остановись и сообщи задержку и снятие касаний.</string>
+    <string name="game_copy_probe">Копировать тест изображения</string>
+    <string name="game_sample_probe">Открой %1$s с профилем. Используй probe только для наблюдения через Jev без касаний. Не более 5 запросов и 15 секунд. Сообщи P50, P95 и истёкшие решения. Это тест передачи изображения, не точности распознавания.</string>
+    <string name="game_paused">Управление остановлено. Перед новым запуском включите его здесь.</string>
+    <string name="game_resume">Включить управление снова</string>
+    <string name="game_status_probe">Тест изображения завершён без касаний</string>
+    <string name="game_status_control_expired">Срок команды или подтверждения истёк; остановлено</string>
+    <string name="game_status_realtime_disabled">Включите непрерывные решения в профиле</string>
+    <string name="game_decision_metrics">Запросы %1$d · применено %2$d · P50 %3$d мс · P95 %4$d мс · возраст кадра P95 %5$d мс</string>
+    <string name="game_decision_errors">Тайм-ауты %1$d · истёкшие ответы %2$d</string>
+    <string name="game_decision_http">Сервис решений HTTP %1$d</string>
+    <string name="game_control_metrics">События %1$d · последняя команда %2$d</string>
+    <string name="game_status_auth">Ошибка авторизации. Проверьте ключ API и права доступа.</string>
+</resources>

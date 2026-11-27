@@ -24,3 +24,11 @@ Modifications dated 2026-11-27 (LxGameQA 0.1.50):
 - Hid settings entries for AI calls, WeChat, proactive abilities, personal
   assistant startup and open-source licenses, as requested for this distribution.
 - Retained the license documents, original copyrights and upstream-update block.
+
+Modifications dated 2026-11-27 (LxGameQA 0.1.51):
+- Added concurrent observation and bounded single-request Jev control decisions.
+- Added persistent joystick direction updates, independent button pulses and
+  helper-enforced command leases with cancellation and release confirmation.
+- Added image-request timing probes, P50/P95 summaries and a manual stop latch.
+- Preserved existing short skills, hidden settings, application identifiers,
+  original copyrights, third-party licenses and the upstream-update block.

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_realtime">Jev 持续决策</string>
+    <string name="game_realtime_help">移动过程中持续观察并判断，一次请求选择方向和按钮。指令过期会释放全部触摸。先用画面测试示例测量接口。实际有效期同时受指令有效期和画面决策时限限制；缩短采集间隔不代表决策更快。</string>
+    <string name="game_observation_ms">画面采集间隔</string>
+    <string name="game_lease_ms">指令最长有效期</string>
+    <string name="game_cooldown_ms">按钮重复间隔</string>
+    <string name="game_realtime_validation">检查标定和时序：采集间隔 100…1000 毫秒，指令有效期 250…3000 毫秒，按钮重复间隔 100…5000 毫秒。持续模式须启用 Jev。也请检查名称、包名和已有动作参数。</string>
+    <string name="game_copy_realtime">复制 Jev 持续控制示例</string>
+    <string name="game_sample_realtime">打开 %1$s 并使用对应游戏配置。用 realtime 模式让 Jev 在持续观察中控制向右移动并跳过可见障碍，最多 10 次决策、15 秒。不确定时停止，汇报延迟和触摸释放情况。</string>
+    <string name="game_copy_probe">复制画面测试示例</string>
+    <string name="game_sample_probe">打开 %1$s 并使用对应游戏配置。用 probe 模式仅通过 Jev 观察游戏画面，不触碰任何控件，最多 5 次请求、15 秒。汇报 P50、P95 和过期决策。此测试验证图像请求和响应，不代表识别准确率。</string>
+    <string name="game_paused">游戏控制已停止。再次请求操作前，请在这里重新启用。</string>
+    <string name="game_resume">重新启用游戏控制</string>
+    <string name="game_status_probe">画面测试完成，未操作控件</string>
+    <string name="game_status_control_expired">指令过期或输入确认超时，已停止</string>
+    <string name="game_status_realtime_disabled">请先在游戏配置中启用持续决策</string>
+    <string name="game_decision_metrics">请求 %1$d 次 · 已应用 %2$d 次 · P50 %3$d 毫秒 · P95 %4$d 毫秒 · 画面年龄 P95 %5$d 毫秒</string>
+    <string name="game_decision_errors">决策超时 %1$d 次 · 过期响应 %2$d 次</string>
+    <string name="game_decision_http">决策接口返回 HTTP %1$d</string>
+    <string name="game_control_metrics">输入事件 %1$d 个 · 最后应用指令 %2$d</string>
+    <string name="game_status_auth">决策接口鉴权失败，请检查 Key 和接口访问权限。</string>
+</resources>

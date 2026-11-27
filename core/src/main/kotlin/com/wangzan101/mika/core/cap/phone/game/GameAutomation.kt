@@ -1,6 +1,7 @@
 package com.wangzan101.mika.core.cap.phone.game
 
 import com.wangzan101.mika.core.decision.DecisionModel
+import com.wangzan101.mika.core.decision.DecisionBatchModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -18,13 +19,13 @@ data class GameRequest(
     val goal: String? = null, val steps: Int = 5, val repeats: Int = 1, val budgetMs: Int = 15000,
 ) {
     fun validate() {
-        require(mode in setOf("skill", "move", "adaptive")) { "mode" }
+        require(mode in setOf("skill", "move", "adaptive", "realtime", "probe")) { "mode" }
         require(steps in 1..20 && repeats in 1..10 && budgetMs in 1000..60000) { "budget" }
         require(durationMs in 200..5000) { "duration" }
         when (mode) {
             "skill" -> require(!skill.isNullOrBlank() && direction == null && goal == null && jumpAtMs == null && attackAtMs == null) { "skill_arguments" }
             "move" -> require(direction != null && skill == null && goal == null) { "move_arguments" }
-            "adaptive" -> require(!goal.isNullOrBlank() && goal.length <= 2000 && skill == null && direction == null && repeats == 1 && jumpAtMs == null && attackAtMs == null) { "adaptive_arguments" }
+            "adaptive", "realtime", "probe" -> require(!goal.isNullOrBlank() && goal.length <= 2000 && skill == null && direction == null && repeats == 1 && jumpAtMs == null && attackAtMs == null) { "adaptive_arguments" }
         }
     }
 }
@@ -32,9 +33,10 @@ data class GameRequest(
 @Serializable data class GameStepResult(val skill: String, val status: String, val eventsSent: Int,
                                        val maxLateMs: Long, val released: Boolean, val probability: Double? = null)
 @Serializable data class GameRunResult(val status: String, val profileId: String,
-                                     val steps: List<GameStepResult> = emptyList(), val elapsedMs: Long = 0) {
+                                     val steps: List<GameStepResult> = emptyList(), val elapsedMs: Long = 0,
+                                     val decisions: GameDecisionMetrics? = null, val control: GameInputResult? = null) {
     fun json(): JsonObject = JsonObject((Json.encodeToJsonElement(serializer(), this) as JsonObject) + mapOf(
-        "ok" to JsonPrimitive(status in setOf("sequence_injected", "step_limit", "goal_appears_done")),
+        "ok" to JsonPrimitive(status in setOf("sequence_injected", "step_limit", "goal_appears_done", "probe_complete")),
         "gameplayVerified" to JsonPrimitive(false),
     ))
 }
@@ -45,6 +47,7 @@ interface GameEnvironment {
     suspend fun observe(profile: GameProfile): GameObservation?
     suspend fun valid(profile: GameProfile): Boolean
     suspend fun inject(profile: GameProfile, timeline: GameTimeline): GameInputResult
+    suspend fun openControl(profile: GameProfile, spec: GameControlSpec): GameControlChannel? = null
     fun release()
 }
 
@@ -69,6 +72,8 @@ class GameAutomation(
         val results = mutableListOf<GameStepResult>()
         fun result(status: String) = GameRunResult(status, request.profileId, results.toList(), clock() - started)
         try {
+            if (request.mode in setOf("realtime", "probe"))
+                return GameRealtimeAutomation(environment, { model() as? DecisionBatchModel }, clock).run(request)
             val profile = environment.currentProfile(request.profileId) ?: return result("profile_unavailable")
             profile.validate()
             val adaptive = request.mode == "adaptive"
