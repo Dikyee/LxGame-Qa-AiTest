@@ -212,6 +212,12 @@ class ShizukuShellUserService : IMikaShell.Stub {
         exitProcess(0)
     }
 
+    override fun executeGameTimeline(displayId: Int, taskId: Int, packageName: String, width: Int, height: Int,
+                                     rotation: Int, timeline: String, owner: IBinder): Bundle =
+        delegate.executeGameTimeline(displayId, taskId, packageName, width, height, rotation, timeline, owner)
+
+    override fun cancelGameTimeline(owner: IBinder) = delegate.cancelGameTimeline(owner)
+
     override fun onTransact(code: Int, data: Parcel, reply: Parcel?, flags: Int): Boolean {
         if (code == DESTROY_AIDL_TRANSACTION || code == DESTROY_RAW_TRANSACTION) {
             val caller = Binder.getCallingUid()

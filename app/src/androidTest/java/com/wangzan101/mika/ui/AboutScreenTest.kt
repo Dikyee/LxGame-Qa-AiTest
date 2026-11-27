@@ -314,9 +314,9 @@ class AboutScreenTest {
         compose.onAllNodesWithTag("update-dot", useUnmergedTree = true).assertCountEquals(0)
     }
 
-    /** The branded settings page keeps the license entry and hides cached update badges. */
+    /** The branded settings page hides the requested license entry and cached update badges. */
     @Test
-    fun settingsLicenseRowHidesCachedUpdate() {
+    fun settingsHidesLicenseRowAndCachedUpdate() {
         compose.setContent {
             MikaTheme {
                 SettingsContent(
@@ -326,8 +326,7 @@ class AboutScreenTest {
                 )
             }
         }
-        scrollTo("Apache-2.0 开源许可")
-        compose.onNodeWithText("Apache-2.0 开源许可").assertIsDisplayed()
+        compose.onNodeWithText("Apache-2.0 开源许可").assertDoesNotExist()
         compose.onNodeWithText("关于 LxGameQA").assertDoesNotExist()
         compose.onNodeWithText("0.2.0 可更新").assertDoesNotExist()
         compose.onAllNodesWithTag("update-dot", useUnmergedTree = true).assertCountEquals(0)

@@ -172,7 +172,29 @@ class ShellService(
     /** 只往这个服务自己建的虚拟屏上启动,调用方传错屏号(比如主屏)也不会打扰用户。 */
     private fun ownDisplay(displayId: Int): Boolean = synchronized(displays) { displayId in displays }
 
+    private val gameInput by lazy { ShellGameInput(
+        targetValid = { display, task, pkg, width, height, rotation ->
+            if (!ownDisplay(display) || task < 0 || !com.wangzan101.mika.core.tool.PACKAGE_NAME_RE.matches(pkg) ||
+                topTaskId(display) != task || packageOfTask(task) != pkg) false
+            else runCatching {
+                val shown = displayManager.getDisplay(display) ?: return@runCatching false
+                val size = android.graphics.Point()
+                @Suppress("DEPRECATION")
+                shown.getRealSize(size)
+                size.x == width && size.y == height && shown.rotation == rotation &&
+                    context.getSystemService(android.app.KeyguardManager::class.java)?.isKeyguardLocked != true
+            }.getOrDefault(false)
+        }, inject = { event, display -> ownDisplay(display) && inject(event, display) },
+    ) }
+
+    override fun executeGameTimeline(displayId: Int, taskId: Int, packageName: String, width: Int, height: Int,
+                                     rotation: Int, timeline: String, owner: IBinder): Bundle =
+        gameInput.execute(displayId, taskId, packageName, width, height, rotation, timeline, owner)
+
+    override fun cancelGameTimeline(owner: IBinder) = gameInput.cancel(owner)
+
     override fun releaseDisplay(displayId: Int) {
+        gameInput.cancelDisplay(displayId)
         awake.stop(displayId)
         // 锁里只摘下来,关监听(binder)和放屏在锁外做
         val (vd, watch) = synchronized(displays) {
@@ -1127,6 +1149,7 @@ class ShellService(
     }
 
     override fun injectKey(displayId: Int, keyCode: Int): Boolean {
+        if (gameInput.busy(displayId)) return false
         // 与 press_key 同一张白名单:即便调用方出错,也不从这里发出音量、电源、Home 之类的整机按键
         if (!PressKeys.isAllowed(keyCode)) {
             Log.w(TAG, "refused key $keyCode")
@@ -1178,6 +1201,7 @@ class ShellService(
 
     /** 自有虚拟屏上的 Ctrl+A / Ctrl+V,同时发送修饰键按下和抬起;松开修饰键失败不会把已经发出的正文判成未发送。 */
     override fun injectCtrlKey(displayId: Int, keyCode: Int): Int {
+        if (gameInput.busy(displayId)) return 0
         if (!ownDisplay(displayId)) return AsciiTextKeys.NOT_SENT
         if (keyCode != KeyEvent.KEYCODE_A && keyCode != KeyEvent.KEYCODE_V) {
             Log.w(TAG, "refused ctrl key $keyCode")
@@ -1208,6 +1232,7 @@ class ShellService(
 
     @SuppressLint("DiscouragedPrivateApi")
     override fun injectAsciiText(displayId: Int, taskId: Int, packageName: String, text: String): Int {
+        if (gameInput.busy(displayId)) return 0
         if (displayId <= Display.DEFAULT_DISPLAY || !ownDisplay(displayId) || taskId < 0 || !AsciiTextKeys.supports(text)) {
             return AsciiTextKeys.NOT_SENT
         }
@@ -1254,6 +1279,7 @@ class ShellService(
     }
 
     override fun injectTap(displayId: Int, x: Int, y: Int): Boolean {
+        if (gameInput.busy(displayId)) return false
         val now = SystemClock.uptimeMillis()
         val down = MotionEvent.obtain(now, now, MotionEvent.ACTION_DOWN, x.toFloat(), y.toFloat(), 0)
         val up = MotionEvent.obtain(now, now + TAP_MS, MotionEvent.ACTION_UP, x.toFloat(), y.toFloat(), 0)
@@ -1273,6 +1299,7 @@ class ShellService(
      * 按下之后中途哪个点没注入成功也照样往下走,最后一定补发抬起,不让手指一直按着。
      */
     override fun injectStroke(displayId: Int, xs: IntArray, ys: IntArray, times: LongArray): Boolean {
+        if (gameInput.busy(displayId)) return false
         if (!ownDisplay(displayId)) return false
         val n = times.size
         if (n < 2 || n > STROKE_MAX_POINTS || xs.size != n || ys.size != n || times[0] != 0L ||
@@ -1675,6 +1702,7 @@ class ShellService(
     }
 
     override fun releaseAll() {
+        gameInput.cancelAll()
         synchronized(filePolicyLock) { filePolicy = null }
         asCallAudioShell { callAudio.stopAll() }
         restoreClip()

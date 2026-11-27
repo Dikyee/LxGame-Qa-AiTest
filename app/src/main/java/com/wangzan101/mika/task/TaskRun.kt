@@ -923,6 +923,11 @@ class TaskRun(
                 (service.application as? MikaApp)?.let { app -> com.wangzan101.mika.self.AndroidSelfPort(app, conversationId, key) }
             } else null
             val tools = toolDispatcher(privatePhone, model.capabilities.vision, catalog, recordFrames = true,
+                game = if (provenance.origin == RunOrigin.Ui && !conditionCheck && !runSpec.readOnly) {
+                    com.wangzan101.mika.cap.phone.game.AndroidGamePort(service, privatePhone, { phone?.screen }, {
+                        !states.locked.value && shellUp.value && !taskGate.movedAwayPending && !taskGate.userOnPagePending
+                    })
+                } else null,
                 vision = vision?.let {
                     VisionService(it, BitmapImageOps, fallbacks = visionFallbacks, onModelSwitch = { from, to, _ ->
                         sink.event(RunEvent.State(System.currentTimeMillis(), "vision_fallback", "${from.name} -> ${to.name}"))

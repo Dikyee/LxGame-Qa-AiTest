@@ -16,3 +16,11 @@ Modifications dated 2026-11-20:
 
 The original package identifier, internal protocols, tool names, storage paths,
 LICENSE, NOTICE and third-party copyright notices are retained.
+
+Modifications dated 2026-11-27 (LxGameQA 0.1.50):
+- Added per-game control calibration and bounded continuous multi-pointer input.
+- Added optional Jev selection of configured short skills from game images.
+- Added cancellation, time budgets, frame freshness and input-release reporting.
+- Hid settings entries for AI calls, WeChat, proactive abilities, personal
+  assistant startup and open-source licenses, as requested for this distribution.
+- Retained the license documents, original copyrights and upstream-update block.

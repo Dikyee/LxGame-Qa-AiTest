@@ -1,0 +1,1 @@
+Request cancellation and release of touches owned by this task's game controller. The Settings game page also has a Stop control. stop_requested does not confirm game success or completion of input cleanup.

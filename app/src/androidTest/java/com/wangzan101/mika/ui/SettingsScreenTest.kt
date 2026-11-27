@@ -55,6 +55,7 @@ class SettingsScreenTest {
             SettingsContent(
                 status = status, androidRelease = "14", mainModel = mainModel, onBack = {}, onProblem = onProblem,
                 onOpenModels = { opened += "models" }, onOpenPhoneOps = { opened += "phone" }, onOpenDuringWork = { opened += "work" },
+                onOpenGame = { opened += "game" }, personalStart = true, onPersonalStart = {}, onOpenCalls = { opened += "calls" },
                 onOpenWechat = { opened += "wechat" }, onOpenProactive = { opened += "proactive" },
                 capsuleMode = CapsuleMode.DuringTasks, onOpenCapsule = { opened += "capsule" }, onOpenNotifications = { opened += "notifications" },
                 onOpenLanguage = { opened += "language" }, onOpenAppAccess = { opened += "access" },
@@ -87,12 +88,20 @@ class SettingsScreenTest {
     fun homeRowsOpenTheirPages() {
         val opened = mutableListOf<String>()
         home(opened = opened)
-        // 「主动能力」在「微信」和「任务运行」之间
-        for (t in listOf("模型", "手机操作", "微信", "主动能力", "任务运行", "悬浮胶囊", "语言与外观", "通知", "记忆与数据", "应用访问", "高级与其他", "Apache-2.0 开源许可")) {
+        for (t in listOf("模型", "手机操作", "游戏自动化", "任务运行", "悬浮胶囊", "语言与外观", "通知", "记忆与数据", "应用访问", "高级与其他")) {
             scrollTo(t)
             compose.onNodeWithText(t).performClick()
         }
-        assertEquals(listOf("models", "phone", "wechat", "proactive", "work", "capsule", "language", "notifications", "memory", "access", "advanced", "license"), opened)
+        assertEquals(listOf("models", "phone", "game", "work", "capsule", "language", "notifications", "memory", "access", "advanced"), opened)
+    }
+
+    @Test fun brandedHomeHidesRequestedRowsEvenWithEnabledCallbacks() {
+        home()
+        for (label in listOf("AI 接打电话", "微信", "主动能力", "启动时打开个人助手", "Apache-2.0 开源许可", "关于 LxGameQA")) {
+            compose.onAllNodesWithText(label).assertCountEquals(0)
+        }
+        scrollTo("游戏自动化")
+        compose.onNodeWithText("游戏自动化").assertIsDisplayed()
     }
 
     /** 高级与其他集中放连接、维护和工程入口,各行仍打开原来的子页。 */

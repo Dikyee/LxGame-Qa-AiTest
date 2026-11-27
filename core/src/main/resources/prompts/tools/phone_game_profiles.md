@@ -1,0 +1,1 @@
+List the user's enabled, calibrated game profiles and their exact skill keys. Use this before game control. The user configures joystick/buttons and timing in Settings > Game automation. If no profile exists, ask the user to calibrate one. Launch the returned exact Android package with launch_app and inspect the game before controlling it.
