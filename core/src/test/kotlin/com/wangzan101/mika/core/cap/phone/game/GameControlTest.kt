@@ -12,6 +12,8 @@ class GameControlTest {
         var failAtEvent = -1
         var lateSleep = false
         var releaseOk = true
+        var slowValidCall = -1
+        var validCalls = 0
         val sent = mutableListOf<Triple<Long, GameTouchFrame, Long>>()
         var released = emptyList<GameFinger>()
         var releaseCount = 0
@@ -25,7 +27,7 @@ class GameControlTest {
         fun run() = GameControlRunner.run(mailbox, 1920, 1080, { now }, { ms ->
             now += ms + if (lateSleep) 200 else 0
             while (hooks.isNotEmpty() && hooks.firstKey() <= now) hooks.remove(hooks.firstKey())!!.invoke()
-        }, { now < invalidAt }, { now >= cancelAt }, send = { frame, down ->
+        }, { if (++validCalls == slowValidCall) now += 700; now < invalidAt }, { now >= cancelAt }, send = { frame, down ->
             sent += Triple(now, frame, down)
             sent.size != failAtEvent
         }, release = { fingers, _ -> releaseCount++; released = fingers; releaseOk })
@@ -145,5 +147,15 @@ class GameControlTest {
         for ((index, at) in listOf(400L, 800L, 1200L, 1600L).withIndex()) h.at(at) { h.offer(index + 2L) }
         val r = h.run()
         assertEquals("budget_exhausted", r.status); assertTrue(h.now in 3000..3016); assertTrue(r.released)
+    }
+
+    @Test fun aSlowSystemTargetCheckCannotSendAnExpiredFirstTouch() {
+        for (call in listOf(1, 2)) {
+            val h = Harness(); h.offer(1); h.slowValidCall = call
+            val r = h.run()
+            assertTrue(r.status in setOf("control_expired", "timing_overrun"))
+            assertTrue(h.sent.isEmpty()); assertTrue(r.released)
+            assertTrue(r.maxLateMs >= 700)
+        }
     }
 }

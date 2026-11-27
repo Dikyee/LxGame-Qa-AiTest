@@ -80,6 +80,12 @@ object GameControlRunner {
             if (status != "running") return false
             if (cancelled()) { status = "cancelled"; return false }
             if (!valid()) { status = "target_changed"; return false }
+            // Target checks can involve a slow system Binder. Never act on the clock read before it.
+            val checked = clock()
+            late = maxOf(late, checked - nextTick)
+            if (checked - start >= spec.budgetMs) { status = "budget_exhausted"; return false }
+            if (checked >= expiry) { status = "control_expired"; return false }
+            if (late > 120) { status = "timing_overrun"; return false }
             if (touch == GameTouch.Down && active.isEmpty()) down = clock()
             active[id] = point // Also track uncertain input for CANCEL on a rejected injection.
             val frame = GameTouchFrame(clock() - start, touch, active.keys.indexOf(id), fingers())
@@ -98,11 +104,12 @@ object GameControlRunner {
         }
         try {
             while (status == "running") {
+                if (cancelled()) { status = "cancelled"; break }
+                if (!valid()) { status = "target_changed"; break }
                 val now = clock()
                 late = maxOf(late, now - nextTick)
                 when {
                     cancelled() -> { status = "cancelled"; break }
-                    !valid() -> { status = "target_changed"; break }
                     now - start >= spec.budgetMs -> { status = "budget_exhausted"; break }
                     late > 120 -> { status = "timing_overrun"; break }
                 }
