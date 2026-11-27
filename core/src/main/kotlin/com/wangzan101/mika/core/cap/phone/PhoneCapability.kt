@@ -90,7 +90,7 @@ internal class PhoneCapability(
      * 拨滚轮、打开别的 App 和对外动作本身不拦。接下来的动作不按屏上的位置做(返回、按键、按方向滚)时,停留里可以轻轻滚几下。
      */
     override suspend fun beforeWrite(ctx: ToolContext, verb: Verb?, outward: Boolean): Paced {
-        if (verb == Verb.GameRun || verb == Verb.GameStop) return Paced.NONE
+        if (verb == Verb.GameRun || verb == Verb.GameStop || verb == Verb.GameReplay) return Paced.NONE
         if (!dwell.paced) return Paced.NONE
         val shown = ctx.sessions[id]?.lastSnapshot
         return try {
@@ -104,7 +104,7 @@ internal class PhoneCapability(
 
     /** 动作做完:界面大变或换了 App 算换到了新的一屏(往下滚读同一页余下的内容不算进屏数)。 */
     override fun afterWrite(ctx: ToolContext, verb: Verb?, result: JsonObject) {
-        if (verb == Verb.GameRun || verb == Verb.GameStop) return
+        if (verb == Verb.GameRun || verb == Verb.GameStop || verb == Verb.GameReplay) return
         if (!dwell.paced) return
         val effect = result["effect"] as? JsonObject
         val kind = EffectKind.of((effect?.get("kind") as? JsonPrimitive)?.contentOrNull)

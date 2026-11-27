@@ -29,6 +29,7 @@ internal object PhoneGroup {
         PhoneDialog, PhoneGesture, PhoneSmsLogin,
         com.wangzan101.mika.core.cap.phone.game.PhoneGameProfiles,
         com.wangzan101.mika.core.cap.phone.game.PhoneGameRun,
+        com.wangzan101.mika.core.cap.phone.game.PhoneGameReplay,
         com.wangzan101.mika.core.cap.phone.game.PhoneGameStop,
         SetWheel, PhoneRun, PhoneCommand, ListApps, LaunchApp, AppAfterTask, ShareText, ShareAudio, OpenLink,
         SetAlarm, SetTimer, ShowAlarms, AddCalendarEvent, BulkAddCalendarEvents,

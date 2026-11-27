@@ -52,10 +52,17 @@ fun GameSettingsScreen(onBack: () -> Unit) {
     val scope = rememberCoroutineScope()
     var editing by rememberSaveable { mutableStateOf(false) }
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
+    var recordingProject by rememberSaveable { mutableStateOf<String?>(null) }
     var error by remember { mutableStateOf(false) }
     var deleting by remember { mutableStateOf<GameProfile?>(null) }
     val clipboard = LocalClipboardManager.current
     fun change(block: () -> Unit) { scope.launch { error = withContext(Dispatchers.IO) { runCatching(block).isFailure } } }
+    recordingProject?.let { id ->
+        saved.profiles.find { it.id == id }?.let { profile ->
+            GameRecordingScreen(profile) { recordingProject = null }
+            return
+        }
+    }
     if (editing) {
         GameProfileEditor(saved.profiles.find { it.id == selected }, onBack = { editing = false }) { profile ->
             withContext(Dispatchers.IO) { settings.saveProfile(profile) }
@@ -89,6 +96,7 @@ fun GameSettingsScreen(onBack: () -> Unit) {
                     }
                 }
                 TextButton({ deleting = profile }) { Text(stringResource(R.string.game_delete)) }
+                TextButton({ recordingProject = profile.id }) { Text(stringResource(R.string.game_macro_title)) }
             }
         }
         GroupLabel(stringResource(R.string.game_control))
@@ -127,7 +135,7 @@ fun GameSettingsScreen(onBack: () -> Unit) {
     deleting?.let { profile ->
         AlertDialog(onDismissRequest = { deleting = null }, title = { Text(stringResource(R.string.game_delete)) },
             text = { Text(profile.name) }, confirmButton = {
-                TextButton({ change { settings.removeProfile(profile.id) }; deleting = null }) { Text(stringResource(R.string.game_delete)) }
+                TextButton({ change { settings.removeProfile(profile.id); com.wangzan101.mika.settings.GameRecordingStore.get(context).removeProject(profile.id) }; deleting = null }) { Text(stringResource(R.string.game_delete)) }
             }, dismissButton = { TextButton({ deleting = null }) { Text(stringResource(R.string.cancel)) } })
     }
 }

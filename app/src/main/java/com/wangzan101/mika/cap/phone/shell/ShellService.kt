@@ -199,6 +199,32 @@ class ShellService(
     override fun updateGameControl(owner: IBinder, command: String): Bundle = gameInput.updateControl(owner, command)
     override fun gameControlState(owner: IBinder): Bundle = gameInput.controlState(owner)
 
+    private fun mainGameValid(pkg: String, width: Int, height: Int, rotation: Int, task: Int? = null): Boolean = runCatching {
+        if (pkg == context.packageName || !com.wangzan101.mika.core.tool.PACKAGE_NAME_RE.matches(pkg)) return@runCatching false
+        val top = topTaskId(Display.DEFAULT_DISPLAY)
+        if (top < 0 || (task != null && top != task) || packageOfTask(top) != pkg || userOfTask(top) != allowedUid / 100000) return@runCatching false
+        val display = displayManager.getDisplay(Display.DEFAULT_DISPLAY) ?: return@runCatching false
+        val size = android.graphics.Point()
+        @Suppress("DEPRECATION")
+        display.getRealSize(size)
+        size.x == width && size.y == height && display.rotation == rotation &&
+            display.state == Display.STATE_ON && context.getSystemService(android.app.KeyguardManager::class.java)?.isKeyguardLocked != true
+    }.getOrDefault(false)
+    private val gameRecorder by lazy { ShellGameRecorder { pkg, w, h, r -> mainGameValid(pkg, w, h, r) } }
+    private val mainGameInput by lazy { ShellGameInput(
+        targetValid = { display, task, pkg, w, h, r -> display == Display.DEFAULT_DISPLAY && mainGameValid(pkg, w, h, r, task) },
+        inject = { event, display -> display == Display.DEFAULT_DISPLAY && inject(event, display) },
+    ) }
+    override fun startGameRecording(packageName: String, width: Int, height: Int, rotation: Int, excludedBounds: IntArray, owner: IBinder): Bundle =
+        if (mainGameInput.busy(Display.DEFAULT_DISPLAY)) Bundle().apply { putString("status", "busy") }
+        else gameRecorder.start(packageName, width, height, rotation, excludedBounds, owner)
+    override fun gameRecordingState(owner: IBinder): Bundle = gameRecorder.state(owner)
+    override fun stopGameRecording(owner: IBinder, save: Boolean): Bundle = gameRecorder.stop(owner, save)
+    override fun executeGameRecording(taskId: Int, packageName: String, width: Int, height: Int, rotation: Int, timeline: String, owner: IBinder): Bundle =
+        if (gameRecorder.busy()) Bundle().apply { putString("status", "busy") }
+        else mainGameInput.execute(Display.DEFAULT_DISPLAY, taskId, packageName, width, height, rotation, timeline, owner, recording = true)
+    override fun cancelGameRecordingPlayback(owner: IBinder) = mainGameInput.cancel(owner)
+
     override fun releaseDisplay(displayId: Int) {
         gameInput.cancelDisplay(displayId)
         awake.stop(displayId)
@@ -1709,6 +1735,8 @@ class ShellService(
 
     override fun releaseAll() {
         gameInput.cancelAll()
+        gameRecorder.cancelAll()
+        mainGameInput.cancelAll()
         synchronized(filePolicyLock) { filePolicy = null }
         asCallAudioShell { callAudio.stopAll() }
         restoreClip()

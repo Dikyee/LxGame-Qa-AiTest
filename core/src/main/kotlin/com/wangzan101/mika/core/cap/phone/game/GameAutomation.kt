@@ -55,6 +55,9 @@ interface GamePort {
     fun enabled(): Boolean
     fun profiles(): List<GameProfile>
     suspend fun run(request: GameRequest): GameRunResult
+    fun recordings(profileId: String): List<GameRecording> = emptyList()
+    fun replayAllowed(profileId: String): Boolean = false
+    suspend fun replay(profileId: String, recordingId: String, repeats: Int): GameInputResult = GameInputResult("replay_unavailable")
     fun stop()
 }
 

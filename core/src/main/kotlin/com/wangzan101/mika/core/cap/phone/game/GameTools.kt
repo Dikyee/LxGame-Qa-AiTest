@@ -13,6 +13,7 @@ internal object PhoneGameProfiles : PhoneTool {
     override val label = "游戏配置"
     override val sandboxCallable = false
     override val entry = Entry.Alone
+    override val offScreen = true
     override val def = ToolDef("phone_game_profiles", Prompts.tool("phone_game_profiles"))
     override fun available(ctx: ToolContext) = gameAvailable(ctx)
     override suspend fun execute(a: Args, ctx: ToolContext) = ToolExecution(buildJsonObject {
@@ -21,9 +22,49 @@ internal object PhoneGameProfiles : PhoneTool {
             put("id", p.id); put("name", p.name); put("app", p.packageName); put("landscape", p.landscape)
             put("jev", p.useJev); put("skillMs", p.skillMs); put("realtime", p.realtime)
             put("decisionMs", p.decisionMs); put("controlLeaseMs", p.controlLeaseMs); put("observationMs", p.observationMs)
+            put("mainScreenReplay", ctx.phone.game!!.replayAllowed(p.id))
+            put("recordings", JsonArray(ctx.phone.game!!.recordings(p.id).map { r -> buildJsonObject {
+                put("id", r.id); put("name", r.name); put("startingState", r.startingState)
+                put("durationMs", r.durationMs); put("width", r.width); put("height", r.height); put("rotation", r.rotation)
+            } }))
             putJsonObject("skills") { p.skills().forEach { (k, v) -> put(k, v) } }
         } }))
-    }, followUpTools = listOf(Verb.GameRun))
+    }, followUpTools = listOf(Verb.GameRun, Verb.GameReplay))
+}
+
+internal object PhoneGameReplay : PhoneTool {
+    override val verb = Verb.GameReplay
+    override val risk = Risk.Write
+    override val label = "回放游戏录制"
+    override val offScreen = true // A deliberately authorized main-screen macro, independent of virtual-screen frames.
+    override val showsScreenAfter = false
+    override val logged = true
+    override val sandboxCallable = false
+    override val def = ToolDef("phone_game_replay", Prompts.tool("phone_game_replay"), mapOf(
+        "profile" to str("Exact project ID from phone_game_profiles."),
+        "recording" to str("Exact saved recording ID from that project. Never invent IDs or generate replacement gestures."),
+        "repeats" to int("Explicit user-requested repetitions, default 1; total recorded action time must not exceed 120 seconds.", 1, 10),
+    ), listOf("profile", "recording"))
+    override fun available(ctx: ToolContext) = gameAvailable(ctx)
+    override suspend fun execute(a: Args, ctx: ToolContext): ToolExecution {
+        if (!available(ctx)) return ToolExecution(buildJsonObject { put("ok", false); put("status", "unavailable") })
+        val profile = a.str("profile", max = 80)!!
+        val id = a.str("recording", max = 80)!!
+        val repeats = a.int("repeats", 1, 10) ?: 1
+        val port = ctx.phone.game!!
+        val recording = port.recordings(profile).find { it.id == id }
+        val result = when {
+            !port.replayAllowed(profile) -> GameInputResult("replay_disabled")
+            recording == null -> GameInputResult("recording_unavailable")
+            recording.durationMs * repeats > GAME_RECORDING_MAX_MS -> GameInputResult("replay_duration_limit")
+            else -> port.replay(profile, id, repeats)
+        }
+        return ToolExecution(buildJsonObject {
+            put("ok", result.status == "replay_complete" && result.released)
+            put("status", result.status); put("eventsSent", result.eventsSent); put("released", result.released)
+            put("gameplayVerified", false)
+        })
+    }
 }
 
 internal object PhoneGameRun : PhoneTool {

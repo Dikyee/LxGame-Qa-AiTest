@@ -6,9 +6,9 @@ import kotlinx.serialization.Serializable
 @Serializable data class GameEvent(val atMs: Long, val touch: GameTouch, val pointer: Int, val point: GamePoint)
 @Serializable data class GameTimeline(val events: List<GameEvent>) {
     /** Validate the entire stream before sending its first DOWN. Every frame contains ALL active fingers. */
-    fun frames(): List<GameTouchFrame> {
-        require(events.size in 2..512 && events.first().atMs == 0L) { "event_count" }
-        require(events.last().atMs in 1..5000) { "timeline_duration" }
+    fun frames(maxDurationMs: Long = 5000, maxEvents: Int = 512): List<GameTouchFrame> {
+        require(events.size in 2..maxEvents && events.first().atMs == 0L) { "event_count" }
+        require(events.last().atMs in 1..maxDurationMs) { "timeline_duration" }
         val active = linkedMapOf<Int, GamePoint>()
         var previous = -1L
         return events.map { e ->
@@ -34,8 +34,9 @@ data class GameTouchFrame(val atMs: Long, val touch: GameTouch, val actionIndex:
 object GameTimelineRunner {
     fun run(timeline: GameTimeline, clock: () -> Long, sleep: (Long) -> Unit,
             valid: () -> Boolean, cancelled: () -> Boolean,
-            send: (GameTouchFrame, Long) -> Boolean, release: (List<GameFinger>, Long) -> Boolean): GameInputResult {
-        val frames = timeline.frames()
+            send: (GameTouchFrame, Long) -> Boolean, release: (List<GameFinger>, Long) -> Boolean,
+            maxDurationMs: Long = 5000, maxEvents: Int = 512): GameInputResult {
+        val frames = timeline.frames(maxDurationMs, maxEvents)
         val start = clock()
         var down = start
         var active = emptyList<GameFinger>()

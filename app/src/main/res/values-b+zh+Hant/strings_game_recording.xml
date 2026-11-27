@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_macro_title">操作錄製與回放</string>
+    <string name="game_macro_help">填寫動作名稱和起點說明，開啟遊戲並準備好起點，再點擊浮動控制項的開始錄製。只儲存觸控，單次最多120秒、6000個事件。回放在主螢幕執行，無需截圖或Jev；請恢復相同配置和起點。</string>
+    <string name="game_macro_allow">允許此專案主螢幕回放</string>
+    <string name="game_macro_new">新增錄製</string>
+    <string name="game_macro_name">動作名稱</string>
+    <string name="game_macro_start">起點說明</string>
+    <string name="game_macro_record">開啟遊戲準備錄製</string>
+    <string name="game_macro_begin">開始錄製</string>
+    <string name="game_macro_save">停止並儲存</string>
+    <string name="game_macro_saved">已存檔動作</string>
+    <string name="game_macro_empty">尚無存檔。錄製動作後，可在聊天中按名稱呼叫。</string>
+    <string name="game_macro_repeats">重複次數</string>
+    <string name="game_macro_duration">%1$.1f 秒</string>
+    <string name="game_macro_sample">回放「%1$s」遊戲專案中的「%2$s」動作一次。</string>
+    <string name="game_macro_edit">修改名稱與起點說明</string>
+    <string name="game_macro_export">匯出動作</string>
+    <string name="game_macro_import">匯入動作</string>
+    <string name="game_macro_notification">遊戲錄製或回放正在執行，可透過浮動控制項停止。</string>
+    <string name="game_macro_metrics">%1$d 秒 · %2$d 個事件</string>
+    <string name="game_macro_preparing">準備中或倒數</string>
+    <string name="game_macro_armed">準備好遊戲起點後開始錄製</string>
+    <string name="game_macro_recording">正在錄製</string>
+    <string name="game_macro_complete">錄製已儲存至目前專案</string>
+    <string name="game_macro_replaying">正在回放</string>
+    <string name="game_macro_replayed">觸控回放已完成，遊戲結果未驗證</string>
+    <string name="game_macro_permission">觸控擷取無法使用或裝置不支援。請檢查手機操作助手；部分系統不允許此方式。</string>
+    <string name="game_macro_empty_recording">未錄到觸控操作，請重新開始並操作遊戲。</string>
+    <string name="game_macro_layout">螢幕尺寸或方向不一致，請恢復錄製時的配置。</string>
+    <string name="game_macro_disabled">請先允許此專案的主螢幕回放。</string>
+    <string name="game_macro_virtual">遊戲在助手虛擬螢幕上，請先結束該任務或接管遊戲。</string>
+    <string name="game_macro_helper">請用新版應用程式重新啟動手機操作助手，並啟用無障礙服務以顯示停止控制項。</string>
+    <string name="game_macro_limit">已達時間或事件上限，請錄製更短的動作；一次回放累計最多120秒。</string>
+    <string name="game_macro_invalid">請檢查名稱、檔案和重複次數。專案內名稱不能重複；不完整或無效錄製不會儲存。</string>
+    <string name="game_macro_replay">回放動作</string>
+</resources>

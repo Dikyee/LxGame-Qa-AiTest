@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_macro_title">Запись и воспроизведение</string>
+    <string name="game_macro_help">Укажите имя и начальное состояние. Подготовьте игру и нажмите кнопку записи в плавающей панели. Сохраняются только касания: до 120 секунд и 6000 событий. Воспроизведение идет на основном экране без изображений и Jev. Подготовьте прежнюю раскладку и начальное состояние.</string>
+    <string name="game_macro_allow">Разрешить воспроизведение на основном экране</string>
+    <string name="game_macro_new">Новая запись</string>
+    <string name="game_macro_name">Название действия</string>
+    <string name="game_macro_start">Начальное состояние</string>
+    <string name="game_macro_record">Открыть игру для записи</string>
+    <string name="game_macro_begin">Начать запись</string>
+    <string name="game_macro_save">Остановить и сохранить</string>
+    <string name="game_macro_saved">Сохраненные действия</string>
+    <string name="game_macro_empty">Записей нет. Запишите действие и вызывайте его по имени в чате.</string>
+    <string name="game_macro_repeats">Повторы</string>
+    <string name="game_macro_duration">%1$.1f секунд</string>
+    <string name="game_macro_sample">Воспроизведи действие \"%2$s\" из игрового проекта \"%1$s\" один раз.</string>
+    <string name="game_macro_edit">Изменить имя и начальное состояние</string>
+    <string name="game_macro_export">Экспорт действия</string>
+    <string name="game_macro_import">Импорт действия</string>
+    <string name="game_macro_notification">Запись или воспроизведение активно. Остановите через плавающую панель.</string>
+    <string name="game_macro_metrics">%1$d секунд · %2$d событий</string>
+    <string name="game_macro_preparing">Подготовка или обратный отсчет</string>
+    <string name="game_macro_armed">Подготовьте начальную позицию и начните запись</string>
+    <string name="game_macro_recording">Идет запись</string>
+    <string name="game_macro_complete">Запись сохранена в проекте</string>
+    <string name="game_macro_replaying">Воспроизведение</string>
+    <string name="game_macro_replayed">Касания воспроизведены; результат игры не проверен</string>
+    <string name="game_macro_permission">Захват касаний недоступен или не поддерживается. Проверьте помощник телефона. Некоторые системы не разрешают этот способ.</string>
+    <string name="game_macro_empty_recording">Касания не записаны. Начните снова и управляйте игрой.</string>
+    <string name="game_macro_layout">Размер или ориентация экрана отличаются. Восстановите записанную раскладку.</string>
+    <string name="game_macro_disabled">Сначала разрешите этому проекту воспроизведение на основном экране.</string>
+    <string name="game_macro_virtual">Игра на виртуальном экране. Завершите задачу или возьмите управление.</string>
+    <string name="game_macro_helper">Перезапустите помощник телефона с этой версией и включите специальные возможности для кнопки остановки.</string>
+    <string name="game_macro_limit">Достигнут предел времени или событий. Запишите короткое действие; суммарное воспроизведение до 120 секунд.</string>
+    <string name="game_macro_invalid">Проверьте имя, файл и число повторов. Имена уникальны в проекте. Неполные или неверные записи не сохраняются.</string>
+    <string name="game_macro_replay">Воспроизвести действие</string>
+</resources>

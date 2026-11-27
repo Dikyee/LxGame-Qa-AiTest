@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_macro_title">操作の録画と再生</string>
+    <string name="game_macro_help">動作名と開始状態を入力し、ゲームで開始位置を準備してからフローティング操作で録画を開始します。タッチのみ保存します。上限は120秒、6000イベントです。再生はメイン画面で行い、画像やJevは不要です。同じ配置と開始状態を準備してください。</string>
+    <string name="game_macro_allow">このプロジェクトのメイン画面再生を許可</string>
+    <string name="game_macro_new">新しい録画</string>
+    <string name="game_macro_name">動作名</string>
+    <string name="game_macro_start">開始状態</string>
+    <string name="game_macro_record">ゲームを開いて録画を準備</string>
+    <string name="game_macro_begin">録画を開始</string>
+    <string name="game_macro_save">停止して保存</string>
+    <string name="game_macro_saved">保存した動作</string>
+    <string name="game_macro_empty">保存した動作はありません。録画後はチャットで名前を指定できます。</string>
+    <string name="game_macro_repeats">繰り返し回数</string>
+    <string name="game_macro_duration">%1$.1f 秒</string>
+    <string name="game_macro_sample">ゲームプロジェクト「%1$s」の動作「%2$s」を1回再生してください。</string>
+    <string name="game_macro_edit">名前と開始状態を編集</string>
+    <string name="game_macro_export">動作をエクスポート</string>
+    <string name="game_macro_import">動作をインポート</string>
+    <string name="game_macro_notification">ゲーム操作を記録または再生中です。フローティング操作で停止できます。</string>
+    <string name="game_macro_metrics">%1$d 秒 · %2$d イベント</string>
+    <string name="game_macro_preparing">準備またはカウントダウン</string>
+    <string name="game_macro_armed">開始位置を準備して録画を開始</string>
+    <string name="game_macro_recording">録画中</string>
+    <string name="game_macro_complete">このプロジェクトに保存しました</string>
+    <string name="game_macro_replaying">再生中</string>
+    <string name="game_macro_replayed">タッチの再生完了。ゲーム結果は未検証です</string>
+    <string name="game_macro_permission">タッチを取得できません。端末が非対応の場合もあります。スマートフォン操作ヘルパーを確認してください。</string>
+    <string name="game_macro_empty_recording">タッチが記録されていません。録画を開始してゲームを操作してください。</string>
+    <string name="game_macro_layout">画面サイズまたは向きが違います。録画時の配置に戻してください。</string>
+    <string name="game_macro_disabled">先にこのプロジェクトのメイン画面再生を許可してください。</string>
+    <string name="game_macro_virtual">ゲームがアシスタントの仮想画面にあります。タスクを終了するか操作を引き継いでください。</string>
+    <string name="game_macro_helper">最新版で操作ヘルパーを再起動し、停止操作を表示するためユーザー補助を有効にしてください。</string>
+    <string name="game_macro_limit">時間またはイベント数の上限です。短い動作を録画してください。再生の合計は120秒までです。</string>
+    <string name="game_macro_invalid">名前、ファイル、回数を確認してください。同じプロジェクトの名前は重複できません。不完全な録画は保存しません。</string>
+    <string name="game_macro_replay">動作を再生</string>
+</resources>

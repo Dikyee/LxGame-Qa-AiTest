@@ -224,6 +224,14 @@ class ShizukuShellUserService : IMikaShell.Stub {
     override fun updateGameControl(owner: IBinder, command: String): Bundle = delegate.updateGameControl(owner, command)
     override fun gameControlState(owner: IBinder): Bundle = delegate.gameControlState(owner)
 
+    override fun startGameRecording(packageName: String, width: Int, height: Int, rotation: Int, excludedBounds: IntArray, owner: IBinder): Bundle =
+        delegate.startGameRecording(packageName, width, height, rotation, excludedBounds, owner)
+    override fun gameRecordingState(owner: IBinder): Bundle = delegate.gameRecordingState(owner)
+    override fun stopGameRecording(owner: IBinder, save: Boolean): Bundle = delegate.stopGameRecording(owner, save)
+    override fun executeGameRecording(taskId: Int, packageName: String, width: Int, height: Int, rotation: Int, timeline: String, owner: IBinder): Bundle =
+        delegate.executeGameRecording(taskId, packageName, width, height, rotation, timeline, owner)
+    override fun cancelGameRecordingPlayback(owner: IBinder) = delegate.cancelGameRecordingPlayback(owner)
+
     override fun onTransact(code: Int, data: Parcel, reply: Parcel?, flags: Int): Boolean {
         if (code == DESTROY_AIDL_TRANSACTION || code == DESTROY_RAW_TRANSACTION) {
             val caller = Binder.getCallingUid()

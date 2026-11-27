@@ -11,7 +11,7 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.roundToInt
 
-/** One owner per helper-owned display. The stream never crosses into the user's main display. */
+/** One owner per display, with target and injection policy supplied by the caller. Virtual and main-screen routes use separate instances. */
 internal class ShellGameInput(
     private val targetValid: (Int, Int, String, Int, Int, Int) -> Boolean,
     private val inject: (MotionEvent, Int) -> Boolean,
@@ -132,14 +132,16 @@ internal class ShellGameInput(
     }
 
     fun execute(display: Int, task: Int, pkg: String, width: Int, height: Int, rotation: Int,
-                encoded: String, owner: IBinder): Bundle {
+                encoded: String, owner: IBinder, recording: Boolean = false): Bundle {
         fun reply(r: GameInputResult) = Bundle().apply {
             putString("status", r.status); putInt("eventsSent", r.eventsSent)
             putLong("maxLateMs", r.maxLateMs); putBoolean("released", r.released)
         }
-        if (encoded.length > 65536 || width !in 2..8192 || height !in 2..8192 || rotation !in 0..3)
+        val maxDuration = if (recording) GAME_RECORDING_MAX_MS else 5000L
+        val maxEvents = if (recording) GAME_RECORDING_MAX_EVENTS else 512
+        if (encoded.length > (if (recording) 480000 else 65536) || width !in 2..8192 || height !in 2..8192 || rotation !in 0..3)
             return reply(GameInputResult("invalid_timeline"))
-        val timeline = runCatching { Json.decodeFromString<GameTimeline>(encoded).also { it.frames() } }.getOrNull()
+        val timeline = runCatching { Json.decodeFromString<GameTimeline>(encoded).also { it.frames(maxDuration, maxEvents) } }.getOrNull()
             ?: return reply(GameInputResult("invalid_timeline"))
         if (!targetValid(display, task, pkg, width, height, rotation)) return reply(GameInputResult("target_changed"))
         val session = Session(owner)
@@ -186,7 +188,7 @@ internal class ShellGameInput(
                 }, release = { fingers, down ->
                     // CANCEL is valid even if the original task moved away; it releases this display's old gesture.
                     send(fingers, MotionEvent.ACTION_CANCEL, down) || send(fingers, MotionEvent.ACTION_CANCEL, down)
-                })
+                }, maxDurationMs = maxDuration, maxEvents = maxEvents)
             return reply(result)
         } catch (_: Exception) { return reply(GameInputResult("cancelled")) }
         finally {

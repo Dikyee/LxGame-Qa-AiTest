@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_macro_title">Kaydet ve oynat</string>
+    <string name="game_macro_help">Eylem adı ve başlangıç durumunu girin. Oyunu hazırlayıp yüzen kontrolden kaydı başlatın. Yalnızca dokunuşlar kaydedilir: en fazla 120 saniye ve 6000 olay. Oynatma ana ekranda görüntü veya Jev olmadan çalışır; aynı düzeni ve başlangıcı hazırlayın.</string>
+    <string name="game_macro_allow">Bu projede ana ekran oynatmasına izin ver</string>
+    <string name="game_macro_new">Yeni kayıt</string>
+    <string name="game_macro_name">Eylem adı</string>
+    <string name="game_macro_start">Başlangıç durumu</string>
+    <string name="game_macro_record">Kayıt için oyunu aç</string>
+    <string name="game_macro_begin">Kaydı başlat</string>
+    <string name="game_macro_save">Durdur ve kaydet</string>
+    <string name="game_macro_saved">Kaydedilen eylemler</string>
+    <string name="game_macro_empty">Kayıt yok. Bir eylemi kaydedip sohbette adıyla çağırın.</string>
+    <string name="game_macro_repeats">Tekrar sayısı</string>
+    <string name="game_macro_duration">%1$.1f saniye</string>
+    <string name="game_macro_sample">\"%1$s\" oyun projesindeki \"%2$s\" eylemini bir kez oynat.</string>
+    <string name="game_macro_edit">Adı ve başlangıcı düzenle</string>
+    <string name="game_macro_export">Eylemi dışa aktar</string>
+    <string name="game_macro_import">Eylemi içe aktar</string>
+    <string name="game_macro_notification">Oyun kaydı veya oynatması etkin. Yüzen kontrolden durdurun.</string>
+    <string name="game_macro_metrics">%1$d saniye · %2$d olay</string>
+    <string name="game_macro_preparing">Hazırlık veya geri sayım</string>
+    <string name="game_macro_armed">Başlangıcı hazırlayın ve kaydı başlatın</string>
+    <string name="game_macro_recording">Kaydediliyor</string>
+    <string name="game_macro_complete">Kayıt bu projeye kaydedildi</string>
+    <string name="game_macro_replaying">Oynatılıyor</string>
+    <string name="game_macro_replayed">Dokunuşlar oynatıldı; oyun sonucu doğrulanmadı</string>
+    <string name="game_macro_permission">Dokunuş yakalama kullanılamıyor veya desteklenmiyor. Telefon yardımcısını kontrol edin; bazı sistemler bu yönteme izin vermez.</string>
+    <string name="game_macro_empty_recording">Dokunuş kaydedilmedi. Yeniden başlatıp oyunu oynayın.</string>
+    <string name="game_macro_layout">Ekran boyutu veya yönü farklı. Kayıttaki düzeni geri yükleyin.</string>
+    <string name="game_macro_disabled">Önce bu proje için ana ekran oynatmasına izin verin.</string>
+    <string name="game_macro_virtual">Oyun sanal ekranda. Görevi bitirin veya kontrolü alın.</string>
+    <string name="game_macro_helper">Telefon yardımcısını bu sürümle yeniden başlatın ve durdurma kontrolü için erişilebilirliği etkinleştirin.</string>
+    <string name="game_macro_limit">Süre veya olay sınırı doldu. Daha kısa kaydedin; toplam oynatma 120 saniyeyi aşamaz.</string>
+    <string name="game_macro_invalid">Adı, dosyayı ve tekrar sayısını kontrol edin. Projede adlar benzersiz olmalıdır. Eksik veya geçersiz kayıtlar saklanmaz.</string>
+    <string name="game_macro_replay">Eylemi oynat</string>
+</resources>

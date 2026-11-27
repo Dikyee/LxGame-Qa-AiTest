@@ -37,10 +37,16 @@ class AndroidGamePort(
     })
     override fun enabled() = settings.state.value.enabled
     override fun profiles() = settings.state.value.profiles
+    override fun recordings(profileId: String) = com.wangzan101.mika.settings.GameRecordingStore.get(context).state.value.recordings
+        .filter { it.profileId == profileId && it.packageName == profiles().find { p -> p.id == profileId }?.packageName }
+    override fun replayAllowed(profileId: String) = profileId in com.wangzan101.mika.settings.GameRecordingStore.get(context).state.value.replayProjects
+    override suspend fun replay(profileId: String, recordingId: String, repeats: Int): GameInputResult =
+        GameMacroRuntime.replay(context, profileId, recordingId, repeats)
     override fun currentProfile(id: String) = profiles().find { enabled() && it.id == id }
 
     override suspend fun run(request: GameRequest): GameRunResult = supervisorScope {
         if (!enabled()) return@supervisorScope GameRunResult("unavailable", request.profileId)
+        if (GameMacroRuntime.busy()) return@supervisorScope GameRunResult("busy", request.profileId)
         val work = async(start = CoroutineStart.LAZY) { engine.run(request) }
         if (!running.compareAndSet(null, work)) { work.cancel(); return@supervisorScope GameRunResult("busy", request.profileId) }
         cleanup = null
