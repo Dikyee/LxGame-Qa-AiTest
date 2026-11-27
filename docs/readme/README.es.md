@@ -1,190 +1,65 @@
-<!-- translated-from: README.md @ 7b09b8113580 -->
-<div align="center">
+<!-- translated-from: README.md @ 1255f4722ae2 -->
 
-<img src="../media/logo.png" alt="Mika" width="88" />
+<p align="center"><img src="../media/lxgameqa-icon.png" alt="LxGameQA" width="96" /></p>
 
-# Mika
+# LxGameQA
 
-**Un asistente de IA en tu móvil: dile lo que necesitas y usará tus apps y la web hasta dejarlo hecho.**
+Asistente de automatización con IA para Android basado en [Mika](https://github.com/wangzan101/Mika), con controles de juego calibrados, decisiones Jev y grabación de gestos con reproducción por lenguaje natural.
 
-Trabaja en una pantalla en segundo plano que no ves, así que puedes seguir usando el móvil con normalidad.
+[English](../../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Türkçe](README.tr.md)
 
-<a href="https://github.com/wangzan101/Mika"><img src="../media/star-banner-v2.png" alt="¿Te gusta Mika? Dale una estrella — haz clic en Star arriba a la derecha" width="620" /></a>
+## Descripción
 
-<br/>
-<a href="https://github.com/wangzan101/Mika/releases/latest"><img src="https://img.shields.io/badge/Descargar%20APK-Android%2011%2B-2ea043?style=for-the-badge&logo=android&logoColor=white" alt="Descargar APK" /></a> <a href="https://github.com/wangzan101/Mika"><img src="https://img.shields.io/github/stars/wangzan101/Mika?style=for-the-badge&logo=github&label=Star&color=FFD700&logoColor=white" alt="Star this repo" /></a>
+Conserva chat, control del teléfono, navegador, memoria, archivos y entorno Linux, y añade proyectos de juegos con grabaciones. Permite mantener el movimiento mientras se salta o ataca. El icono usa la marca principal proporcionada y la bienvenida utiliza la ilustración completa.
 
-<a href="https://github.com/wangzan101/Mika/releases"><img src="https://img.shields.io/github/downloads/wangzan101/Mika/total?label=descargas&color=2ea043" alt="downloads" /></a>
-<a href="https://github.com/wangzan101/Mika/releases/latest"><img src="https://img.shields.io/github/v/release/wangzan101/Mika?include_prereleases&label=versi%C3%B3n" alt="version" /></a>
-<a href="../../LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-lightgrey" alt="license" /></a>
+Se ocultan las entradas de Acerca de Mika, llamadas IA, WeChat, funciones proactivas, asistente personal al iniciar y licencias. Se conserva el código y la configuración guardada. Las actualizaciones de la aplicación original están desactivadas; no hay otra URL de actualización.
 
-<br/>
+## Primeros pasos
 
-<a href="https://trendshift.io/repositories/326940#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/326940/daily?language=Kotlin" alt="#1 Kotlin Repository of the Day" width="250" height="55" /></a>
-<a href="https://trendshift.io/repositories/326940#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/326940/weekly?language=Kotlin" alt="#1 Kotlin Repository of the Week" width="250" height="55" /></a>
-<a href="https://trendshift.io/repositories/326940#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/326940/daily" alt="#5 Repository of the Day" width="250" height="55" /></a>
+Instala el APK del mantenedor o compílalo. Configura un modelo principal con herramientas y el [control del teléfono](../setup-guide.en.md). Tras actualizar, reinicia el helper o el servicio correspondiente de Shizuku. Crea un proyecto de juego y selecciona aplicación y orientación. La grabación manual no necesita Jev.
 
-<br/>
+El APK requiere como mínimo API 29, Android 10. El control tiene requisitos adicionales: la guía heredada recomienda Android 12+ y Android 14+ para foco independiente en segundo plano. El entorno Linux solo admite arm64.
 
-[English](../../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · Español · [Türkçe](README.tr.md)
+## Juegos y Jev
 
-<sub>Esta versión en español es una traducción del original en chino simplificado. Si ves algo que suena raro o que no coincide con el original, te agradecemos que lo corrijas con un PR.</sub>
+Calibra centro y radio del joystick y los botones. Configura tu conexión Jev en el modo de decisión del modelo. `skill` ejecuta acciones cortas; `move` mantiene una dirección; `adaptive` observa entre acciones; `realtime` actualiza intenciones durante el movimiento; `probe` observa sin entrada. Prueba primero la observación y limita las decisiones y el tiempo.
 
-<br/>
+System One usa Bearer y `state`. Las decisiones visuales necesitan imágenes estructuradas y preguntas múltiples; no se incluyen claves ni pasarelas. El modelo usa `phone_game_profiles` y `phone_game_run`; Jev decide dentro del motor, no es una herramienta independiente llamada `jev`. No se garantiza respuesta por fotograma. [Control continuo](../dev/lxgameqa-realtime-control.md).
 
-<img src="../media/wechat-send-side.gif" alt="Con una sola frase, Mika abre WeChat en su pantalla en segundo plano, busca el contacto y envía el mensaje" width="640" />
+## Grabar y reproducir por nombre
 
-<sub>Con la frase «Envía un mensaje a Transferencia de archivos»: a la izquierda, la conversación con Mika; a la derecha, cada paso en su pantalla en segundo plano (a velocidad 4×, con la lista de chats difuminada)</sub>
+Permite reproducción en pantalla principal, asigna un nombre único y describe el estado inicial. Prepara el juego, inicia la grabación, espera el intervalo de preparación, realiza las acciones y detén para guardar. Los registros sobreviven al reinicio y permiten editar, borrar e importar/exportar JSON.
 
-</div>
+Vuelve al mismo estado y distribución y pide reproducir una acción una vez. La IA obtiene los ID reales y llama a `phone_game_replay`. No necesita imágenes ni Jev; muestra cuenta atrás y parada flotante. `phone_game_stop` comparte el canal de parada; tras parar manualmente hay que habilitarlo en ajustes.
 
-## Una frase, una tarea resuelta
+Máximo tres contactos, 120 segundos y 6000 eventos por registro; diez repeticiones y 120 segundos totales por reproducción. El helper necesita acceso a una única pantalla táctil directa Type-B. `replay_complete` confirma entrega de entrada, con `gameplayVerified=false`, no éxito en el juego. [Guía](../LXGAMEQA_RECORDING.md).
 
-<table>
-<tr>
-<td align="center" width="33%"><img src="../media/wechat-group.gif" width="230" alt="Lee un grupo de WeChat de principio a fin y resume lo que se habló hoy" /><br/><b>«¿De qué se habló hoy en el grupo?»</b><br/><sub>Repasa el chat en segundo plano y luego lo resume</sub></td>
-<td align="center" width="33%"><img src="../media/amazon-cart.gif" width="230" alt="Elige un cargador en una tienda online y lo añade al carrito" /><br/><b>«Un cargador de menos de 30 dólares y 4,5 estrellas o más»</b><br/><sub>Lo añade al carrito y se detiene antes de pagar</sub></td>
-<td align="center" width="33%"><img src="../media/xhs-summary.gif" width="230" alt="Resume las publicaciones recientes de un creador" /><br/><b>«¿Qué ha publicado últimamente este creador?»</b><br/><sub>Abre la app, lee publicación por publicación y lo ordena</sub></td>
-</tr>
-</table>
+## Compilar
 
-<details>
-<summary>Más demos</summary>
+Usa JDK 17, Android SDK Platform 36, Gradle Wrapper 8.11.1 y configura la ruta del SDK.
 
-<table>
-<tr>
-<td align="center" width="33%"><img src="../media/boss-greet.gif" width="230" alt="Saluda a los reclutadores de 3 ofertas en un portal de empleo" /><br/>Saluda a los reclutadores de 3 ofertas en un portal de empleo</td>
-<td align="center" width="33%"><img src="../media/google-flights.gif" width="230" alt="Busca el vuelo directo más barato" /><br/>Busca el vuelo directo más barato de San Francisco a Nueva York</td>
-<td align="center" width="33%"><img src="../media/hacker-news.gif" width="230" alt="Lee en voz alta las 5 primeras noticias y su puntuación" /><br/>Lee las 5 primeras noticias de un sitio de noticias</td>
-</tr>
-<tr>
-<td align="center"><img src="../media/job-greet.jpg" width="230" alt="Busca ofertas de empleo y saluda a los reclutadores" /><br/>Busca ofertas y saluda a los reclutadores</td>
-<td align="center"><img src="../media/music-vip.jpg" width="230" alt="Mira anuncios para conseguir ventajas en una app de música" /><br/>Mira anuncios para conseguir ventajas de música</td>
-<td align="center"><img src="../media/food-order.jpg" width="230" alt="Pide comida a domicilio combinando descuentos y te pregunta antes de pagar" /><br/>Pide comida combinando descuentos y pregunta antes de pagar</td>
-</tr>
-</table>
+```powershell
+.\gradlew.bat :app:assemblePerf --max-workers=1 '-Pkotlin.daemon.jvmargs=-Xmx4g'
+```
 
-</details>
+En Linux/macOS: `./gradlew :app:assemblePerf`. perf no es depurable y usa el certificado debug/test local, distinto de la firma oficial. Otro equipo puede generar otra firma que impida actualizar conservando datos. Salida: app/build/outputs/apk/perf/. [Instrucciones](../LXGAMEQA_BUILD.md).
 
-<sub>En varias demos aparecen WeChat, una app de mensajería, y Xiaohongshu (RED), una red social de estilo de vida. Mika no depende de ellas: funciona con cualquier app o sitio web de tu móvil.</sub>
+## Verificación y límites
 
-## Por qué Mika
+Los APK 0.1.52 proceden de `6e92a5b512f00123ec1a7207c67ae1714a3f08b3`. Pasaron 165 pruebas JVM core y 42 Android seleccionadas, recursos, firma, alineación e integridad; no todas las pruebas del repositorio. No se probaron dispositivos, emuladores ni juegos reales; los verifica el usuario.
 
-| | |
-|---|---|
-| 📱 **No te quita la pantalla** | Abre apps, toca, escribe y se desplaza en una pantalla aparte en segundo plano mientras tú usas el móvil como siempre; si quieres mirar, toca la vista en miniatura |
-| 🧩 **Funciona con cualquier app** | Mira la pantalla y encuentra los botones como lo haría una persona: no necesita APIs de la app ni integraciones previas |
-| 🌐 **Llámalo desde cualquier página web** | En el navegador integrado, di lo que quieres en la página que estás leyendo y trabajará ahí mismo; si tocas la página, se detiene |
-| 🧠 **Mejora con el uso** | Recuerda las preferencias que le cuentas y convierte las tareas que completa en habilidades, para hacerlas más rápido y con más fiabilidad la próxima vez |
-| 🔒 **Tus datos se quedan en tu móvil** | No hay ningún servidor de Mika; usa tu propia clave de API del modelo o inicia sesión con una cuenta de ChatGPT, xAI u OpenRouter |
-| 🆓 **Código abierto y gratis** | Apache-2.0, todo el código es público |
+`frame_unavailable` en la pantalla virtual sigue sin resolverse. Jev depende de esa observación; la reproducción principal usa otra ruta. Deben coincidir juego, usuario Android, dimensiones y rotación. Aleatoriedad y estado inicial afectan al resultado; no hay solucionador universal. Las imágenes se envían a tu Jev; las grabaciones no contienen claves, vídeos ni imágenes. Expórtalas antes de desinstalar.
 
-## Empieza en tres pasos
+## Documentación
 
-1. **Instálalo**: descarga el APK desde [Releases](https://github.com/wangzan101/Mika/releases/latest).
-2. **Conecta un modelo**: en Ajustes › Modelo, elige un proveedor e introduce una clave de API, o simplemente inicia sesión con una cuenta ([modelos e inicio de sesión](../models.en.md)).
-3. **Para que maneje apps del móvil**: sigue el asistente «Set up phone control» de los ajustes y empareja la depuración inalámbrica una sola vez ([guía de configuración](../setup-guide.en.md)). Si solo quieres chatear, navegar y trabajar con archivos, puedes saltarte este paso.
+[Grabación](../LXGAMEQA_RECORDING.md) · [Control continuo](../dev/lxgameqa-realtime-control.md) · [Acciones cortas](../dev/lxgameqa-game-automation.md) · [Compilación](../LXGAMEQA_BUILD.md) · [Entrega](../LXGAMEQA_RELEASE_0.1.52.md) · [Cambios](../../LXGAMEQA_CHANGES.md) · [Arquitectura](../dev/architecture.md)
 
-Después, prueba a decirle: «Pon alarmas mañana a las 9:40 y a las 10:00» o «Mira el tiempo cada mañana a las 8 y avísame solo si va a llover».
+Los modelos y conocimientos se listan en los README inglés y chino simplificado. Las instrucciones de entradas heredadas de Mika pueden no aplicarse aquí.
 
-> 💡 ¿Tienes un ordenador a mano? Envía esta frase al agente de IA de tu ordenador y lo instalará todo por ti:<br/>
-> `Sigue los pasos de https://github.com/wangzan101/Mika/blob/main/docs/install-with-agent.en.md para instalar Mika en el móvil Android conectado por USB.`
+## Contribuir
 
-## Qué puede hacer
+Informa en [este repositorio](https://github.com/Dikyee/LxGame-Qa-AiTest/issues) con versión, dispositivo, Android, petición y resultado, sin credenciales ni datos personales. Conserva contratos técnicos o diseña una migración y actualiza pruebas y documentos. Usa `./gradlew updateReadme` para listas generadas y actualiza traducciones y huellas juntas.
 
-| | |
-|---|---|
-| **Manejar apps** | Lee listas largas e historiales de chat, toca y escribe, comparte texto con las apps; los inicios de sesión, códigos de verificación y pagos te los deja a ti |
-| **Navegar por la web** | Un navegador integrado de tipo escritorio que mantiene tus sesiones, lee páginas, descarga y sube archivos; marca su propio ritmo al pasar páginas y, si algo lo bloquea, te lo pasa |
-| **Lo que tienes en pantalla** | Toca dos veces la cápsula flotante para enviarle la pantalla que estás viendo: «¿qué le respondo?», «apúntame esto» |
-| **Horarios y condiciones** | «Recuérdamelo mañana a las 9», «haz esto todos los viernes»; se ejecuta a su hora en la conversación original |
-| **Interrúmpelo o páralo cuando quieras** | Sigue hablándole mientras trabaja para añadir o corregir cosas (mantén pulsado un mensaje que aún no haya recogido para retirarlo o editarlo); al parar te dice hasta dónde llegó, y con «sigue» retoma desde ahí |
-| **Mantén pulsado para hablar** | Mantén pulsado el cuadro de texto para dictar y corrige antes de enviar; mantén pulsada la cápsula flotante para hablar y suelta para enviarlo directamente. Usa el reconocimiento de voz del teléfono o, si no tiene, un modelo de voz de tu proveedor |
-| **Archivos y cálculo** | Un sandbox de Linux por conversación ejecuta Python, Node y shell sobre los archivos que le envías (arm64) |
-| **Desde tu ordenador** | Las herramientas de IA de tu ordenador pueden encargarle tareas a Mika mediante CLI + Skill o MCP ([usar Mika desde un ordenador](../computer.en.md)) |
+## Licencia y agradecimientos
 
-Por defecto, Mika funciona en **modo Preguntar**: solo te consulta antes de gastar dinero (hacer pedidos, pagar) y todo lo demás lo hace sin más. También puedes cambiar al **modo Autónomo**. Consulta [Preguntar y Autónomo](../modes.en.md).
-
-Para ver cómo funciona cada cosa y los detalles, consulta las [funciones en detalle](../features.en.md).
-
-<details>
-<summary>Apps y sitios web con conocimiento de uso integrado (los que no aparecen también funcionan)</summary>
-
-La lista completa está en la sección [What it can do](../../README.md#what-it-can-do) del README en inglés y se actualiza sola a medida que cambia el conocimiento integrado.
-
-</details>
-
-<details>
-<summary>Proveedores de modelos compatibles</summary>
-
-Los proveedores predefinidos y los tipos de API a los que se puede conectar con «Custom» aparecen en la sección [What it can do](../../README.md#what-it-can-do) del README en inglés, que se actualiza sola a partir del código.
-
-También puedes prescindir de la clave e iniciar sesión con una cuenta de ChatGPT (Plus / Pro), xAI / Grok u OpenRouter. Los pasos para añadir un modelo y lo que conviene saber de cada inicio de sesión están en [modelos e inicio de sesión](../models.en.md).
-
-</details>
-
-## En qué móviles funciona
-
-| | Requisito |
-|---|---|
-| Chat, web, archivos | Android 11 o posterior |
-| Manejar apps del móvil | Android 12 o posterior; **se recomienda Android 14+** (la pantalla en segundo plano tiene su propio foco, así que no interfiere cuando escribes en la pantalla principal) |
-| Sandbox de Linux | Dispositivos arm64 |
-
-¿No sabes si tu móvil sirve? Ejecuta Ajustes › Recuperación y reparación › **Autocomprobación de compatibilidad**: 12 comprobaciones en un minuto, y puedes [enviarnos el resultado](https://github.com/wangzan101/Mika/issues/new?template=device-report.yml) con un toque.
-
-## Privacidad y seguridad
-
-- **No hay ningún servidor de Mika**: lo que dices y lo que hay en tu pantalla solo se envía al proveedor de modelos que tú configuras.
-- Las claves de API y los recuerdos se guardan cifrados en el móvil; las conversaciones y los registros de ejecución se quedan en el dispositivo; para buscar actualizaciones solo se contacta con GitHub.
-- Manejar automáticamente apps y sitios web de terceros puede ir en contra de sus condiciones de uso, así que decide tú. Para lo importante, usa el modo Preguntar y revisa los resultados. Consulta el [aviso legal](../disclaimer.en.md).
-
-<details>
-<summary><b>Preguntas frecuentes</b></summary>
-
-**¿La depuración inalámbrica se desactiva sola?** Android la desactiva al cambiar de Wi-Fi o al reiniciar. Si se lo permites, Mika la vuelve a activar por su cuenta; si aun así no conecta, vuelve a «Set up phone control» y empareja de nuevo.
-
-**¿No encuentras la depuración inalámbrica en tu móvil?** Algunos sistemas no la incluyen. En ese caso puedes iniciar el asistente del móvil desde un ordenador por USB; consulta la [guía de configuración](../setup-guide.en.md).
-
-**¿Hay pantallas que no se pueden leer ni capturar?** Las pantallas de pago o de introducción de contraseñas bloquean las capturas, así que Mika te pide que te encargues tú.
-
-**¿Puedo usar un modelo que se ejecuta en mi propio ordenador?** Sí: elige «Custom» como proveedor e introduce su dirección en tu red local.
-
-**¿La app está en español?** Sí. La interfaz está en español, inglés, árabe, chino simplificado, chino tradicional, japonés, coreano, portugués, ruso e indonesio, sigue el idioma del sistema y se puede cambiar en Ajustes › Idioma. Puedes hablarle a Mika en español sin problema. El conocimiento integrado sobre apps y sitios web está escrito en chino, y el modelo lo entiende sin dificultad.
-
-**¿De dónde vienen las actualizaciones?** Solo de los [Releases](https://github.com/wangzan101/Mika/releases) de este repositorio; también puedes actualizar desde la app en Acerca de Mika › Buscar actualizaciones.
-
-Hay más respuestas en las [preguntas frecuentes](../faq.en.md).
-
-</details>
-
-## Comunidad y contribuciones
-
-- **Documentación**: toda la documentación y un orden de lectura sugerido están en el [índice de documentación](../README.en.md)
-- **Comunidad**: únete al [chat de grupo en X](https://x.com/i/chat/group_join/g2116926829198246025/48B52j5svL); para escribir al autor por WeChat, escanea el código QR de la app en Acerca de Mika › Contactar con el autor (menciona «Mika» en la solicitud)
-- **Sigue al autor**: X [@wangzan101](https://x.com/wangzan101)
-- **Informa de un problema**: [abre un issue](https://github.com/wangzan101/Mika/issues/new/choose); en la app, Acerca de Mika › Enviar comentarios permite adjuntar información de diagnóstico
-- **Contribuye**: añade conocimiento de uso para una app o un sitio web (texto plano, sin programar) o contribuye con código; consulta la [guía de contribución](../../.github/CONTRIBUTING.md)
-
-<p align="center">⭐ Si Mika te ahorra tiempo, dale una estrella para que más gente lo encuentre.</p>
-
-## Star History
-
-<a href="https://star-history.com/#wangzan101/Mika&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=wangzan101/Mika&type=Date&theme=dark&v=20261110-2017" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=wangzan101/Mika&type=Date&v=20261110-2017" width="600" />
-  </picture>
-</a>
-
-## Colaboradores
-
-Gracias a todas las personas que han participado en Mika:
-
-<a href="https://github.com/wangzan101/Mika/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=wangzan101/Mika&max=100&columns=12" alt="Contributors" />
-</a>
-
-## Licencia
-
-[Apache-2.0](../../LICENSE) · [NOTICE](../../NOTICE) · [Componentes de terceros](../../licenses/THIRD_PARTY_NOTICES.md)
+Personalización del Mika de wangzan101 desde `55f9d837e23c8aa8f0daf6d08228d0c7eb08db8d` (0.1.49/50), no edición oficial. La ilustración fue proporcionada para esta personalización. Se conservan [Apache-2.0](../../LICENSE), [NOTICE](../../NOTICE) y [avisos de terceros](../../licenses/THIRD_PARTY_NOTICES.md). Se mantienen `com.wangzan101.mika`, paquetes, clases, herramientas, rutas y claves de protocolo por compatibilidad. Versión actual: 0.1.52/53.

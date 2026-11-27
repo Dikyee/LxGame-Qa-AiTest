@@ -1,110 +1,112 @@
-<!-- translated-from: README.md @ 7b09b8113580 -->
-<div align="center">
+<!-- translated-from: README.md @ 1255f4722ae2 -->
 
-<img src="../media/logo.png" alt="Mika" width="88" />
+<p align="center"><img src="../media/lxgameqa-icon.png" alt="LxGameQA" width="96" /></p>
 
-# Mika
+# LxGameQA
 
-**你手机上的 AI 助理：说一句话，它替你操作 App、上网，把事办成。**
-
-它在一块看不见的后台屏上干活，你照样刷你的手机。
-
-<a href="https://github.com/wangzan101/Mika"><img src="../media/star-banner-v2.png" alt="喜欢 Mika？点个 Star —— 点右上角的 Star 按钮" width="620" /></a>
-
-<br/>
-<a href="https://github.com/wangzan101/Mika/releases/latest"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%20APK-%E5%AE%89%E5%8D%93%2011%2B-2ea043?style=for-the-badge&logo=android&logoColor=white" alt="下载 APK" /></a> <a href="https://github.com/wangzan101/Mika"><img src="https://img.shields.io/github/stars/wangzan101/Mika?style=for-the-badge&logo=github&label=Star&color=FFD700&logoColor=white" alt="Star this repo" /></a>
-
-<a href="https://github.com/wangzan101/Mika/releases"><img src="https://img.shields.io/github/downloads/wangzan101/Mika/total?label=%E4%B8%8B%E8%BD%BD&color=2ea043" alt="downloads" /></a>
-<a href="https://github.com/wangzan101/Mika/releases/latest"><img src="https://img.shields.io/github/v/release/wangzan101/Mika?include_prereleases&label=%E7%89%88%E6%9C%AC" alt="version" /></a>
-<a href="../../LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-lightgrey" alt="license" /></a>
-
-<br/>
-
-<a href="https://trendshift.io/repositories/326940#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/326940/daily?language=Kotlin" alt="#1 Kotlin Repository of the Day" width="250" height="55" /></a>
-<a href="https://trendshift.io/repositories/326940#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/326940/weekly?language=Kotlin" alt="#1 Kotlin Repository of the Week" width="250" height="55" /></a>
-<a href="https://trendshift.io/repositories/326940#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/326940/daily" alt="#5 Repository of the Day" width="250" height="55" /></a>
-
-<br/>
+基于 [Mika](https://github.com/wangzan101/Mika) 二次开发的 Android AI 自动化助手，支持游戏控件校准、Jev 决策、人工触摸录制，以及按游戏项目存档和自然语言调用回放。
 
 [English](../../README.md) · 简体中文 · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Türkçe](README.tr.md)
 
-<br/>
+## 项目概览
 
-<img src="../media/wechat-send-side.gif" alt="一句话，Mika 在后台屏上打开微信、找到联系人、发出消息" width="640" />
+保留原项目的聊天、手机操作、浏览器、记忆、文件和沙箱架构，增加游戏项目和可复用触摸存档。
 
-<sub>一句话「给文件传输助手发一条消息」：左边是 Mika 的对话，右边是它在后台屏上的每一步（加速 4 倍，聊天列表已打码）</sub>
+| 能力 | 当前行为 |
+| --- | --- |
+| 自然语言自动化 | 主模型查询工具，执行支持的应用及网页任务。 |
+| 连贯游戏动作 | 摇杆移动可与跳跃、攻击重叠，按钮动作不需要中断移动触点。 |
+| Jev 决策 | 根据虚拟屏画面选择已校准技能，或在移动期间更新方向和按钮意图。 |
+| 人工录制与回放 | 在主屏录制动作，按游戏项目命名存档，再用自然语言调用。 |
+| 品牌定制 | 名称与助手身份改为 LxGameQA；桌面使用提供图稿的主标识，欢迎页使用完整图稿。 |
 
-</div>
+设置首页已隐藏「关于 Mika」「AI 接打电话」「微信」「主动能力」「启动时打开个人助手」「开源许可」入口。既有子系统代码与保存设置保留；版权与许可仍在仓库中可查。
 
-## 一句话，办成一件事
+已关闭原 Mika Releases 应用更新检查、下载与安装流程。没有配置 LxGameQA 更新地址，目前手动安装升级。
 
-<table>
-<tr>
-<td align="center" width="33%"><img src="../media/wechat-group.gif" width="230" alt="翻完微信群，总结今天聊了啥" /><br/><b>「总结一下群里今天聊了啥」</b><br/><sub>后台翻完聊天记录再总结</sub></td>
-<td align="center" width="33%"><img src="../media/amazon-cart.gif" width="230" alt="在购物网站挑充电器加进购物车" /><br/><b>「30 美元以内、4.5 星以上的充电器」</b><br/><sub>挑好加进购物车，停在结账前</sub></td>
-<td align="center" width="33%"><img src="../media/xhs-summary.gif" width="230" alt="总结一位博主最近发的内容" /><br/><b>「总结这个博主最近发了什么」</b><br/><sub>打开 App 逐条看完再整理</sub></td>
-</tr>
-</table>
+## 快速开始
+
+1. 安装维护者提供的 APK，或[从源码构建](../LXGAMEQA_BUILD.md)。维护者发布附件后可从本仓库 [Releases](https://github.com/Dikyee/LxGame-Qa-AiTest/releases) 下载。
+2. 在「设置 → 模型」配置支持工具调用的主模型，使用自己的服务商地址及凭据。
+3. 按[手机操作设置指南](../setup-guide.md)完成配置。升级后重新启动手机操作助手；Shizuku 用户也要重启对应服务。
+4. 在「设置 → 游戏自动化」启用功能，创建项目，选择实际游戏并设置方向。
+5. 选择校准动作配合 Jev，或人工录制与回放。人工录制不需要 Jev。
+
+APK 最低安装版本为 Android 10 / API 29。手机操作有额外要求：继承的指南建议应用控制使用 Android 12 及以上，独立后台屏焦点使用 Android 14 及以上。内置 Linux 沙箱仅支持 arm64。实际兼容性需设备验证。
+
+## 游戏自动化与 Jev
+
+按实际游戏布局校准摇杆中心、半径和跳跃、攻击按钮。在「设置 → 模型 → 决策模式 → Jev」配置接口，再开启项目对应选项。
+
+| 模式 | 用途 |
+| --- | --- |
+| `skill` | 完整执行已校准短技能。 |
+| `move` | 指定时间内保持移动，可独立按按钮。 |
+| `adaptive` | 观察、Jev 选技能、执行，再观察。 |
+| `realtime` | 移动期间继续观察，在同一会话中更新意图。 |
+| `probe` | 只观察和测量响应，不注入输入。 |
+
+先复制项目的画面测试示例。成功后再请求：「使用该游戏配置，向右移动并越过可见障碍，最多十次决策、十五秒，不确定时停止。」
+
+System One 自定义接口使用 Bearer 鉴权与 `state` 字段。文字探测使用字符串；图像决策要求接口接受结构化图像状态和多个问题，没有内置网关或 API Key。
+
+主模型用 `phone_game_profiles` 查询项目，用 `phone_game_run` 启动模式；Jev 在执行引擎内提供判断，不是名为 `jev` 的独立聊天工具。执行器校验目标、布局、有效期及停止条件，中断时尝试释放触摸。「持续决策」不保证逐帧响应，速度受模型与网络延迟影响，详见[持续控制说明](../dev/lxgameqa-realtime-control.md)。
+
+## 录制一次，按名称回放
+
+1. 打开项目的「操作录制与回放」，允许主屏回放，填写唯一动作名称与起点说明。
+2. 打开游戏准备录制，自行进入起点。点击开始录制，等待准备时间，再操作。
+3. 点击停止并保存。存档重启后可读，可改名、修改起点、删除、导入导出 JSON。
+4. 恢复相同起点、尺寸、方向和布局，在聊天中说：「回放『小鸡冒险』项目中的『起点到终点』一次。」
+
+助手先用 `phone_game_profiles` 获取真实 ID，再调用 `phone_game_replay`。回放在主屏打开游戏，显示倒计时与悬浮停止控件，不依赖截图或 Jev。`phone_game_stop` 使用共用停止通道；手动停止后需在设置重新启用游戏控制。
+
+单条录制最多三个触点、120 秒、6000 个事件；一次回放最多十次重复，累计动作时间最多 120 秒。helper 必须有权限读取唯一可识别的直接触摸 Type-B 设备；不支持或权限不足时明确报错。
+
+`replay_complete` 仅确认输入时间线投递，返回 `gameplayVerified=false`，不证明角色到达目标。完整步骤见[录制回放指南](../LXGAMEQA_RECORDING.md)。
+
+## 从源码构建
+
+使用 JDK 17、Android SDK Platform 36 和仓库 Gradle Wrapper 8.11.1。用 `ANDROID_HOME` 或忽略提交的 `local.properties` 设置 SDK 路径。
+
+```powershell
+# Windows PowerShell，在仓库根目录执行
+.\gradlew.bat :app:assemblePerf --max-workers=1 '-Pkotlin.daemon.jvmargs=-Xmx4g'
+```
+
+```bash
+# Linux / macOS，在仓库根目录执行
+./gradlew :app:assemblePerf --max-workers=1
+```
+
+`perf` 不可调试，使用构建机器的 Android debug/test 证书，与上游正式签名不同。产物在 app/build/outputs/apk/perf/。新机器的测试证书也会不同，不能假定可保留数据覆盖安装。完整命令见[构建说明](../LXGAMEQA_BUILD.md)。
+
+## 验证结果与已知限制
+
+已交付 0.1.52 APK 对应提交 `6e92a5b512f00123ec1a7207c67ae1714a3f08b3`，通过 165 项 core JVM 测试、42 项 Android JVM 测试、资源检查、签名、对齐和完整性校验。这是选定套件，不代表所有仓库测试，见[交付记录](../LXGAMEQA_RELEASE_0.1.52.md)。
+
+- 未做真机、模拟器或实际游戏测试，设备验收由用户完成。
+- 虚拟屏首帧 `frame_unavailable` 仍未修复；Jev 依赖该观察通道，主屏存档回放使用独立输入路径。
+- 回放要求游戏、当前 Android 用户、实际尺寸和旋转一致；目标或布局变化会停止。
+- 随机障碍、时序、起点差异会影响结果，没有通用游戏求解器或本地物理预测器。
+- 观察图像发送到你配置的 Jev 接口。私有录制保存触摸与项目数据，不含 API Key、视频或截图；卸载前需保留时先导出。
+
+## 文档导航
+
+| 文档 | 内容 |
+| --- | --- |
+| [录制回放](../LXGAMEQA_RECORDING.md) | 录制、自然语言调用、导入导出及诊断。 |
+| [Jev 持续控制](../dev/lxgameqa-realtime-control.md) | 观察探测、有效期、移动与停止。 |
+| [校准短动作](../dev/lxgameqa-game-automation.md) | 控件校准和早期动作实现。 |
+| [构建与测试](../LXGAMEQA_BUILD.md) | 环境、命令、签名与产物。 |
+| [0.1.52 交付记录](../LXGAMEQA_RELEASE_0.1.52.md) | 源码、结果与校验值。 |
+| [定制修改记录](../../LXGAMEQA_CHANGES.md) | 品牌、协议与兼容性处理。 |
+| [继承架构](../dev/architecture.md) | 核心循环、工具、Android 宿主、浏览器与沙箱。 |
+
+其他 Mika 文档描述继承能力，其中关于、许可、电话、微信、主动能力和更新的入口说明可能不适用本版。
 
 <details>
-<summary>更多演示</summary>
-
-<table>
-<tr>
-<td align="center" width="33%"><img src="../media/boss-greet.gif" width="230" alt="在招聘网站上给 3 个岗位打招呼" /><br/>在招聘网站上给 3 个岗位打招呼</td>
-<td align="center" width="33%"><img src="../media/google-flights.gif" width="230" alt="找最便宜的直飞航班" /><br/>找旧金山到纽约最便宜的直飞</td>
-<td align="center" width="33%"><img src="../media/hacker-news.gif" width="230" alt="读出首页前 5 条和分数" /><br/>读出新闻站首页前 5 条</td>
-</tr>
-<tr>
-<td align="center"><img src="../media/job-greet.jpg" width="230" alt="找岗位、打招呼" /><br/>找岗位、打招呼</td>
-<td align="center"><img src="../media/music-vip.jpg" width="230" alt="看广告领听歌权益" /><br/>看广告领听歌权益</td>
-<td align="center"><img src="../media/food-order.jpg" width="230" alt="凑满减点外卖，付款前问你" /><br/>凑满减点外卖，付款前问你</td>
-</tr>
-</table>
-
-</details>
-
-## 为什么是 Mika
-
-| | |
-|---|---|
-| 📱 **不占你的屏幕** | 在一块单独的后台屏上打开 App、点、打字、翻页，你照常用手机；想看就点开小画面 |
-| 🧩 **什么 App 都能用** | 像人一样看屏幕、找按钮，不需要 App 开放接口，也不用事先适配 |
-| 🌐 **网页上直接叫它** | 内置浏览器里，对着正在看的这一页说一句，它就在这一页上干活；你一碰页面它就停 |
-| 🧠 **越用越会** | 记住你说过的偏好；办成的事自动总结成技能，下次更快更稳 |
-| 🔒 **数据只在你手机上** | 没有 Mika 服务器；用你自己的模型 Key，或用 ChatGPT、xAI、OpenRouter 账号登录 |
-| 🆓 **开源、免费** | Apache-2.0，代码全部公开 |
-
-## 三步开始
-
-1. **下载安装**：从 [Releases](https://github.com/wangzan101/Mika/releases/latest) 下载 APK。
-2. **连上模型**：设置 › 模型，选一家服务商填 API Key，或者直接用账号登录（[模型与登录](../models.md)）。
-3. **要操作手机 App 时**：按设置里「设置手机操作」的向导，在手机上配对一次无线调试（[设置指南](../setup-guide.md)）。只聊天、上网、处理文件可以跳过这一步。
-
-然后说一句试试：「帮我订明天早上 9:40 和 10:00 的闹钟」「每天早上 8 点看看天气，下雨才告诉我」。
-
-> 💡 手边有电脑？把这句话发给电脑上的 AI 助手，它会帮你装好：<br/>
-> `请按 https://github.com/wangzan101/Mika/blob/main/docs/install-with-agent.md 的步骤，帮我把 Mika 安装到通过 USB 连着的安卓手机上。`
-
-## 能做什么
-
-| | |
-|---|---|
-| **操作 App** | 读长列表和聊天记录、点击输入、分享文字进 App；登录、验证码、付款请你接管 |
-| **上网** | 内置电脑版浏览器，登录状态保留，能读页面、下载上传；翻页有节奏，遇到拦截交给你 |
-| **此刻的屏幕** | 双击悬浮胶囊，把你正在看的这一屏发给 Mika：「这个怎么回」「帮我记下来」 |
-| **定时与条件** | 「明早 9 点提醒我」「每周五做某件事」，到点在原对话里执行 |
-| **随时插话、随时停** | 任务进行中继续说话补充要求，还没处理的可以长按撤回或修改；停下后交代做到哪了，说「继续」接着做 |
-| **按住说话** | 输入框按住说话，字填进框里改了再发；悬浮胶囊长按说话，松开直接发出。用手机自带的语音识别，没有时可选服务商的语音模型 |
-| **文件与计算** | 每个对话一个 Linux 沙箱，跑 Python、Node 和 shell，处理你发来的文件（arm64） |
-| **电脑上也能用** | 电脑上的 AI 工具通过 CLI + Skill 或 MCP 给 Mika 派任务（[从电脑使用 Mika](../computer.md)） |
-
-默认是**询问模式**：只有花钱（下单、付款）先问你，其他事直接做完；也可以换成**自主模式**。详见[询问与自主](../modes.md)。
-
-每一项怎么用、有哪些细节，见[详细说明](../features.md)。
-
-<details>
-<summary>已经写了使用知识的 App 和网站（没写到的照样能用）</summary>
+<summary>继承的内置知识与模型服务商预设</summary>
 
 <!-- generated:knowledge:start -->
 <!-- 这一段由 ./gradlew updateReadme 生成，不要手改 -->
@@ -115,80 +117,23 @@
 | **通用做法**（技能） | 改 LxGameQA 自己的设置、把内容整理成文字、处理 PDF 文档、查清一件事、消息与邮件、写技能 |
 <!-- generated:knowledge:end -->
 
-</details>
-
-<details>
-<summary>支持的模型服务商</summary>
-
 <!-- generated:providers:start -->
 <!-- 这一段由 ./gradlew updateReadme 生成，不要手改 -->
 内置 DeepSeek、通义千问、Kimi、智谱、智谱 Coding Plan、硅基流动、火山方舟、MiniMax、阶跃星辰、腾讯混元、百度千帆、OpenRouter、OpenCode Go、Anthropic、Gemini、OpenAI、xAI、Mistral、Groq、Ollama、LM Studio 等服务商预设；其他服务商选「自定义」，OpenAI 兼容、Anthropic、Gemini、OpenAI Responses 接口都能接。
 <!-- generated:providers:end -->
 
-也可以不填 Key：ChatGPT（Plus / Pro）、xAI / Grok、OpenRouter 账号登录。添加模型的步骤和各家登录的注意事项见[模型与登录](../models.md)。
-
 </details>
 
-## 能在哪些手机上用
+## 参与贡献
 
-| | 要求 |
-|---|---|
-| 聊天、上网、文件 | 安卓 11 及以上 |
-| 操作手机 App | 安卓 12 及以上；**推荐安卓 14+**（后台屏有自己的焦点，不影响你在主屏打字） |
-| Linux 沙箱 | arm64 设备 |
+在[本仓库](https://github.com/Dikyee/LxGame-Qa-AiTest/issues)反馈定制问题，提供应用版本、手机型号、Android 版本、操作要求与实际结果，附件去除凭据和个人信息。
 
-不确定自己的手机行不行？设置 › 恢复与修复 › **兼容性自检**，一分钟跑完 12 项，结果可以一键[反馈给我们](https://github.com/wangzan101/Mika/issues/new?template=device-report.yml)。
+改变包标识、协议或存储契约前需设计迁移。行为变化同步更新测试和文档。用 `./gradlew updateReadme` 刷新生成块，翻译正文及源指纹一并更新。
 
-## 隐私与安全
+## 许可与致谢
 
-- **没有 Mika 服务器**：你的话、屏幕内容只发给你自己配置的模型服务商。
-- API Key、记忆加密保存在手机上；对话、运行记录只存在本机；检查更新只访问 GitHub。
-- 自动操作第三方 App 和网站可能违反它们的用户协议，请自行判断。重要的事用询问模式，并检查结果。详见[免责声明](../disclaimer.md)。
+基于 **wangzan101** 的 Mika，从提交 `55f9d837e23c8aa8f0daf6d08228d0c7eb08db8d`（0.1.49 / versionCode 50）开始定制。本仓库非上游官方发布；品牌图稿由定制方提供。
 
-<details>
-<summary><b>常见问题</b></summary>
+[Apache-2.0](../../LICENSE) · [原始 NOTICE](../../NOTICE) · [第三方许可](../../licenses/THIRD_PARTY_NOTICES.md)
 
-**无线调试自己关掉了？** 安卓在换 Wi-Fi、重启后会关掉它。Mika 会在你允许的前提下自己打开；连不上就回到「设置手机操作」重新配对。
-
-**系统里找不到无线调试？** 有的手机系统去掉了这一项，可以用电脑经 USB 启动手机助手，见[设置指南](../setup-guide.md)。
-
-**有的页面读不到、截不到？** 付款、输密码这类页面禁止截屏，Mika 会请你接管。
-
-**能用自己电脑上跑的模型吗？** 可以，服务商选「自定义」，填局域网地址即可。
-
-**更新从哪来？** 只从本仓库的 [Releases](https://github.com/wangzan101/Mika/releases) 发布；App 里「关于 › 检查更新」也能直接升级。
-
-更多问答见[常见问题](../faq.md)。
-
-</details>
-
-## 社区与贡献
-
-- **文档**：全部文档和阅读顺序见[文档目录](../README.md)
-- **交流**：App 里「关于 › 联系作者」扫码加作者微信（请备注 Mika）；不用微信可以加入 [X 群聊](https://x.com/i/chat/group_join/g2116926829198246025/48B52j5svL)
-- **关注作者**：X [@wangzan101](https://x.com/wangzan101)
-- **反馈问题**：[提 Issue](https://github.com/wangzan101/Mika/issues/new/choose)，App 里「关于 › 反馈问题」可以附上诊断信息
-- **参与贡献**：给某个 App、网站补一份使用知识（纯文本，不用写代码），或者贡献代码，见[贡献指南](../../.github/CONTRIBUTING.zh-CN.md)
-
-<p align="center">⭐ 如果 Mika 帮你省了时间，点个 Star，让更多人找到它。</p>
-
-## Star History
-
-<a href="https://star-history.com/#wangzan101/Mika&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=wangzan101/Mika&type=Date&theme=dark&v=20261110-2017" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=wangzan101/Mika&type=Date&v=20261110-2017" width="600" />
-  </picture>
-</a>
-
-## 贡献者
-
-感谢每一位参与 Mika 的人：
-
-<a href="https://github.com/wangzan101/Mika/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=wangzan101/Mika&max=100&columns=12" alt="Contributors" />
-</a>
-
-## 许可证
-
-[Apache-2.0](../../LICENSE) · [NOTICE](../../NOTICE) · [第三方组件](../../licenses/THIRD_PARTY_NOTICES.md)
+保留原作者版权、第三方署名及用于兼容的 `com.wangzan101.mika`、类名、包名、工具名、路径和协议键。当前版本：**0.1.52 / versionCode 53**。

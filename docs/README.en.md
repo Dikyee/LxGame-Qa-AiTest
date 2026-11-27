@@ -1,8 +1,10 @@
-# Mika documentation
+# LxGameQA and inherited documentation
 
 [简体中文](README.md) | English
 
-All of Mika's documentation lives here. If you're new, reading the "Getting started" docs in order is enough; look up the rest when you need it.
+Start with the [LxGameQA README](../README.md), [recording guide](LXGAMEQA_RECORDING.md), [build guide](LXGAMEQA_BUILD.md), and [0.1.52 delivery record](LXGAMEQA_RELEASE_0.1.52.md). Jev feedback control is documented in [continuous game control](dev/lxgameqa-realtime-control.md).
+
+The index below is retained from Mika for inherited features. Its About, license, phone-call, WeChat, proactive and application-update entry instructions may not apply to this customization.
 
 ## Getting started (in order)
 

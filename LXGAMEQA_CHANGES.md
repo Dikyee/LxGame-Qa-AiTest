@@ -69,3 +69,32 @@ are recorded in the delivery report.
   were kept in memory and are absent from source, APK assets and test fixtures.
 - Physical device acceptance is performed by the user. The delivery includes
   local test/build results and manual acceptance steps.
+
+## Game control and recording (2026-11-27)
+
+- Versions 0.1.50 and 0.1.51 added calibrated joystick/button skills, bounded
+  Jev skill selection, ongoing movement with decision updates and observation probes.
+- Settings entries for AI phone calls, WeChat, proactive capabilities, personal
+  assistant startup and open-source licenses are hidden; existing code and settings
+  remain. The previously hidden About entry and disabled upstream updates remain.
+- Version 0.1.52 adds persistent, project-scoped main-screen touch recordings,
+  starting-state descriptions, rename/delete and validated JSON import/export.
+- Natural-language tools discover real project/recording IDs and replay stored
+  timelines without screenshots or Jev. Capture, replay, cancellation and touch
+  release use explicit target, layout, current-user and permission checks.
+- The delivered 0.1.52 APKs use source commit
+  `6e92a5b512f00123ec1a7207c67ae1714a3f08b3`. Focused core/Android JVM tests
+  and artifact checks passed; physical-device and actual-game testing remain
+  user acceptance work. Virtual-screen `frame_unavailable` is not fixed.
+
+## Repository documentation (2026-11-27)
+
+- Replaced the upstream promotional README with LxGameQA feature, setup,
+  game-control, recording, compatibility and attribution documentation.
+- Updated translated README content and retained generated-list/fingerprint
+  checks. No test assertions were removed for the documentation change.
+- Added portable build instructions and a versioned delivery record with APK
+  checksums. The documentation commit does not rebuild the existing APKs.
+- Project publication targets `Dikyee/LxGame-Qa-AiTest`; the original upstream
+  remote and history are retained. No APKs, local credentials or signing keys
+  are added to the source repository.

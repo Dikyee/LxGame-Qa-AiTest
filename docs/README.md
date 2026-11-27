@@ -1,8 +1,10 @@
-# Mika 文档
+# LxGameQA 与继承文档
 
 简体中文 | [English](README.en.md)
 
-这里是 Mika 的全部文档。第一次用，按「上手」的顺序读就够了；其余的遇到再查。
+LxGameQA 当前使用说明见[项目 README](readme/README.zh-CN.md)、[操作录制与回放](LXGAMEQA_RECORDING.md)、[构建指南](LXGAMEQA_BUILD.md)和[0.1.52 交付记录](LXGAMEQA_RELEASE_0.1.52.md)。Jev 模式见[持续游戏控制](dev/lxgameqa-realtime-control.md)。
+
+下面保留 Mika 原项目的文档导航，用于理解继承功能。关于、开源许可、AI 电话、微信、主动能力与应用更新的入口说明可能不适用于本定制版本。
 
 ## 上手（按顺序）
 
