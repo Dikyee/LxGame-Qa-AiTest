@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_macro_remaining">推定残り操作時間：%1$d ms</string>
+    <string name="game_macro_timing_error">入力遅延が上限を超えたため停止しました。同時実行を減らし、開始位置から再試行してください。</string>
+    <string name="game_macro_input_error">入力失敗。スマートフォンのヘルパーと権限を確認してください。</string>
+    <string name="game_macro_profile_error">ゲームプロジェクトがありません。自動化を有効にして既存プロジェクトを選んでください。</string>
+    <string name="game_macro_recording_error">記録がありません。既存の操作を選んでください。</string>
+    <string name="game_macro_layout_label">記録した操作配置：%1$s</string>
+    <string name="game_macro_confirm_layout">操作位置を確認して配置情報を更新</string>
+</resources>

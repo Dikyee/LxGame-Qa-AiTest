@@ -231,6 +231,9 @@ class ShizukuShellUserService : IMikaShell.Stub {
     override fun executeGameRecording(taskId: Int, packageName: String, width: Int, height: Int, rotation: Int, timeline: String, owner: IBinder): Bundle =
         delegate.executeGameRecording(taskId, packageName, width, height, rotation, timeline, owner)
     override fun cancelGameRecordingPlayback(owner: IBinder) = delegate.cancelGameRecordingPlayback(owner)
+    override fun gameReplayLayout(displayId: Int, taskId: Int, packageName: String): Bundle =
+        delegate.gameReplayLayout(displayId, taskId, packageName)
+    override fun gameRecordingPlaybackState(owner: IBinder): Bundle = delegate.gameRecordingPlaybackState(owner)
     override fun executeGameRecordingOnDisplay(displayId: Int, taskId: Int, packageName: String, width: Int, height: Int,
                                                rotation: Int, timeline: String, owner: IBinder): Bundle =
         delegate.executeGameRecordingOnDisplay(displayId, taskId, packageName, width, height, rotation, timeline, owner)

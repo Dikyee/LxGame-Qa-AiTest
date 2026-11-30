@@ -9,7 +9,7 @@ const val GAME_RECORDING_MAX_EVENTS = 6000
 @Serializable data class GameRecording(
     val id: String, val profileId: String, val name: String, val packageName: String,
     val width: Int, val height: Int, val rotation: Int, val createdAtMs: Long,
-    val timeline: GameTimeline, val startingState: String = "",
+    val timeline: GameTimeline, val startingState: String = "", val layout: GameReplayLayout? = null,
 ) {
     val durationMs get() = timeline.events.last().atMs
     fun validate() {
@@ -18,6 +18,7 @@ const val GAME_RECORDING_MAX_EVENTS = 6000
         require(startingState.length <= 500 && startingState.none(Char::isISOControl)) { "starting_state" }
         require(com.wangzan101.mika.core.tool.PACKAGE_NAME_RE.matches(packageName)) { "package" }
         require(width in 2..8192 && height in 2..8192 && rotation in 0..3 && createdAtMs > 0) { "geometry" }
+        layout?.validate(width, height)
         timeline.frames(GAME_RECORDING_MAX_MS, GAME_RECORDING_MAX_EVENTS)
     }
     fun matches(profile: GameProfile, w: Int, h: Int, r: Int) =

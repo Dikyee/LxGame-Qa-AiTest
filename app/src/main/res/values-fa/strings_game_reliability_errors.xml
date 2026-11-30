@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_macro_remaining">زمان تخمینی باقی‌مانده عملیات: %1$d میلی‌ثانیه</string>
+    <string name="game_macro_timing_error">تأخیر ورودی از حد گذشت. بار هم‌زمان را کاهش دهید و از نقطه شروع دوباره تلاش کنید.</string>
+    <string name="game_macro_input_error">ورودی ناموفق. دستیار تلفن و مجوزها را بررسی کنید.</string>
+    <string name="game_macro_profile_error">پروژه موجود نیست. خودکارسازی را فعال و یک پروژه موجود انتخاب کنید.</string>
+    <string name="game_macro_recording_error">ضبط موجود نیست. یک عمل ذخیره‌شده انتخاب کنید.</string>
+    <string name="game_macro_layout_label">چیدمان کنترل ضبط‌شده: %1$s</string>
+    <string name="game_macro_confirm_layout">کنترل‌ها بررسی شد: به‌روزرسانی چیدمان</string>
+</resources>

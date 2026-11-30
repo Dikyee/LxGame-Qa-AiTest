@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_macro_remaining">預計剩餘動作時間：%1$d 毫秒</string>
+    <string name="game_macro_timing_error">輸入時序超過上限，重播已停止。請減少並行負載並恢復起點後重試。</string>
+    <string name="game_macro_input_error">輸入送出失敗，請檢查手機操作助手和權限後重試。</string>
+    <string name="game_macro_profile_error">遊戲專案無法使用，請啟用遊戲自動化並選擇現有專案。</string>
+    <string name="game_macro_recording_error">錄製存檔不存在，請選擇現有動作。</string>
+    <string name="game_macro_layout_label">錄製控制配置：%1$s</string>
+    <string name="game_macro_confirm_layout">已核對控制，更新配置校驗資訊</string>
+</resources>

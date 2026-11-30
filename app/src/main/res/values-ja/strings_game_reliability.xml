@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_macro_prepare_replay">仮想画面での再生を準備</string>
+    <string name="game_macro_ready">開始位置の確認待ち</string>
+    <string name="game_macro_review">操作を送信しました。ゲームの結果を確認してください</string>
+    <string name="game_macro_confirm">開始位置を確認して再生</string>
+    <string name="game_macro_close_screen">終了して仮想画面を閉じる</string>
+    <string name="game_macro_prepare_help">プレビューを1本の指でタップ、長押し、スワイプして開始位置を準備します。指を離すと送信され、操作は最大5秒です。各回の開始前に確認が必要です。ページを離れても継続し、準備・結果確認は5分の待機後に終了します。</string>
+    <string name="game_macro_preview">ゲームの仮想画面プレビュー</string>
+    <string name="game_macro_preview_missing">プレビューがありません。仮想画面の開始位置を明示的に確認すれば再生できます。画面なしでは結果を判断できません。</string>
+    <string name="game_macro_gesture_limit">1本の指で5秒以内に操作してください。この操作は送信されませんでした。</string>
+    <string name="game_macro_progress">回 %1$d/%2$d · %3$d/%4$d 秒 · イベント %5$d/%6$d</string>
+    <string name="game_macro_starting_at">記録した開始位置：%1$s</string>
+    <string name="game_macro_layout_unknown">一部の配置情報がありません。開始位置と操作ボタンを確認してください。</string>
+    <string name="game_macro_version_changed">ゲームのバージョンが変わりました。設定のプレビューで操作と開始位置を確認し、配置変更時は再記録してください。</string>
+    <string name="game_macro_layout_tag">操作配置のラベル</string>
+    <string name="game_macro_layout_tag_hint">任意、例：標準配置v1</string>
+    <string name="game_macro_enable_first">記録・再生の前にゲーム自動化を有効にしてください。</string>
+    <string name="game_macro_duplicate">同じ名前の操作があります。別の名前を指定してください。</string>
+    <string name="game_macro_repeat_error">繰り返しは1〜10回、操作時間の合計は120秒以内です。</string>
+    <string name="game_macro_import_error">インポート失敗。JSON、ゲームのパッケージ、向き、名前の重複を確認してください。</string>
+    <string name="game_macro_export_error">エクスポート失敗。保存先とファイル権限を確認してください。</string>
+    <string name="game_macro_reports">再生レポート</string>
+    <string name="game_macro_report_metrics">イベント %1$d/%2$d · 最大遅延 %3$d ms · タッチ %4$s</string>
+    <string name="game_macro_released">解放済み</string>
+    <string name="game_macro_not_released">解放未確認</string>
+    <string name="game_macro_outcome_unknown">ゲーム結果：未確認</string>
+    <string name="game_macro_outcome_success">ゲーム結果：ユーザーが成功と記録</string>
+    <string name="game_macro_outcome_failure">ゲーム結果：ユーザーが失敗と記録</string>
+    <string name="game_macro_mark_success">成功と記録</string>
+    <string name="game_macro_mark_failure">失敗と記録</string>
+    <string name="game_macro_copy_report">診断レポートをコピー</string>
+    <string name="game_macro_preparation_timeout">準備がタイムアウトしました。仮想画面を閉じました。再度準備してください。</string>
+    <string name="game_macro_report_save_error">レポートを保存できません。空き容量を確認してください。現在の結果は表示されます。</string>
+    <string name="game_observation_metrics">取得試行 %1$d · 欠落 %2$d · 古い %3$d · 採用 %4$d · 初回待機 %5$d ms</string>
+    <string name="game_observation_source">画面 %1$d · タスク %2$d · フレーム %3$d · 経過 %4$d ms（-1は不明）· 取得エラー %5$d</string>
+    <string name="game_observation_available">新しいゲーム画面を取得しました。</string>
+    <string name="game_observation_waiting">最初のフレームがありません。仮想画面でゲームが動作しているか確認してください。</string>
+    <string name="game_observation_guarded">起動後の新しいフレームを待機中です。古い画面は渡しません。</string>
+    <string name="game_observation_target">ゲームまたは仮想画面がありません。現在のタスクでゲームを開いてください。</string>
+    <string name="game_observation_decode">画像の復号またはサイズに問題があります。向きと仮想画面を確認してください。</string>
+    <string name="game_observation_capture">画面取得ができません。画面の状態とフレーム数を確認してください。これだけでは保護画面とは判断できません。</string>
+</resources>

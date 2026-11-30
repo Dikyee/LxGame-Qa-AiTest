@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_macro_prepare_replay">가상 화면 재생 준비</string>
+    <string name="game_macro_ready">시작 지점 확인 대기</string>
+    <string name="game_macro_review">동작 전송 완료, 게임 결과를 확인하세요</string>
+    <string name="game_macro_confirm">시작 지점 확인 후 재생</string>
+    <string name="game_macro_close_screen">종료하고 가상 화면 닫기</string>
+    <string name="game_macro_prepare_help">미리보기를 한 손가락으로 탭하거나 누르고 밀어 시작 지점을 준비하세요. 손을 떼면 전송되며 최대 5초입니다. 매 회 확인해야 합니다. 페이지를 나가도 계속되며 준비와 결과 확인은 5분 대기 후 종료됩니다.</string>
+    <string name="game_macro_preview">게임 가상 화면 미리보기</string>
+    <string name="game_macro_preview_missing">미리보기가 없습니다. 가상 화면 시작 지점을 명시적으로 확인하면 재생할 수 있습니다. 화면 없이 결과를 판단할 수 없습니다.</string>
+    <string name="game_macro_gesture_limit">한 손가락으로 5초 이내에 조작하세요. 이번 동작은 전송되지 않았습니다.</string>
+    <string name="game_macro_progress">회차 %1$d/%2$d · %3$d/%4$d 초 · 이벤트 %5$d/%6$d</string>
+    <string name="game_macro_starting_at">기록된 시작 지점: %1$s</string>
+    <string name="game_macro_layout_unknown">일부 배치 정보가 없습니다. 시작 지점과 조작 위치를 확인하세요.</string>
+    <string name="game_macro_version_changed">게임 버전이 변경되었습니다. 설정 미리보기에서 조작과 시작 지점을 확인하고 배치가 바뀌면 다시 기록하세요.</string>
+    <string name="game_macro_layout_tag">조작 배치 이름</string>
+    <string name="game_macro_layout_tag_hint">선택 사항, 예: 기본 배치 v1</string>
+    <string name="game_macro_enable_first">기록 또는 재생 전에 게임 자동화를 켜세요.</string>
+    <string name="game_macro_duplicate">동일한 동작 이름이 있습니다. 다른 이름을 사용하세요.</string>
+    <string name="game_macro_repeat_error">반복은 1~10회이며 총 동작 시간은 120초 이내입니다.</string>
+    <string name="game_macro_import_error">가져오기 실패. JSON, 게임 패키지, 방향과 중복 이름을 확인하세요.</string>
+    <string name="game_macro_export_error">내보내기 실패. 저장 위치와 파일 권한을 확인하세요.</string>
+    <string name="game_macro_reports">재생 실행 보고서</string>
+    <string name="game_macro_report_metrics">이벤트 %1$d/%2$d · 최대 지연 %3$d ms · 터치 %4$s</string>
+    <string name="game_macro_released">해제됨</string>
+    <string name="game_macro_not_released">해제 확인 안 됨</string>
+    <string name="game_macro_outcome_unknown">게임 결과: 미확인</string>
+    <string name="game_macro_outcome_success">게임 결과: 사용자가 성공으로 표시</string>
+    <string name="game_macro_outcome_failure">게임 결과: 사용자가 실패로 표시</string>
+    <string name="game_macro_mark_success">성공으로 표시</string>
+    <string name="game_macro_mark_failure">실패로 표시</string>
+    <string name="game_macro_copy_report">진단 보고서 복사</string>
+    <string name="game_macro_preparation_timeout">준비 시간이 초과되어 가상 화면을 닫았습니다. 다시 준비하세요.</string>
+    <string name="game_macro_report_save_error">보고서를 저장하지 못했습니다. 저장 공간을 확인하세요. 현재 결과는 표시됩니다.</string>
+    <string name="game_observation_metrics">캡처 시도 %1$d · 누락 %2$d · 오래됨 %3$d · 수락 %4$d · 첫 프레임 대기 %5$d ms</string>
+    <string name="game_observation_source">화면 %1$d · 작업 %2$d · 프레임 %3$d · 최근 경과 %4$d ms(-1은 알 수 없음) · 캡처 오류 %5$d</string>
+    <string name="game_observation_available">새 게임 프레임을 받았습니다.</string>
+    <string name="game_observation_waiting">첫 프레임이 없습니다. 가상 화면에서 게임이 실행 중인지 확인하세요.</string>
+    <string name="game_observation_guarded">실행 후 새 프레임을 기다립니다. 이전 화면은 차단됩니다.</string>
+    <string name="game_observation_target">게임 작업 또는 가상 화면이 없습니다. 현재 작업에서 게임을 여세요.</string>
+    <string name="game_observation_decode">화면 디코딩 또는 크기가 맞지 않습니다. 게임 방향과 가상 화면을 확인하세요.</string>
+    <string name="game_observation_capture">캡처할 수 없습니다. 화면 상태와 프레임 수를 확인하세요. 이 결과만으로 보호된 화면이라고 판단할 수 없습니다。</string>
+</resources>

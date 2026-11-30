@@ -33,6 +33,8 @@ class AndroidGamePort(
     private val running = AtomicReference<Job?>(null)
     @Volatile private var cleanup: GameInputResult? = null
     @Volatile private var decisionRevision: Long? = null
+    @Volatile private var observationInfo = GameObservationDiagnostics()
+    override fun observationDiagnostics() = observationInfo
     private val engine = GameAutomation(this, model = {
         DecisionSettings.get(context).takeIf { it.state.value.protocol == DecisionProtocol.SystemOne }?.createModel()
     })
@@ -60,7 +62,8 @@ class AndroidGamePort(
             val width = s.screenWidth; val height = s.screenHeight
             val rotation = context.getSystemService(DisplayManager::class.java).getDisplay(s.displayId)?.rotation
                 ?: throw GameReplayError("target_changed")
-            GameReplayTarget(s.shell, s.displayId, t.taskId, width, height, rotation) {
+            val layout = readGameReplayLayout(s.shell, s.displayId, t.taskId, p.packageName)
+            GameReplayTarget(s.shell, s.displayId, t.taskId, width, height, rotation, layout) {
                 screen() === s && s.target.value == t && s.screenWidth == width && s.screenHeight == height &&
                     context.getSystemService(DisplayManager::class.java).getDisplay(s.displayId)?.rotation == rotation && valid(p)
             }
@@ -121,22 +124,31 @@ class AndroidGamePort(
     }
 
     override suspend fun observe(profile: GameProfile): GameObservation? = withContext(Dispatchers.IO) {
-        if (!valid(profile)) return@withContext null
-        val s = screen() ?: return@withContext null
-        val display = s.display.current ?: return@withContext null
-        s.frameGuardSince?.let { s.awaitFrameAfter(it) }
+        fun missing(reason: String): GameObservation? { observationInfo = observationInfo.copy(reason = reason); return null }
+        if (!valid(profile)) return@withContext missing("target_changed")
+        val s = screen() ?: return@withContext missing("display_unavailable")
+        val display = s.display.current ?: return@withContext missing("display_unavailable")
+        val stats = display.captureStats()
+        observationInfo = GameObservationDiagnostics(reason = "waiting", displayId = s.displayId,
+            taskId = s.target.value?.taskId ?: -1,
+            displayState = context.getSystemService(DisplayManager::class.java).getDisplay(s.displayId)?.state,
+            producerFrames = stats.frames, lastFrameAgeMs = stats.timestampNanos?.let { (System.nanoTime() - it) / 1_000_000 },
+            guardPending = s.frameGuardSince != null, captureErrors = stats.errors)
+        // Do not nest the screen's first-frame wait inside the engine's shorter observation deadline.
+        // The guarded capture still refuses pre-launch frames; the engine owns bounded retries.
         // Use the producer timestamp read BEFORE the guarded capture. It conservatively bounds the frame's age.
-        val at = display.lastFrameAt()?.div(1_000_000) ?: return@withContext null
+        val at = display.lastFrameAt()?.div(1_000_000) ?: return@withContext missing("first_frame_missing")
         val width = s.screenWidth; val height = s.screenHeight
-        val png = guarded.screenshotPng() ?: return@withContext null
-        if (!valid(profile) || s.screenWidth != width || s.screenHeight != height) return@withContext null
-        val bmp = BitmapFactory.decodeByteArray(png, 0, png.size) ?: return@withContext null
+        val png = guarded.screenshotPng() ?: return@withContext missing(if (s.frameGuardSince != null) "guarded_frame" else "capture_unavailable")
+        if (!valid(profile) || s.screenWidth != width || s.screenHeight != height) return@withContext missing("target_changed")
+        val bmp = BitmapFactory.decodeByteArray(png, 0, png.size) ?: return@withContext missing("decode_failed")
         try {
-            if (bmp.width != width || bmp.height != height) return@withContext null
+            if (bmp.width != width || bmp.height != height) return@withContext missing("geometry_mismatch")
             val scale = minOf(1.0, 1280.0 / maxOf(width, height))
             val resized = Bitmap.createScaledBitmap(bmp, (width * scale).roundToInt(), (height * scale).roundToInt(), true)
             try {
                 val bytes = ByteArrayOutputStream().also { resized.compress(Bitmap.CompressFormat.PNG, 100, it) }.toByteArray()
+                observationInfo = observationInfo.copy(reason = "frame_available", guardPending = false)
                 GameObservation(width, height, at, bytes)
             } finally { if (resized !== bmp) resized.recycle() }
         } finally { bmp.recycle() }

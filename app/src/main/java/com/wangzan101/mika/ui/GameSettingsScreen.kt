@@ -127,6 +127,15 @@ fun GameSettingsScreen(onBack: () -> Unit) {
                         d.providerHttpStatus?.let { FooterNote(stringResource(R.string.game_decision_http, it), color = MikaTheme.colors.bad) }
                     }
                     result.control?.let { c -> FooterNote(stringResource(R.string.game_control_metrics, c.eventsSent, c.sequence)) }
+                    result.observation?.let { o ->
+                        FooterNote(stringResource(R.string.game_observation_metrics, o.attempts, o.missing, o.stale, o.framesAccepted, o.firstFrameWaitMs))
+                        FooterNote(stringResource(R.string.game_observation_source, o.displayId, o.taskId, o.producerFrames,
+                            o.lastFrameAgeMs ?: -1, o.captureErrors))
+                        FooterNote(stringResource(gameObservationReasonResource(o.reason)))
+                    }
+                    TextButton({ clipboard.setText(AnnotatedString(result.json().toString())) }) {
+                        Text(stringResource(R.string.game_macro_copy_report))
+                    }
                 }
             }
         }
@@ -138,6 +147,16 @@ fun GameSettingsScreen(onBack: () -> Unit) {
                 TextButton({ change { settings.removeProfile(profile.id); com.wangzan101.mika.settings.GameRecordingStore.get(context).removeProject(profile.id) }; deleting = null }) { Text(stringResource(R.string.game_delete)) }
             }, dismissButton = { TextButton({ deleting = null }) { Text(stringResource(R.string.cancel)) } })
     }
+}
+
+internal fun gameObservationReasonResource(reason: String): Int = when (reason) {
+    "frame_available" -> R.string.game_observation_available
+    "first_frame_missing", "waiting" -> R.string.game_observation_waiting
+    "guarded_frame" -> R.string.game_observation_guarded
+    "display_unavailable", "target_changed" -> R.string.game_observation_target
+    "decode_failed", "geometry_mismatch" -> R.string.game_observation_decode
+    "stale_frame" -> R.string.game_status_stale
+    else -> R.string.game_observation_capture
 }
 
 internal fun gameStatusResource(status: String): Int = when (status) {

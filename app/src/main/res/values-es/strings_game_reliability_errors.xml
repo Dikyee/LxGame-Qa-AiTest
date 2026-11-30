@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_macro_remaining">Tiempo de acciones restante estimado: %1$d ms</string>
+    <string name="game_macro_timing_error">La temporización superó el límite. Reduce la carga simultánea y reintenta desde el inicio.</string>
+    <string name="game_macro_input_error">Falló el envío. Comprueba el asistente del teléfono y sus permisos.</string>
+    <string name="game_macro_profile_error">Proyecto no disponible. Activa la automatización y selecciona un proyecto existente.</string>
+    <string name="game_macro_recording_error">Grabación no disponible. Selecciona una acción guardada.</string>
+    <string name="game_macro_layout_label">Controles grabados: %1$s</string>
+    <string name="game_macro_confirm_layout">Controles comprobados: actualizar datos</string>
+</resources>

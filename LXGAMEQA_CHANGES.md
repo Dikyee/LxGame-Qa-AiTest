@@ -5,6 +5,16 @@ Original version: 0.1.49, version code 50. Changes dated 2026-11-20.
 
 ## Changes
 
+- 0.1.54 (2026-11-30): decoupled Settings playback from the page coroutine; added virtual-screen
+  preparation, explicit starting-point confirmation for each Settings repeat and bounded result review.
+- Added optional density, task app bounds, game version and user control-layout labels without changing
+  version-one archive IDs, paths, package identity or touch timelines. New helper transactions 73–74 read
+  exact-task metadata and actual playback progress; existing transaction numbers remain unchanged.
+- Added bounded first-frame retries and capture diagnostics for Jev realtime, probe and adaptive modes,
+  preserving guarded capture, decision expiry and independent helper touch-release leases.
+- Added persistent bounded replay reports and user outcome labels, keeping input delivery distinct from
+  game success. Updated twelve UI languages. The single-APK build option is `-PsingleApk`.
+
 - Rebranded Android labels, notifications, UI copy in all supported languages,
   assistant identity, prompts, knowledge descriptions and related test expectations.
 - Used the supplied Conscience Studio Illustrator artwork for launcher icons,

@@ -164,6 +164,10 @@ interface IMikaShell {
 
     // Long saved timelines, explicitly bound to a helper-owned virtual display. Never fall back to display 0.
     Bundle executeGameRecordingOnDisplay(int displayId, int taskId, String packageName, int width, int height, int rotation, String timeline, IBinder owner) = 72;
+    // Read-only layout metadata for the exact foreground task; unavailable fields remain absent.
+    Bundle gameReplayLayout(int displayId, int taskId, String packageName) = 73;
+    // Actual timeline progress and release acknowledgement, keyed by its one-use input owner.
+    Bundle gameRecordingPlaybackState(IBinder owner) = 74;
 
     // 沿用早先定下的销毁事务号;AIDL 要求要么全部方法编号要么都不编号
     void destroy() = 16777114;

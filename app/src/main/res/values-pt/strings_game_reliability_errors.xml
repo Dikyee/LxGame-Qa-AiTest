@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_macro_remaining">Tempo de ações restante estimado: %1$d ms</string>
+    <string name="game_macro_timing_error">O atraso de entrada excedeu o limite. Reduza a carga simultânea e tente a partir do início.</string>
+    <string name="game_macro_input_error">Falha de entrada. Confira o assistente do telefone e as permissões.</string>
+    <string name="game_macro_profile_error">Projeto indisponível. Ative a automação e selecione um projeto existente.</string>
+    <string name="game_macro_recording_error">Gravação indisponível. Selecione uma ação salva.</string>
+    <string name="game_macro_layout_label">Controles gravados: %1$s</string>
+    <string name="game_macro_confirm_layout">Controles conferidos: atualizar dados</string>
+</resources>

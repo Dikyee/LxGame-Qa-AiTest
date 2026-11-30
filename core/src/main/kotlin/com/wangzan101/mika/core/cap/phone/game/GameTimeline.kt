@@ -28,14 +28,16 @@ import kotlinx.serialization.Serializable
 data class GameFinger(val id: Int, val point: GamePoint)
 data class GameTouchFrame(val atMs: Long, val touch: GameTouch, val actionIndex: Int, val fingers: List<GameFinger>)
 @Serializable data class GameInputResult(val status: String, val eventsSent: Int = 0, val maxLateMs: Long = 0,
-                                       val released: Boolean = true, val sequence: Long = 0)
+                                       val released: Boolean = true, val sequence: Long = 0,
+                                       val replay: GameReplayReport? = null)
 
 /** Clock and sink are injectable: the privileged helper runs this without coroutine scheduling or model latency. */
 object GameTimelineRunner {
     fun run(timeline: GameTimeline, clock: () -> Long, sleep: (Long) -> Unit,
             valid: () -> Boolean, cancelled: () -> Boolean,
             send: (GameTouchFrame, Long) -> Boolean, release: (List<GameFinger>, Long) -> Boolean,
-            maxDurationMs: Long = 5000, maxEvents: Int = 512): GameInputResult {
+            maxDurationMs: Long = 5000, maxEvents: Int = 512,
+            progress: (GameInputResult) -> Unit = {}): GameInputResult {
         val frames = timeline.frames(maxDurationMs, maxEvents)
         val start = clock()
         var down = start
@@ -44,11 +46,20 @@ object GameTimelineRunner {
         var late = 0L
         var status = "injected"
         var released = true
+        var lastProgress = Long.MIN_VALUE
+        fun publish(force: Boolean = false) {
+            val now = clock()
+            if (force || lastProgress == Long.MIN_VALUE || now - lastProgress >= 100) {
+                lastProgress = now
+                progress(GameInputResult("running", sent, late, active.isEmpty()))
+            }
+        }
         try {
             for (frame in frames) {
                 while (clock() < start + frame.atMs) {
                     if (cancelled()) { status = "cancelled"; break }
                     if (!valid()) { status = "target_changed"; break }
+                    publish()
                     sleep(minOf(16L, start + frame.atMs - clock()).coerceAtLeast(1))
                 }
                 if (status != "injected") break
@@ -62,6 +73,7 @@ object GameTimelineRunner {
                 if (!send(frame, down)) { status = "input_failed"; break }
                 sent++
                 if (frame.touch == GameTouch.Up) active = frame.fingers.filterIndexed { i, _ -> i != frame.actionIndex }
+                publish(force = true)
             }
         } catch (_: Exception) { status = "input_failed" }
         finally {

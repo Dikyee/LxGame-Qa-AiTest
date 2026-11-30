@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_macro_prepare_replay">تحضير إعادة التشغيل على الشاشة الافتراضية</string>
+    <string name="game_macro_ready">بانتظار تأكيد نقطة البداية</string>
+    <string name="game_macro_review">أُرسلت العمليات؛ تحقق من نتيجة اللعبة</string>
+    <string name="game_macro_confirm">تأكيد البداية وإعادة التشغيل</string>
+    <string name="game_macro_close_screen">إنهاء وإغلاق الشاشة الافتراضية</string>
+    <string name="game_macro_prepare_help">حضّر البداية بإصبع واحد في المعاينة: انقر أو اضغط أو اسحب. تُرسل الحركة عند الرفع، بحد أقصى خمس ثوان. أكد كل تكرار. مغادرة الصفحة لا توقف الجلسة؛ يُغلق التحضير والمراجعة بعد خمس دقائق من الانتظار.</string>
+    <string name="game_macro_preview">معاينة شاشة اللعبة الافتراضية</string>
+    <string name="game_macro_preview_missing">المعاينة غير متاحة. يمكن إعادة التشغيل بعد تأكيد صريح لجاهزية البداية في الشاشة الافتراضية. لا يمكن تحديد النتيجة دون صورة.</string>
+    <string name="game_macro_gesture_limit">استخدم إصبعًا واحدًا لمدة لا تتجاوز خمس ثوان. لم تُرسل هذه الحركة.</string>
+    <string name="game_macro_progress">الجولة %1$d/%2$d · %3$d/%4$d ث · الأحداث %5$d/%6$d</string>
+    <string name="game_macro_starting_at">البداية المسجلة: %1$s</string>
+    <string name="game_macro_layout_unknown">بعض معلومات التخطيط غير متاحة. تحقق من البداية ومواقع عناصر التحكم.</string>
+    <string name="game_macro_version_changed">تغير إصدار اللعبة. تحقق من التحكم والبداية في معاينة الإعدادات؛ سجل مجددًا إذا تغير التخطيط.</string>
+    <string name="game_macro_layout_tag">وسم تخطيط التحكم</string>
+    <string name="game_macro_layout_tag_hint">اختياري، مثل: التحكم الافتراضي v1</string>
+    <string name="game_macro_enable_first">فعّل أتمتة الألعاب قبل التسجيل أو إعادة التشغيل.</string>
+    <string name="game_macro_duplicate">يوجد إجراء بهذا الاسم في المشروع. اختر اسمًا آخر.</string>
+    <string name="game_macro_repeat_error">استخدم من 1 إلى 10 تكرارات، بوقت عمليات إجمالي لا يتجاوز 120 ثانية.</string>
+    <string name="game_macro_import_error">فشل الاستيراد. تحقق من JSON وحزمة اللعبة والاتجاه وتكرار الأسماء.</string>
+    <string name="game_macro_export_error">فشل التصدير. تحقق من الوجهة وصلاحية الملفات.</string>
+    <string name="game_macro_reports">تقارير إعادة التشغيل</string>
+    <string name="game_macro_report_metrics">الأحداث %1$d/%2$d · أقصى تأخير %3$d مللي ثانية · اللمس %4$s</string>
+    <string name="game_macro_released">محرر</string>
+    <string name="game_macro_not_released">التحرير غير مؤكد</string>
+    <string name="game_macro_outcome_unknown">نتيجة اللعبة: غير متحققة</string>
+    <string name="game_macro_outcome_success">نتيجة اللعبة: حدد المستخدم النجاح</string>
+    <string name="game_macro_outcome_failure">نتيجة اللعبة: حدد المستخدم الفشل</string>
+    <string name="game_macro_mark_success">تحديد النجاح</string>
+    <string name="game_macro_mark_failure">تحديد الفشل</string>
+    <string name="game_macro_copy_report">نسخ تقرير التشخيص</string>
+    <string name="game_macro_preparation_timeout">انتهت مهلة التحضير. أُغلقت الشاشة الافتراضية؛ حضّر إعادة تشغيل جديدة.</string>
+    <string name="game_macro_report_save_error">تعذر حفظ التقرير. تحقق من التخزين؛ ما زالت النتيجة الحالية ظاهرة.</string>
+    <string name="game_observation_metrics">المحاولات %1$d · المفقودة %2$d · القديمة %3$d · المقبولة %4$d · انتظار البداية %5$d مللي ثانية</string>
+    <string name="game_observation_source">الشاشة %1$d · المهمة %2$d · الإطارات %3$d · العمر %4$d مللي ثانية (-1 مجهول) · الأخطاء %5$d</string>
+    <string name="game_observation_available">تتوفر إطارات جديدة للعبة.</string>
+    <string name="game_observation_waiting">لم يصل الإطار الأول. تحقق من تشغيل اللعبة على الشاشة الافتراضية.</string>
+    <string name="game_observation_guarded">بانتظار إطار بعد التشغيل؛ تظل الصور القديمة محجوبة.</string>
+    <string name="game_observation_target">مهمة اللعبة أو الشاشة الافتراضية غير متاحة. افتح اللعبة في المهمة الحالية.</string>
+    <string name="game_observation_decode">فشل فك الصورة أو أبعادها. تحقق من الاتجاه والشاشة الافتراضية.</string>
+    <string name="game_observation_capture">التقاط الصورة غير متاح. تحقق من حالة الشاشة والعدادات؛ هذا وحده لا يثبت حماية المحتوى.</string>
+</resources>

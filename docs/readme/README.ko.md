@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ e8851b37725b -->
+<!-- translated-from: README.md @ 6410fba4c8de -->
 
 <p align="center"><img src="../media/lxgameqa-icon.png" alt="LxGameQA" width="96" /></p>
 
@@ -30,7 +30,7 @@ System One은 Bearer 인증과 `state`를 사용합니다. 이미지 판단에�
 
 프로젝트에서 가상 화면 재생을 허용하고 고유 이름과 시작 상태를 입력합니다. 기본 화면의 떠 있는 버튼으로 수동 터치를 녹화하고 저장합니다. 편집, 삭제, JSON 가져오기·내보내기를 지원하며 이전 녹화와 프로젝트 권한도 유지합니다.
 
-도우미의 가상 화면에서 같은 시작 상태와 배치를 준비한 뒤 이름으로 재생을 요청합니다. AI가 실제 ID와 `virtualScreenReplay`를 확인하고 `phone_game_replay`를 호출합니다. 채팅은 현재 작업의 가상 화면을 재사용하고 필요하면 안전하게 게임을 엽니다. 먼저 같은 작업의 `phone_launch_app`으로 시작 상태를 준비할 수 있습니다. 설정 재생은 녹화 크기의 전용 가상 화면을 생성하고 완료 후 해제합니다. 이미지나 Jev는 필요 없습니다. 알림 또는 설정에서 중지하세요. 기본 화면에서 준비했다면 Home으로 백그라운드로 보낸 뒤 재생합니다. 사용자나 다른 작업의 게임을 강제로 이동하지 않습니다. `phone_game_stop` 후 수동 중지는 설정에서 다시 허용해야 합니다.
+도우미의 가상 화면에서 같은 시작 상태와 배치를 준비한 뒤 이름으로 재생을 요청합니다. AI가 실제 ID와 `virtualScreenReplay`를 확인하고 `phone_game_replay`를 호출합니다. 채팅은 현재 작업의 가상 화면을 재사용하고 필요하면 안전하게 게임을 엽니다. 먼저 같은 작업의 `phone_launch_app`으로 시작 상태를 준비할 수 있습니다. 설정 재생은 기록된 크기와 밀도로 전용 화면을 만듭니다. 한 손가락으로 준비하는 미리보기를 표시하며 매 회 시작 지점을 확인합니다. 페이지를 나가도 계속되고 완료 후 결과를 확인하여 닫습니다. 준비와 결과 확인은 5분 후 종료됩니다. 배치 검사, 실제 이벤트 진행률과 로컬 보고서를 추가했으며 사용자 결과 표시와 입력 전송은 구분됩니다. 이미지나 Jev는 필요 없습니다. 알림 또는 설정에서 중지하세요. 기본 화면에서 준비했다면 Home으로 백그라운드로 보낸 뒤 재생합니다. 사용자나 다른 작업의 게임을 강제로 이동하지 않습니다. `phone_game_stop` 후 수동 중지는 설정에서 다시 허용해야 합니다.
 
 최대 세 터치, 녹화 120초·6000이벤트, 재생 열 번·총 120초입니다. helper가 유일한 직접 연결 Type-B 장치를 읽을 수 있어야 합니다. `replay_complete`는 입력 전달만 확인하며 `gameplayVerified=false`입니다. [녹화 안내](../LXGAMEQA_RECORDING.md)。
 
@@ -39,7 +39,7 @@ System One은 Bearer 인증과 `state`를 사용합니다. 이미지 판단에�
 JDK 17, Android SDK Platform 36, Gradle Wrapper 8.11.1과 SDK 경로를 준비합니다.
 
 ```powershell
-.\gradlew.bat :app:assemblePerf --max-workers=1 '-Pkotlin.daemon.jvmargs=-Xmx4g'
+.\gradlew.bat :app:assemblePerf -PsingleApk --max-workers=1 '-Pkotlin.daemon.jvmargs=-Xmx4g'
 ```
 
 Linux/macOS는 `./gradlew :app:assemblePerf`입니다. perf는 디버그 불가이며 로컬 debug/test 인증서를 사용합니다. 원본 정식 서명과 다르고 새 컴퓨터의 서명으로 데이터 보존 덮어쓰기가 가능하다고 가정하면 안 됩니다. 출력은 app/build/outputs/apk/perf/입니다. [빌드 안내](../LXGAMEQA_BUILD.md).
@@ -48,7 +48,7 @@ Linux/macOS는 `./gradlew :app:assemblePerf`입니다. perf는 디버그 불가�
 
 0.1.52 APK의 소스는 `6e92a5b512f00123ec1a7207c67ae1714a3f08b3`입니다. 선택한 core JVM 165개, Android JVM 42개 테스트와 리소스·서명·정렬·무결성 검사에 통과했습니다. 전체 저장소 테스트는 아닙니다. 실제 기기·에뮬레이터·게임 검증은 수행하지 않았으며 사용자가 확인합니다.
 
-가상 화면 `frame_unavailable`은 미해결입니다. Jev는 관찰 경로에 의존하지만 가상 화면 녹화 재생에는 이미지가 필요 없습니다. 같은 게임, Android 사용자와 정확한 논리 크기가 필요합니다. 원본 녹화와 가상 화면의 자연 회전은 달라도 되며 재생 중 회전이나 대상 변경 시 중지합니다. 시작 상태와 무작위 요소로 결과가 달라집니다. 이미지는 설정한 Jev로 전송하며 녹화에 키·영상·이미지는 없습니다. 삭제 전 내보낼 수 있습니다.
+Jev realtime/probe 및 adaptive는 첫 프레임을 최대 5초 재시도하고 캡처 진단을 보고합니다. 실제 기기에서는 여전히 `frame_unavailable`이 발생할 수 있습니다. Jev는 관찰 경로에 의존하지만 가상 화면 녹화 재생에는 이미지가 필요 없습니다. 같은 게임, Android 사용자와 정확한 논리 크기가 필요합니다. 원본 녹화와 가상 화면의 자연 회전은 달라도 되며 재생 중 회전이나 대상 변경 시 중지합니다. 시작 상태와 무작위 요소로 결과가 달라집니다. 이미지는 설정한 Jev로 전송하며 녹화에 키·영상·이미지는 없습니다. 삭제 전 내보낼 수 있습니다.
 
 ## 문서
 
@@ -62,4 +62,4 @@ Linux/macOS는 `./gradlew :app:assemblePerf`입니다. perf는 디버그 불가�
 
 ## 라이선스와 감사
 
-wangzan101의 Mika 커밋 `55f9d837e23c8aa8f0daf6d08228d0c7eb08db8d`(0.1.49/50) 기반의 맞춤 버전입니다. 그림은 맞춤 작업용으로 제공되었습니다. [Apache-2.0](../../LICENSE), [NOTICE](../../NOTICE), [타사 고지](../../licenses/THIRD_PARTY_NOTICES.md)를 유지합니다. 호환성을 위해 `com.wangzan101.mika`, 패키지, 클래스, 도구, 저장 경로와 프로토콜 키를 유지합니다. 현재 0.1.53/54입니다.
+wangzan101의 Mika 커밋 `55f9d837e23c8aa8f0daf6d08228d0c7eb08db8d`(0.1.49/50) 기반의 맞춤 버전입니다. 그림은 맞춤 작업용으로 제공되었습니다. [Apache-2.0](../../LICENSE), [NOTICE](../../NOTICE), [타사 고지](../../licenses/THIRD_PARTY_NOTICES.md)를 유지합니다. 호환성을 위해 `com.wangzan101.mika`, 패키지, 클래스, 도구, 저장 경로와 프로토콜 키를 유지합니다. 현재 0.1.54/55입니다.

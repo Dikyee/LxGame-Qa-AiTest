@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_macro_prepare_replay">Preparar reprodução virtual</string>
+    <string name="game_macro_ready">Aguardando confirmação do início</string>
+    <string name="game_macro_review">Ações enviadas; confira o resultado</string>
+    <string name="game_macro_confirm">Confirmar início e reproduzir</string>
+    <string name="game_macro_close_screen">Concluir e fechar tela virtual</string>
+    <string name="game_macro_prepare_help">Prepare o início na prévia com um dedo: toque, segure ou deslize. O gesto é enviado ao soltar, até cinco segundos. Confirme cada repetição. Sair da página mantém a sessão; preparação e revisão fecham após cinco minutos de espera.</string>
+    <string name="game_macro_preview">Prévia do jogo na tela virtual</string>
+    <string name="game_macro_preview_missing">Prévia indisponível. É possível reproduzir após confirmar explicitamente o início na tela virtual. Sem imagem não se pode determinar o resultado.</string>
+    <string name="game_macro_gesture_limit">Use um dedo por até cinco segundos. Este gesto não foi enviado.</string>
+    <string name="game_macro_progress">Rodada %1$d/%2$d · %3$d/%4$d s · eventos %5$d/%6$d</string>
+    <string name="game_macro_starting_at">Início gravado: %1$s</string>
+    <string name="game_macro_layout_unknown">Faltam alguns dados de layout. Confira o início e a posição dos controles.</string>
+    <string name="game_macro_version_changed">A versão do jogo mudou. Confira controles e início nas Configurações; grave novamente se o layout mudou.</string>
+    <string name="game_macro_layout_tag">Rótulo dos controles</string>
+    <string name="game_macro_layout_tag_hint">Opcional, por exemplo: controles padrão v1</string>
+    <string name="game_macro_enable_first">Ative a automação de jogos antes de gravar ou reproduzir.</string>
+    <string name="game_macro_duplicate">Já existe uma ação com esse nome. Escolha outro.</string>
+    <string name="game_macro_repeat_error">Use de 1 a 10 repetições, com até 120 segundos de ações no total.</string>
+    <string name="game_macro_import_error">Falha ao importar. Confira JSON, pacote, orientação e nomes duplicados.</string>
+    <string name="game_macro_export_error">Falha ao exportar. Confira o destino e o acesso aos arquivos.</string>
+    <string name="game_macro_reports">Relatórios de reprodução</string>
+    <string name="game_macro_report_metrics">Eventos %1$d/%2$d · atraso máximo %3$d ms · toques %4$s</string>
+    <string name="game_macro_released">liberados</string>
+    <string name="game_macro_not_released">liberação não confirmada</string>
+    <string name="game_macro_outcome_unknown">Resultado do jogo: não verificado</string>
+    <string name="game_macro_outcome_success">Resultado do jogo: sucesso marcado pelo usuário</string>
+    <string name="game_macro_outcome_failure">Resultado do jogo: falha marcada pelo usuário</string>
+    <string name="game_macro_mark_success">Marcar sucesso</string>
+    <string name="game_macro_mark_failure">Marcar falha</string>
+    <string name="game_macro_copy_report">Copiar relatório de diagnóstico</string>
+    <string name="game_macro_preparation_timeout">A preparação expirou. A tela virtual foi fechada; prepare outra reprodução.</string>
+    <string name="game_macro_report_save_error">Não foi possível salvar o relatório. Confira o armazenamento; o resultado atual continua visível.</string>
+    <string name="game_observation_metrics">Tentativas %1$d · ausentes %2$d · antigos %3$d · aceitos %4$d · espera inicial %5$d ms</string>
+    <string name="game_observation_source">Tela %1$d · tarefa %2$d · quadros %3$d · idade %4$d ms (-1 desconhecida) · erros %5$d</string>
+    <string name="game_observation_available">Há novos quadros do jogo.</string>
+    <string name="game_observation_waiting">Sem primeiro quadro. Confira se o jogo está rodando na tela virtual.</string>
+    <string name="game_observation_guarded">Aguardando quadro após a abertura; quadros antigos seguem bloqueados.</string>
+    <string name="game_observation_target">Jogo ou tela virtual indisponível. Abra o jogo nesta tarefa.</string>
+    <string name="game_observation_decode">Falha ao decodificar ou dimensão incorreta. Confira orientação e tela virtual.</string>
+    <string name="game_observation_capture">Captura indisponível. Confira o estado e os contadores; isso não identifica conteúdo protegido.</string>
+</resources>

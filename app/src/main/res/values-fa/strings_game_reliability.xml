@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_macro_prepare_replay">آماده‌سازی بازپخش صفحه مجازی</string>
+    <string name="game_macro_ready">در انتظار تأیید نقطه شروع</string>
+    <string name="game_macro_review">عملیات ارسال شد؛ نتیجه بازی را بررسی کنید</string>
+    <string name="game_macro_confirm">تأیید شروع و بازپخش</string>
+    <string name="game_macro_close_screen">پایان و بستن صفحه مجازی</string>
+    <string name="game_macro_prepare_help">با یک انگشت در پیش‌نمایش ضربه بزنید، نگه دارید یا بکشید تا نقطه شروع آماده شود. پس از رها کردن ارسال می‌شود، حداکثر پنج ثانیه. هر تکرار نیاز به تأیید دارد. خروج از صفحه جلسه را متوقف نمی‌کند؛ آماده‌سازی و بررسی پس از پنج دقیقه انتظار بسته می‌شوند.</string>
+    <string name="game_macro_preview">پیش‌نمایش صفحه مجازی بازی</string>
+    <string name="game_macro_preview_missing">پیش‌نمایش در دسترس نیست. با تأیید صریح نقطه شروع در صفحه مجازی می‌توان بازپخش کرد. بدون تصویر نمی‌توان نتیجه را مشخص کرد.</string>
+    <string name="game_macro_gesture_limit">از یک انگشت و حداکثر پنج ثانیه استفاده کنید. این حرکت ارسال نشد.</string>
+    <string name="game_macro_progress">دور %1$d/%2$d · %3$d/%4$d ثانیه · رویداد %5$d/%6$d</string>
+    <string name="game_macro_starting_at">نقطه شروع ضبط‌شده: %1$s</string>
+    <string name="game_macro_layout_unknown">برخی اطلاعات چیدمان موجود نیست. نقطه شروع و جای کنترل‌ها را بررسی کنید.</string>
+    <string name="game_macro_version_changed">نسخه بازی تغییر کرده است. کنترل‌ها و شروع را در پیش‌نمایش تنظیمات بررسی کنید؛ اگر چیدمان تغییر کرده دوباره ضبط کنید.</string>
+    <string name="game_macro_layout_tag">برچسب چیدمان کنترل</string>
+    <string name="game_macro_layout_tag_hint">اختیاری، مانند: کنترل پیش‌فرض v1</string>
+    <string name="game_macro_enable_first">پیش از ضبط یا بازپخش، خودکارسازی بازی را فعال کنید.</string>
+    <string name="game_macro_duplicate">عملی با این نام در پروژه وجود دارد. نام دیگری انتخاب کنید.</string>
+    <string name="game_macro_repeat_error">۱ تا ۱۰ تکرار با مجموع زمان عملیات حداکثر ۱۲۰ ثانیه.</string>
+    <string name="game_macro_import_error">ورود ناموفق. JSON، بسته بازی، جهت و نام تکراری را بررسی کنید.</string>
+    <string name="game_macro_export_error">خروج ناموفق. مقصد و دسترسی پرونده را بررسی کنید.</string>
+    <string name="game_macro_reports">گزارش‌های بازپخش</string>
+    <string name="game_macro_report_metrics">رویداد %1$d/%2$d · بیشترین تأخیر %3$d میلی‌ثانیه · لمس %4$s</string>
+    <string name="game_macro_released">رها شده</string>
+    <string name="game_macro_not_released">رهاسازی تأیید نشده</string>
+    <string name="game_macro_outcome_unknown">نتیجه بازی: تأیید نشده</string>
+    <string name="game_macro_outcome_success">نتیجه بازی: کاربر موفقیت را علامت زد</string>
+    <string name="game_macro_outcome_failure">نتیجه بازی: کاربر شکست را علامت زد</string>
+    <string name="game_macro_mark_success">علامت موفقیت</string>
+    <string name="game_macro_mark_failure">علامت شکست</string>
+    <string name="game_macro_copy_report">کپی گزارش عیب‌یابی</string>
+    <string name="game_macro_preparation_timeout">زمان آماده‌سازی تمام شد. صفحه مجازی بسته شد؛ دوباره آماده کنید.</string>
+    <string name="game_macro_report_save_error">گزارش ذخیره نشد. فضای ذخیره‌سازی را بررسی کنید؛ نتیجه فعلی نمایش داده می‌شود.</string>
+    <string name="game_observation_metrics">تلاش %1$d · مفقود %2$d · قدیمی %3$d · پذیرفته %4$d · انتظار نخست %5$d میلی‌ثانیه</string>
+    <string name="game_observation_source">صفحه %1$d · کار %2$d · فریم %3$d · سن %4$d میلی‌ثانیه (۱- نامعلوم) · خطا %5$d</string>
+    <string name="game_observation_available">فریم تازه بازی موجود است.</string>
+    <string name="game_observation_waiting">فریم نخست نرسیده است. اجرای بازی در صفحه مجازی را بررسی کنید.</string>
+    <string name="game_observation_guarded">انتظار فریم پس از راه‌اندازی؛ تصویرهای قدیمی مسدود هستند.</string>
+    <string name="game_observation_target">کار بازی یا صفحه مجازی موجود نیست. بازی را در همین کار باز کنید.</string>
+    <string name="game_observation_decode">رمزگشایی یا اندازه فریم مشکل دارد. جهت و صفحه مجازی را بررسی کنید.</string>
+    <string name="game_observation_capture">دریافت تصویر ممکن نیست. وضعیت صفحه و شمارنده‌ها را بررسی کنید؛ این نتیجه به‌تنهایی محتوای محافظت‌شده را مشخص نمی‌کند.</string>
+</resources>

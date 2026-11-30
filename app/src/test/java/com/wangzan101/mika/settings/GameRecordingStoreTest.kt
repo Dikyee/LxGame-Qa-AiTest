@@ -43,6 +43,35 @@ class GameRecordingStoreTest {
         val store = GameRecordingStore(temp.root)
         assertTrue(store.state.value.recordings.isEmpty()); assertTrue(store.state.value.replayProjects.isEmpty())
     }
+    @Test fun reportsAndUserOutcomePersistWithoutLosingOldArchives() {
+        val store = GameRecordingStore(temp.root); store.saveRecording(record()); store.setReplayAllowed("demo", true)
+        val report = GameReplayReport("session", "demo", "r", 1, "replay_complete", 1, 1, 10000, 10000, 2, 2)
+        store.recordReport(report); store.setOutcome("session", "success")
+        val restored = GameRecordingStore(temp.root)
+        assertEquals("success", restored.state.value.history.single().userOutcome)
+        assertEquals(record(), restored.find("demo", "r")); assertTrue("demo" in restored.state.value.replayProjects)
+        val previous = File(temp.root, "game-recordings.json").readText()
+        try { restored.recordReport(report.copy(eventsSent = 3)); fail() } catch (_: IllegalArgumentException) { }
+        assertEquals(previous, File(temp.root, "game-recordings.json").readText())
+    }
+    @Test fun explicitLayoutConfirmationUpdatesVersionWithoutRewritingOrStretchingTheRecording() {
+        val store = GameRecordingStore(temp.root)
+        val old = record().copy(layout = GameReplayLayout(320, GameViewport(0, 0, 2000, 1000), 10, "my-controls"))
+        store.saveRecording(old)
+        val next = store.confirmLayout("demo", "r", old.layout!!.copy(gameVersionCode = 11, controlLayout = "ignored"))
+        val confirmedLayout = next.layout!!
+        assertEquals(11L, confirmedLayout.gameVersionCode); assertEquals("my-controls", confirmedLayout.controlLayout)
+        assertEquals(old.timeline, next.timeline); assertEquals(old.id, next.id); assertEquals(old.startingState, next.startingState)
+        val before = File(temp.root, "game-recordings.json").readText()
+        try { store.confirmLayout("demo", "r", confirmedLayout.copy(densityDpi = 480)); fail() } catch (_: IllegalArgumentException) { }
+        assertEquals(before, File(temp.root, "game-recordings.json").readText())
+    }
+    @Test fun historyIsBoundedAndProjectRemovalAlsoRemovesItsReports() {
+        val store = GameRecordingStore(temp.root)
+        repeat(25) { i -> store.recordReport(GameReplayReport("s$i", "demo", "r", i + 1L, "cancelled", 1)) }
+        assertEquals(20, GameRecordingStore(temp.root).state.value.history.size)
+        store.removeProject("demo"); assertTrue(GameRecordingStore(temp.root).state.value.history.isEmpty())
+    }
     @Test fun versionOneMainScreenArchivesReplayOnVirtualScreenWithoutMigration() {
         val store = GameRecordingStore(temp.root)
         store.saveRecording(record()); store.setReplayAllowed("demo", true)

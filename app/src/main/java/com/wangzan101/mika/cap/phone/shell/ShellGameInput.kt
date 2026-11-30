@@ -62,6 +62,14 @@ internal class ShellGameInput(
         }
     }
 
+    fun playbackState(owner: IBinder): Bundle {
+        sessions.values.find { it.owner == owner && it.mailbox == null }?.let { return reply(it.state) }
+        synchronized(completed) {
+            completed.entries.removeAll { SystemClock.elapsedRealtime() - it.value.first > 60000 }
+            return reply(completed[owner]?.second ?: GameInputResult("playback_pending"))
+        }
+    }
+
     fun executeControl(display: Int, task: Int, pkg: String, width: Int, height: Int, rotation: Int,
                        encoded: String, owner: IBinder): Bundle {
         if (encoded.length > 16384 || width !in 2..8192 || height !in 2..8192 || rotation !in 0..3)
@@ -148,6 +156,7 @@ internal class ShellGameInput(
         val session = Session(owner)
         if (sessions.putIfAbsent(display, session) != null) return reply(GameInputResult("busy"))
         val died = IBinder.DeathRecipient { session.cancelled.set(true) }
+        var finalResult = GameInputResult("cancelled")
         try {
             owner.linkToDeath(died, 0)
             synchronized(cancelledOwners) { prune(); if (owner in cancelledOwners) session.cancelled.set(true) }
@@ -189,11 +198,16 @@ internal class ShellGameInput(
                 }, release = { fingers, down ->
                     // CANCEL is valid even if the original task moved away; it releases this display's old gesture.
                     send(fingers, MotionEvent.ACTION_CANCEL, down) || send(fingers, MotionEvent.ACTION_CANCEL, down)
-                }, maxDurationMs = maxDuration, maxEvents = maxEvents)
+                }, maxDurationMs = maxDuration, maxEvents = maxEvents, progress = { session.state = it })
+            finalResult = result
             return reply(result)
-        } catch (_: Exception) { return reply(GameInputResult("cancelled")) }
+        } catch (_: Exception) { return reply(finalResult) }
         finally {
             runCatching { owner.unlinkToDeath(died, 0) }
+            synchronized(completed) {
+                completed[owner] = SystemClock.elapsedRealtime() to finalResult
+                if (completed.size > 128) completed.remove(completed.keys.first())
+            }
             sessions.remove(display, session)
         }
     }

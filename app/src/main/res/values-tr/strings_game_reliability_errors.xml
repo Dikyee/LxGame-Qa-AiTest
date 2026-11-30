@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_macro_remaining">Tahmini kalan eylem süresi: %1$d ms</string>
+    <string name="game_macro_timing_error">Giriş gecikmesi sınırı aştı. Paralel yükü azaltın ve başlangıçtan yeniden deneyin.</string>
+    <string name="game_macro_input_error">Giriş başarısız. Telefon yardımcısını ve izinleri kontrol edin.</string>
+    <string name="game_macro_profile_error">Proje yok. Otomasyonu etkinleştirin ve mevcut projeyi seçin.</string>
+    <string name="game_macro_recording_error">Kayıt yok. Kaydedilmiş bir eylem seçin.</string>
+    <string name="game_macro_layout_label">Kaydedilen kontrol düzeni: %1$s</string>
+    <string name="game_macro_confirm_layout">Kontroller uygun: düzen bilgisini güncelle</string>
+</resources>

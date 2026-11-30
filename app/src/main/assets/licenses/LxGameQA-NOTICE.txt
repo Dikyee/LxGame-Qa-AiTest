@@ -32,3 +32,13 @@ Modifications dated 2026-11-27 (LxGameQA 0.1.51):
 - Added image-request timing probes, P50/P95 summaries and a manual stop latch.
 - Preserved existing short skills, hidden settings, application identifiers,
   original copyrights, third-party licenses and the upstream-update block.
+
+Modifications dated 2026-11-30 (LxGameQA 0.1.54):
+- Added independent Settings replay sessions with virtual-screen preparation,
+  per-repeat starting-point confirmation and bounded result review.
+- Added optional recording layout metadata, actual helper input progress,
+  persistent replay reports and separate user game-outcome labels.
+- Added bounded Jev first-frame retries and capture diagnostics while retaining
+  guarded screenshots, command expiry and cancellation release safeguards.
+- Preserved existing application identity, recordings, hidden settings,
+  licensing, original copyrights and disabled upstream application updates.

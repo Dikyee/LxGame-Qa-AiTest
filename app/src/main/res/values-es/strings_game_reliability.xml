@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_macro_prepare_replay">Preparar reproducción virtual</string>
+    <string name="game_macro_ready">Esperando confirmar el punto inicial</string>
+    <string name="game_macro_review">Acciones enviadas; comprueba el resultado</string>
+    <string name="game_macro_confirm">Confirmar inicio y reproducir</string>
+    <string name="game_macro_close_screen">Terminar y cerrar pantalla virtual</string>
+    <string name="game_macro_prepare_help">Prepara el inicio con un dedo en la vista previa: toca, mantén o desliza. Se envía al levantar el dedo, hasta cinco segundos. Confirma cada repetición. Salir de la página no detiene la sesión; la preparación y revisión cierran tras cinco minutos de espera.</string>
+    <string name="game_macro_preview">Vista previa del juego virtual</string>
+    <string name="game_macro_preview_missing">Vista previa no disponible. Puedes reproducir tras confirmar explícitamente el inicio en la pantalla virtual. Sin imagen no se puede determinar el resultado.</string>
+    <string name="game_macro_gesture_limit">Usa un dedo durante menos de cinco segundos. No se envió este gesto.</string>
+    <string name="game_macro_progress">Ronda %1$d/%2$d · %3$d/%4$d s · eventos %5$d/%6$d</string>
+    <string name="game_macro_starting_at">Inicio grabado: %1$s</string>
+    <string name="game_macro_layout_unknown">Faltan algunos datos de disposición. Comprueba el inicio y los controles.</string>
+    <string name="game_macro_version_changed">La versión del juego cambió. Comprueba los controles y el inicio en Ajustes; vuelve a grabar si cambió la disposición.</string>
+    <string name="game_macro_layout_tag">Etiqueta de controles</string>
+    <string name="game_macro_layout_tag_hint">Opcional, por ejemplo: controles predeterminados v1</string>
+    <string name="game_macro_enable_first">Activa la automatización de juegos antes de grabar o reproducir.</string>
+    <string name="game_macro_duplicate">Ya existe una acción con ese nombre. Elige otro.</string>
+    <string name="game_macro_repeat_error">Usa de 1 a 10 repeticiones y hasta 120 segundos de acciones en total.</string>
+    <string name="game_macro_import_error">Error al importar. Comprueba JSON, paquete, orientación y nombres duplicados.</string>
+    <string name="game_macro_export_error">Error al exportar. Comprueba el destino y el acceso a archivos.</string>
+    <string name="game_macro_reports">Informes de reproducción</string>
+    <string name="game_macro_report_metrics">Eventos %1$d/%2$d · retraso máximo %3$d ms · toques %4$s</string>
+    <string name="game_macro_released">liberados</string>
+    <string name="game_macro_not_released">liberación sin confirmar</string>
+    <string name="game_macro_outcome_unknown">Resultado del juego: sin verificar</string>
+    <string name="game_macro_outcome_success">Resultado del juego: éxito indicado por el usuario</string>
+    <string name="game_macro_outcome_failure">Resultado del juego: fallo indicado por el usuario</string>
+    <string name="game_macro_mark_success">Marcar éxito</string>
+    <string name="game_macro_mark_failure">Marcar fallo</string>
+    <string name="game_macro_copy_report">Copiar informe de diagnóstico</string>
+    <string name="game_macro_preparation_timeout">La preparación agotó el tiempo. Se cerró la pantalla virtual; prepara otra reproducción.</string>
+    <string name="game_macro_report_save_error">No se pudo guardar el informe. Comprueba el espacio; el resultado actual sigue visible.</string>
+    <string name="game_observation_metrics">Intentos %1$d · ausentes %2$d · antiguos %3$d · aceptados %4$d · espera inicial %5$d ms</string>
+    <string name="game_observation_source">Pantalla %1$d · tarea %2$d · fotogramas %3$d · antigüedad %4$d ms (-1 desconocida) · errores %5$d</string>
+    <string name="game_observation_available">Hay fotogramas nuevos del juego.</string>
+    <string name="game_observation_waiting">Falta el primer fotograma. Comprueba el juego en la pantalla virtual.</string>
+    <string name="game_observation_guarded">Esperando un fotograma posterior al inicio; los antiguos siguen bloqueados.</string>
+    <string name="game_observation_target">Juego o pantalla virtual no disponible. Abre el juego en esta tarea.</string>
+    <string name="game_observation_decode">Falló la decodificación o el tamaño. Comprueba orientación y pantalla virtual.</string>
+    <string name="game_observation_capture">Captura no disponible. Comprueba el estado y los contadores; esto no demuestra contenido protegido.</string>
+</resources>

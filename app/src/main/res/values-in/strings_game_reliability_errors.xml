@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_macro_remaining">Perkiraan waktu aksi tersisa: %1$d ms</string>
+    <string name="game_macro_timing_error">Waktu masukan melebihi batas. Kurangi beban bersamaan dan ulangi dari titik awal.</string>
+    <string name="game_macro_input_error">Masukan gagal. Periksa asisten ponsel dan izin.</string>
+    <string name="game_macro_profile_error">Proyek tidak tersedia. Aktifkan otomatisasi dan pilih proyek yang ada.</string>
+    <string name="game_macro_recording_error">Rekaman tidak tersedia. Pilih aksi tersimpan.</string>
+    <string name="game_macro_layout_label">Tata letak kontrol rekaman: %1$s</string>
+    <string name="game_macro_confirm_layout">Kontrol sesuai: perbarui data tata letak</string>
+</resources>

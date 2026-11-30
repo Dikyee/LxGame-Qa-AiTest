@@ -77,8 +77,11 @@ class GoogleDecisionModelTest {
         onUsage: (Usage?, Int) -> Unit = { _, _ -> },
     ): GoogleDecisionModel {
         clients += http
-        return GoogleDecisionModel(server.url(path).toString(), key, model, http, onUsage)
+        return GoogleDecisionModel(localUrl(path), key, model, http, onUsage)
     }
+
+    // MockWebServer's reverse DNS can resolve Windows loopback to a hosts-file alias.
+    private fun localUrl(path: String) = server.url(path).newBuilder().host("127.0.0.1").build().toString()
 
     private fun choiceResponse(extra: String = "", applicability: String = "") = """{
         "model":"gemini-decision-1",
@@ -288,11 +291,11 @@ class GoogleDecisionModelTest {
             noSecrets(error)
         }
         for (badKey in listOf("", "   ", "$key\nX-Injected: private-request-body", "bad key")) {
-            val error = failure { GoogleDecisionModel(server.url("/v1beta/decisions").toString(), badKey) }
+            val error = failure { GoogleDecisionModel(localUrl("/v1beta/decisions"), badKey) }
             assertTrue(error is DecisionError.InvalidRequest)
             noSecrets(error)
         }
-        val blankModelError = failure { GoogleDecisionModel(server.url("/v1beta/decisions").toString(), key, " ") }
+        val blankModelError = failure { GoogleDecisionModel(localUrl("/v1beta/decisions"), key, " ") }
         assertTrue(blankModelError is DecisionError.InvalidRequest)
         assertEquals(0, server.requestCount)
     }
@@ -355,7 +358,7 @@ class GoogleDecisionModelTest {
     @Test fun preservesHttpProxyBoundsTimeoutAndPropagatesCancellation() = runBlocking {
         enqueue(choiceResponse())
         val proxyHttp = OkHttpClient.Builder()
-            .proxy(Proxy(Proxy.Type.HTTP, InetSocketAddress(server.hostName, server.port)))
+            .proxy(Proxy(Proxy.Type.HTTP, InetSocketAddress("127.0.0.1", server.port)))
             .build().also(clients::add)
         val proxied = GoogleDecisionModel("http://127.0.0.2:8123/v1beta/decisions", key, DecisionConfig.GOOGLE_MODEL, proxyHttp)
         assertEquals("open", proxied.choose(state, "Choose", options, null).choice)

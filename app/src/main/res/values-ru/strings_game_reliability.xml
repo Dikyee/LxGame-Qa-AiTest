@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_macro_prepare_replay">Подготовить воспроизведение на виртуальном экране</string>
+    <string name="game_macro_ready">Ожидание подтверждения начальной точки</string>
+    <string name="game_macro_review">Действия отправлены; проверьте результат игры</string>
+    <string name="game_macro_confirm">Подтвердить начало и воспроизвести</string>
+    <string name="game_macro_close_screen">Завершить и закрыть виртуальный экран</string>
+    <string name="game_macro_prepare_help">Подготовьте начало одним пальцем в предпросмотре: касание, удержание или свайп. Жест отправляется после отпускания, не более пяти секунд. Подтверждайте каждый повтор. Выход со страницы не останавливает сеанс; подготовка и просмотр закрываются после пяти минут ожидания.</string>
+    <string name="game_macro_preview">Предпросмотр виртуального экрана игры</string>
+    <string name="game_macro_preview_missing">Предпросмотр недоступен. Воспроизведение возможно после явного подтверждения начальной точки на виртуальном экране. Без изображения нельзя оценить результат.</string>
+    <string name="game_macro_gesture_limit">Используйте один палец не более пяти секунд. Этот жест не отправлен.</string>
+    <string name="game_macro_progress">Повтор %1$d/%2$d · %3$d/%4$d с · события %5$d/%6$d</string>
+    <string name="game_macro_starting_at">Записанное начало: %1$s</string>
+    <string name="game_macro_layout_unknown">Часть данных о расположении недоступна. Проверьте начало и положение кнопок.</string>
+    <string name="game_macro_version_changed">Версия игры изменилась. Проверьте управление и начало в настройках; при изменении расположения запишите заново.</string>
+    <string name="game_macro_layout_tag">Метка расположения управления</string>
+    <string name="game_macro_layout_tag_hint">Необязательно, например: стандартное v1</string>
+    <string name="game_macro_enable_first">Включите автоматизацию игр перед записью или воспроизведением.</string>
+    <string name="game_macro_duplicate">Действие с таким именем уже есть. Выберите другое имя.</string>
+    <string name="game_macro_repeat_error">От 1 до 10 повторов, суммарно не более 120 секунд действий.</string>
+    <string name="game_macro_import_error">Ошибка импорта. Проверьте JSON, пакет игры, ориентацию и повторяющиеся имена.</string>
+    <string name="game_macro_export_error">Ошибка экспорта. Проверьте папку и доступ к файлам.</string>
+    <string name="game_macro_reports">Отчёты воспроизведения</string>
+    <string name="game_macro_report_metrics">События %1$d/%2$d · задержка до %3$d мс · касания %4$s</string>
+    <string name="game_macro_released">отпущены</string>
+    <string name="game_macro_not_released">отпускание не подтверждено</string>
+    <string name="game_macro_outcome_unknown">Результат игры: не проверен</string>
+    <string name="game_macro_outcome_success">Результат игры: пользователь отметил успех</string>
+    <string name="game_macro_outcome_failure">Результат игры: пользователь отметил неудачу</string>
+    <string name="game_macro_mark_success">Отметить успех</string>
+    <string name="game_macro_mark_failure">Отметить неудачу</string>
+    <string name="game_macro_copy_report">Копировать диагностический отчёт</string>
+    <string name="game_macro_preparation_timeout">Время подготовки истекло. Виртуальный экран закрыт; подготовьте воспроизведение снова.</string>
+    <string name="game_macro_report_save_error">Не удалось сохранить отчёт. Проверьте свободное место; текущий результат остаётся видимым.</string>
+    <string name="game_observation_metrics">Попытки %1$d · нет кадра %2$d · устарели %3$d · приняты %4$d · первый кадр %5$d мс</string>
+    <string name="game_observation_source">Экран %1$d · задача %2$d · кадров %3$d · возраст %4$d мс (-1 неизвестен) · ошибок %5$d</string>
+    <string name="game_observation_available">Получены свежие кадры игры.</string>
+    <string name="game_observation_waiting">Первого кадра ещё нет. Проверьте игру на виртуальном экране.</string>
+    <string name="game_observation_guarded">Ожидание кадра после запуска; старые кадры заблокированы.</string>
+    <string name="game_observation_target">Игра или виртуальный экран недоступны. Откройте игру в этой задаче.</string>
+    <string name="game_observation_decode">Ошибка декодирования или размеров. Проверьте ориентацию и виртуальный экран.</string>
+    <string name="game_observation_capture">Захват недоступен. Проверьте состояние экрана и счётчики; это не доказывает защиту содержимого.</string>
+</resources>

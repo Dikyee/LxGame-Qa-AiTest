@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_macro_prepare_replay">準備虛擬螢幕重播</string>
+    <string name="game_macro_ready">等待確認遊戲起點</string>
+    <string name="game_macro_review">動作已送出，請查看遊戲結果</string>
+    <string name="game_macro_confirm">確認起點並開始重播</string>
+    <string name="game_macro_close_screen">結束並關閉虛擬螢幕</string>
+    <string name="game_macro_prepare_help">可在預覽中單指點擊、按住或滑動來準備錄製起點，放開後送出，單次最長5秒。每輪重播前均需確認。離開頁面不會停止工作階段；準備和結果查看閒置5分鐘後關閉。</string>
+    <string name="game_macro_preview">遊戲虛擬螢幕預覽</string>
+    <string name="game_macro_preview_missing">暫時沒有預覽。明確確認虛擬螢幕起點已準備好後，仍可執行純重播；無法根據缺失的畫面判斷遊戲結果。</string>
+    <string name="game_macro_gesture_limit">請使用單指且每次不超過5秒，本次手勢未送出。</string>
+    <string name="game_macro_progress">第 %1$d/%2$d 輪 · %3$d/%4$d 秒 · 事件 %5$d/%6$d</string>
+    <string name="game_macro_starting_at">錄製起點：%1$s</string>
+    <string name="game_macro_layout_unknown">部分版面資訊缺失，請核對起點和控制位置後確認。</string>
+    <string name="game_macro_version_changed">遊戲版本已變更。請先在設定預覽中檢查控制和起點；版面變更時需要重新錄製。</string>
+    <string name="game_macro_layout_tag">控制配置標識</string>
+    <string name="game_macro_layout_tag_hint">選填，例如：預設控制v1</string>
+    <string name="game_macro_enable_first">請先啟用遊戲自動化，再開始錄製或重播。</string>
+    <string name="game_macro_duplicate">目前專案已有同名動作，請使用其他名稱。</string>
+    <string name="game_macro_repeat_error">重複次數為1到10次，累計錄製動作時間不得超過120秒。</string>
+    <string name="game_macro_import_error">匯入失敗，請檢查JSON、遊戲套件名稱、方向和動作名稱是否重複。</string>
+    <string name="game_macro_export_error">匯出失敗，請檢查儲存位置和檔案存取權限後重試。</string>
+    <string name="game_macro_reports">重播執行報告</string>
+    <string name="game_macro_report_metrics">事件 %1$d/%2$d · 最大延遲 %3$d 毫秒 · 觸控%4$s</string>
+    <string name="game_macro_released">已釋放</string>
+    <string name="game_macro_not_released">釋放未確認</string>
+    <string name="game_macro_outcome_unknown">遊戲結果：未驗證</string>
+    <string name="game_macro_outcome_success">遊戲結果：使用者標記成功</string>
+    <string name="game_macro_outcome_failure">遊戲結果：使用者標記失敗</string>
+    <string name="game_macro_mark_success">標記遊戲成功</string>
+    <string name="game_macro_mark_failure">標記遊戲失敗</string>
+    <string name="game_macro_copy_report">複製診斷報告</string>
+    <string name="game_macro_preparation_timeout">準備等待逾時，虛擬螢幕已關閉，請重新準備重播。</string>
+    <string name="game_macro_report_save_error">執行報告儲存失敗，請檢查可用儲存空間；目前結果仍可查看。</string>
+    <string name="game_observation_metrics">擷取嘗試 %1$d · 缺幀 %2$d · 過期 %3$d · 接受 %4$d · 首幀等待 %5$d 毫秒</string>
+    <string name="game_observation_source">螢幕 %1$d · 工作 %2$d · 產出幀 %3$d · 最近幀齡 %4$d 毫秒（-1表示未知）· 擷取錯誤 %5$d</string>
+    <string name="game_observation_available">已取得新鮮遊戲畫面。</string>
+    <string name="game_observation_waiting">尚未收到首幀，請檢查遊戲是否在虛擬螢幕執行。</string>
+    <string name="game_observation_guarded">正在等待啟動後的新幀，舊畫面仍受保護。</string>
+    <string name="game_observation_target">遊戲工作或虛擬螢幕無法使用，請在目前工作開啟遊戲後重試。</string>
+    <string name="game_observation_decode">畫面解碼或尺寸不符，請檢查遊戲方向和虛擬螢幕。</string>
+    <string name="game_observation_capture">擷取畫面無法使用，請檢查螢幕狀態和幀計數；僅憑此結果不能認定存在防截圖。</string>
+</resources>

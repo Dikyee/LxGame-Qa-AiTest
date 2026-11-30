@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ e8851b37725b -->
+<!-- translated-from: README.md @ 6410fba4c8de -->
 
 <p align="center"><img src="../media/lxgameqa-icon.png" alt="LxGameQA" width="96" /></p>
 
@@ -30,7 +30,7 @@ System One 使用 Bearer 與 `state`；圖像決策需介面支援結構化圖�
 
 在專案頁允許虛擬螢幕回放，填寫唯一名稱和起點。在主螢幕透過浮動控制項錄製人工觸控，停止並儲存。可改名、修改起點、刪除及匯入匯出 JSON；舊存檔及專案開關繼續有效。
 
-在助手虛擬螢幕恢復起點與配置，說「在虛擬螢幕回放該專案的『起點到終點』一次」。AI 查真實 ID 及 `virtualScreenReplay`，再呼叫 `phone_game_replay`。聊天回放使用目前任務的虛擬螢幕，必要時安全開啟遊戲；可先以 `phone_launch_app` 準備起點。設定回放建立原尺寸的專用虛擬螢幕，完成後釋放。無需截圖或 Jev，可由通知或設定停止。主螢幕準備後先按 Home 留在背景；不搶占使用者或其他任務的遊戲。手動停止後需在設定重新啟用，`phone_game_stop` 共用停止通道。
+在助手虛擬螢幕恢復起點與配置，說「在虛擬螢幕回放該專案的『起點到終點』一次」。AI 查真實 ID 及 `virtualScreenReplay`，再呼叫 `phone_game_replay`。聊天回放使用目前任務的虛擬螢幕，必要時安全開啟遊戲；可先以 `phone_launch_app` 準備起點。設定回放使用錄製尺寸與已記錄密度建立專用虛擬螢幕，提供可單指操作的準備預覽，每輪確認起點後開始。離開頁面不會停止服務，完成後保留螢幕查看結果，按結束釋放；準備與結果查看等待最多五分鐘。新增版面校驗、實際事件進度和本機報告，使用者標記的遊戲結果與輸入送出分開記錄。無需截圖或 Jev，可由通知或設定停止。主螢幕準備後先按 Home 留在背景；不搶占使用者或其他任務的遊戲。手動停止後需在設定重新啟用，`phone_game_stop` 共用停止通道。
 
 最多三指、單條 120 秒／6000 事件；最多十次重複及累計 120 秒。helper 需能讀取唯一直接連接的 Type-B 裝置。`replay_complete` 僅表示输入投遞，`gameplayVerified=false`。見[錄製指南](../LXGAMEQA_RECORDING.md)。
 
@@ -39,7 +39,7 @@ System One 使用 Bearer 與 `state`；圖像決策需介面支援結構化圖�
 使用 JDK 17、Android SDK Platform 36、Gradle Wrapper 8.11.1，配置 SDK 路徑後執行：
 
 ```powershell
-.\gradlew.bat :app:assemblePerf --max-workers=1 '-Pkotlin.daemon.jvmargs=-Xmx4g'
+.\gradlew.bat :app:assemblePerf -PsingleApk --max-workers=1 '-Pkotlin.daemon.jvmargs=-Xmx4g'
 ```
 
 Linux/macOS 使用 `./gradlew :app:assemblePerf`。perf 不可除錯，使用本機 debug/test 證書，非上游正式簽章。新機器的證書可能不同，不能假定能保留資料覆蓋安裝。產物在 app/build/outputs/apk/perf/；見[建置指南](../LXGAMEQA_BUILD.md)。
@@ -48,7 +48,7 @@ Linux/macOS 使用 `./gradlew :app:assemblePerf`。perf 不可除錯，使用本
 
 0.1.52 APK 源提交為 `6e92a5b512f00123ec1a7207c67ae1714a3f08b3`。選定的 165 項 core、42 項 Android JVM 測試及資源、簽章、對齊和完整性檢查通過，非全倉庫測試。未執行真機、模擬器或遊戲驗證，由使用者驗收。
 
-虛擬螢幕 `frame_unavailable` 仍未修復；Jev 依賴該觀察通道，虛擬螢幕存檔回放不要求取得畫面。需相同遊戲、Android 使用者和精確邏輯尺寸；原錄製與虛擬螢幕自然旋轉可不同，回放期間旋轉或目標變化會停止。隨機障礙與起點會影響結果。觀察圖片發送至自己的 Jev；存檔不含金鑰、影片或截圖，卸載前先匯出。
+Jev realtime/probe 與 adaptive 首幀在五秒內有限重試並提供擷取診斷，實際裝置仍可能回傳 `frame_unavailable`；Jev 依賴該觀察通道，虛擬螢幕存檔回放不要求取得畫面。需相同遊戲、Android 使用者和精確邏輯尺寸；原錄製與虛擬螢幕自然旋轉可不同，回放期間旋轉或目標變化會停止。隨機障礙與起點會影響結果。觀察圖片發送至自己的 Jev；存檔不含金鑰、影片或截圖，卸載前先匯出。
 
 ## 文件導航
 
@@ -62,4 +62,4 @@ Linux/macOS 使用 `./gradlew :app:assemblePerf`。perf 不可除錯，使用本
 
 ## 授權與致謝
 
-基於 wangzan101 的 Mika 提交 `55f9d837e23c8aa8f0daf6d08228d0c7eb08db8d`（0.1.49／50），非上游官方版本；圖稿由定製方提供。[Apache-2.0](../../LICENSE)、[NOTICE](../../NOTICE)及[第三方授權](../../licenses/THIRD_PARTY_NOTICES.md)保留。為相容性保留 `com.wangzan101.mika` 及包、類別、工具、儲存路徑和協議鍵。現版本為 0.1.53／54。
+基於 wangzan101 的 Mika 提交 `55f9d837e23c8aa8f0daf6d08228d0c7eb08db8d`（0.1.49／50），非上游官方版本；圖稿由定製方提供。[Apache-2.0](../../LICENSE)、[NOTICE](../../NOTICE)及[第三方授權](../../licenses/THIRD_PARTY_NOTICES.md)保留。為相容性保留 `com.wangzan101.mika` 及包、類別、工具、儲存路徑和協議鍵。現版本為 0.1.54／55。

@@ -48,8 +48,10 @@ class SystemOneDecisionModelTest {
 
     private fun model(path: String = "/v1/systemone", model: String = "jev-1.14.0", http: OkHttpClient = OkHttpClient()): SystemOneDecisionModel {
         clients += http
-        return SystemOneDecisionModel(server.url(path).toString(), key, model, http)
+        return SystemOneDecisionModel(localUrl(path), key, model, http)
     }
+
+    private fun localUrl(path: String) = server.url(path).newBuilder().host("127.0.0.1").build().toString()
 
     private fun response(extra: String = "", applicability: String = "") = """{
         "model":"jev-1.14.0",
@@ -172,7 +174,7 @@ class SystemOneDecisionModelTest {
 
     @Test fun preservesTheConfiguredHttpProxy() = runBlocking {
         enqueue(response())
-        val http = OkHttpClient.Builder().proxy(Proxy(Proxy.Type.HTTP, InetSocketAddress(server.hostName, server.port)))
+        val http = OkHttpClient.Builder().proxy(Proxy(Proxy.Type.HTTP, InetSocketAddress("127.0.0.1", server.port)))
             .build().also(clients::add)
         val endpoint = "http://127.0.0.2:8123/v1/systemone"
         val decision = SystemOneDecisionModel(endpoint, key, "jev-1.14.0", http)
@@ -224,7 +226,7 @@ class SystemOneDecisionModelTest {
     @Test fun usageCallbackReceivesReportedTokensAndCannotBreakTheDecision() = runBlocking {
         val received = mutableListOf<Pair<Usage?, Int>>()
         val http = OkHttpClient().also(clients::add)
-        val decision = SystemOneDecisionModel(server.url("/v1/systemone").toString(), key, "jev-1.14.0", http) { usage, attempts ->
+        val decision = SystemOneDecisionModel(localUrl("/v1/systemone"), key, "jev-1.14.0", http) { usage, attempts ->
             received += usage to attempts
             throw IllegalStateException("Usage store unavailable")
         }
@@ -236,7 +238,7 @@ class SystemOneDecisionModelTest {
     @Test fun invalidConfigurationDoesNotEchoKeysOrSendARequest() = runBlocking {
         val invalid = listOf(key + "\nX-Header: private-request-body", "")
         invalid.forEach { value ->
-            val error = failure { SystemOneDecisionModel(server.url("/").toString(), value, "jev-1.14.0") }
+            val error = failure { SystemOneDecisionModel(localUrl("/"), value, "jev-1.14.0") }
             assertTrue(error is DecisionError.InvalidRequest)
             noSecrets(error)
             assertNull(error.cause)

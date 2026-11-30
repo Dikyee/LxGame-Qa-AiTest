@@ -52,6 +52,8 @@ class AgentDisplay(
     private var pending = false
     /** 虚拟屏生产者的单调时钟纳秒时间戳，与整帧和缩略帧一起在 frameLock 下发布。 */
     private var frameTimestampNanos = 0L
+    private var producerFrames = 0L
+    private var captureErrors = 0L
     @Volatile private var released = false
 
     private val paint = Paint(Paint.FILTER_BITMAP_FLAG)
@@ -93,6 +95,7 @@ class AgentDisplay(
         } catch (t: Throwable) {
             // 没拿到新帧时沿用现有null/新鲜度保护;留下取帧失败证据,不把旧帧当新帧。
             Log.w(TAG, "acquireLatestImage failed: ${t.javaClass.simpleName}", t)
+            synchronized(frameLock) { captureErrors++ }
             null
         } ?: return
         try {
@@ -110,9 +113,13 @@ class AgentDisplay(
                 hasFrame = true
                 // 限速或线程调度会延后消费，不能把复制位图的时刻记成帧时刻。
                 frameTimestampNanos = image.timestamp
+                producerFrames++
                 frameGeometry = capturedGeometry
                 _frames.value = uprightDisplayFrame(bmp, capturedGeometry, capturedGeometry.previewWidth(PREVIEW_SHORT_SIDE), paint)
             }
+        } catch (t: Exception) {
+            synchronized(frameLock) { captureErrors++; hasFrame = false; _frames.value = null }
+            Log.w(TAG, "Frame processing failed: ${t.javaClass.simpleName}")
         } finally {
             image.close()
         }
@@ -130,7 +137,11 @@ class AgentDisplay(
 
     /** 最新已发布帧的单调时钟纳秒时间戳。 */
     fun lastFrameAt(): Long? = synchronized(frameLock) {
-        frameTimestampNanos.takeIf { !released && it > 0 }
+        frameTimestampNanos.takeIf { !released && hasFrame && it > 0 }
+    }
+    data class CaptureStats(val frames: Long, val errors: Long, val timestampNanos: Long?, val released: Boolean)
+    fun captureStats() = synchronized(frameLock) {
+        CaptureStats(producerFrames, captureErrors, frameTimestampNanos.takeIf { it > 0 }, released)
     }
 
     /** OCR 使用原始尺寸的画面副本，避免 PNG 编码和解码；调用方负责 recycle。 */

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_macro_remaining">وقت العمليات المتبقي المقدر: %1$d مللي ثانية</string>
+    <string name="game_macro_timing_error">تجاوز توقيت الإدخال الحد. خفف الحمل المتزامن وأعد المحاولة من البداية.</string>
+    <string name="game_macro_input_error">فشل الإدخال. تحقق من مساعد الهاتف والصلاحيات.</string>
+    <string name="game_macro_profile_error">المشروع غير متاح. فعّل الأتمتة واختر مشروعًا موجودًا.</string>
+    <string name="game_macro_recording_error">التسجيل غير متاح. اختر إجراءً محفوظًا.</string>
+    <string name="game_macro_layout_label">تخطيط التحكم المسجل: %1$s</string>
+    <string name="game_macro_confirm_layout">تم فحص التحكم: تحديث معلومات التخطيط</string>
+</resources>

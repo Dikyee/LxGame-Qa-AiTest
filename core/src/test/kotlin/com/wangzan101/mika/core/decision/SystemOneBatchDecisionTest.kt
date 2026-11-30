@@ -24,7 +24,8 @@ class SystemOneBatchDecisionTest {
             putJsonObject("usage") { put("input_tokens", 100); put("output_tokens", 20) }
         }
     private fun client(server: MockWebServer, http: OkHttpClient = OkHttpClient()) =
-        SystemOneDecisionModel(server.url("/openrouter/api/alpha/decisions").toString(), "synthetic-batch-key", "typesafe/jev-1.13", http)
+        SystemOneDecisionModel(server.url("/openrouter/api/alpha/decisions").newBuilder().host("127.0.0.1").build().toString(),
+            "synthetic-batch-key", "typesafe/jev-1.13", http)
 
     @Test fun allControlJudgmentsUseOneBearerRequestAndNativeState() = runBlocking {
         MockWebServer().use { server ->

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_macro_remaining">Estimated action time left: %1$d ms</string>
+    <string name="game_macro_timing_error">Playback stopped because input timing exceeded its limit. Reduce concurrent load and retry from the starting point.</string>
+    <string name="game_macro_input_error">Input failed. Check the phone helper and permissions before retrying.</string>
+    <string name="game_macro_profile_error">The game project is unavailable. Enable game automation and select an existing project.</string>
+    <string name="game_macro_recording_error">This saved recording is unavailable. Select an existing recording.</string>
+    <string name="game_macro_layout_label">Recorded control layout: %1$s</string>
+    <string name="game_macro_confirm_layout">Controls match: update layout checks</string>
+</resources>

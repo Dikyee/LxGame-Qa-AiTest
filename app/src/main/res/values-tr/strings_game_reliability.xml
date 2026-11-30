@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_macro_prepare_replay">Sanal ekran oynatımını hazırla</string>
+    <string name="game_macro_ready">Başlangıç noktası onayı bekleniyor</string>
+    <string name="game_macro_review">Eylemler iletildi; oyun sonucunu inceleyin</string>
+    <string name="game_macro_confirm">Başlangıcı onayla ve oynat</string>
+    <string name="game_macro_close_screen">Bitir ve sanal ekranı kapat</string>
+    <string name="game_macro_prepare_help">Önizlemede tek parmakla dokunarak, basılı tutarak veya kaydırarak başlangıcı hazırlayın. Bırakınca gönderilir, en fazla beş saniyedir. Her tekrarı onaylayın. Sayfadan çıkmak oturumu durdurmaz; hazırlık ve inceleme beş dakika bekledikten sonra kapanır.</string>
+    <string name="game_macro_preview">Oyun sanal ekran önizlemesi</string>
+    <string name="game_macro_preview_missing">Önizleme yok. Sanal ekran başlangıcını açıkça onayladıktan sonra oynatabilirsiniz. Görüntü olmadan sonuç belirlenemez.</string>
+    <string name="game_macro_gesture_limit">Tek parmakla en fazla beş saniye kullanın. Bu hareket gönderilmedi.</string>
+    <string name="game_macro_progress">Tur %1$d/%2$d · %3$d/%4$d sn · olay %5$d/%6$d</string>
+    <string name="game_macro_starting_at">Kaydedilen başlangıç: %1$s</string>
+    <string name="game_macro_layout_unknown">Bazı düzen bilgileri yok. Başlangıcı ve kontrol konumlarını doğrulayın.</string>
+    <string name="game_macro_version_changed">Oyun sürümü değişti. Ayarlar önizlemesinde kontrolleri ve başlangıcı kontrol edin; düzen değiştiyse yeniden kaydedin.</string>
+    <string name="game_macro_layout_tag">Kontrol düzeni etiketi</string>
+    <string name="game_macro_layout_tag_hint">İsteğe bağlı, örnek: varsayılan kontroller v1</string>
+    <string name="game_macro_enable_first">Kayıt veya oynatım öncesi oyun otomasyonunu etkinleştirin.</string>
+    <string name="game_macro_duplicate">Bu projede aynı adlı eylem var. Başka ad seçin.</string>
+    <string name="game_macro_repeat_error">1–10 tekrar kullanın; toplam eylem süresi en fazla 120 saniyedir.</string>
+    <string name="game_macro_import_error">İçe aktarma başarısız. JSON, oyun paketi, yön ve yinelenen adları kontrol edin.</string>
+    <string name="game_macro_export_error">Dışa aktarma başarısız. Hedefi ve dosya erişimini kontrol edin.</string>
+    <string name="game_macro_reports">Oynatım raporları</string>
+    <string name="game_macro_report_metrics">Olay %1$d/%2$d · en fazla gecikme %3$d ms · dokunuşlar %4$s</string>
+    <string name="game_macro_released">bırakıldı</string>
+    <string name="game_macro_not_released">bırakma doğrulanmadı</string>
+    <string name="game_macro_outcome_unknown">Oyun sonucu: doğrulanmadı</string>
+    <string name="game_macro_outcome_success">Oyun sonucu: kullanıcı başarı işaretledi</string>
+    <string name="game_macro_outcome_failure">Oyun sonucu: kullanıcı başarısızlık işaretledi</string>
+    <string name="game_macro_mark_success">Başarı işaretle</string>
+    <string name="game_macro_mark_failure">Başarısızlık işaretle</string>
+    <string name="game_macro_copy_report">Tanılama raporunu kopyala</string>
+    <string name="game_macro_preparation_timeout">Hazırlık süresi doldu. Sanal ekran kapatıldı; oynatımı yeniden hazırlayın.</string>
+    <string name="game_macro_report_save_error">Rapor kaydedilemedi. Depolamayı kontrol edin; mevcut sonuç görünür.</string>
+    <string name="game_observation_metrics">Deneme %1$d · eksik %2$d · eski %3$d · kabul %4$d · ilk kare bekleme %5$d ms</string>
+    <string name="game_observation_source">Ekran %1$d · görev %2$d · kare %3$d · yaş %4$d ms (-1 bilinmiyor) · hata %5$d</string>
+    <string name="game_observation_available">Yeni oyun kareleri kullanılabilir.</string>
+    <string name="game_observation_waiting">İlk kare yok. Oyunun sanal ekranda çalıştığını kontrol edin.</string>
+    <string name="game_observation_guarded">Başlatma sonrası kare bekleniyor; eski kareler engelleniyor.</string>
+    <string name="game_observation_target">Oyun görevi veya sanal ekran yok. Oyunu bu görevde açın.</string>
+    <string name="game_observation_decode">Kare çözme veya boyut hatası. Oyun yönünü ve sanal ekranı kontrol edin.</string>
+    <string name="game_observation_capture">Yakalama yok. Ekran durumunu ve sayaçları kontrol edin; bu tek başına korumalı içerik demek değildir.</string>
+</resources>

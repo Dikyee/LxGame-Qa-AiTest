@@ -12,6 +12,28 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class GamePlaybackMonitorTest {
+    @Test fun leavingASettingsWaiterKeepsTheIndependentServiceCompletionAlive() = runTest {
+        val completion = CompletableDeferred<GameInputResult>()
+        val waiter = launch { awaitOwnedGameReplay(completion, null) }
+        delay(10); waiter.cancelAndJoin()
+        assertTrue(waiter.isCancelled); assertFalse(completion.isCancelled)
+        completion.complete(GameInputResult("replay_complete", 2))
+        assertEquals("replay_complete", completion.await().status)
+    }
+    @Test fun cancellingTheChatOwnerRequestsStopButCompletedOrRejectedCallsDoNot() = runTest {
+        var stopped = 0
+        val completion = CompletableDeferred<GameInputResult>()
+        val waiter = launch { awaitOwnedGameReplay(completion) { delay(10); stopped++ } }
+        delay(10); waiter.cancelAndJoin(); assertEquals(1, stopped)
+        assertEquals("busy", awaitOwnedGameReplay(CompletableDeferred(GameInputResult("busy"))) { stopped++ }.status)
+        assertEquals(1, stopped)
+    }
+    @Test fun progressIsObservedWithoutChangingTargetChecksOrActualWorkerResult() = runTest {
+        val returned = CompletableDeferred<GameInputResult>(); var progress = 0
+        launch { delay(800); returned.complete(GameInputResult("injected", 4)) }
+        val result = awaitGamePlayback(returned, { true }, { fail("Already completed") }, { progress++ })
+        assertEquals(4, result.eventsSent); assertTrue(progress >= 7)
+    }
     @Test fun unavailableFramesDoNotBlockAValidVirtualTarget() = runTest {
         val returned = CompletableDeferred<GameInputResult>()
         var checks = 0; var cancels = 0

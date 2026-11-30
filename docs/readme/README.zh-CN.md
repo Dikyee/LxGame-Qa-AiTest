@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ e8851b37725b -->
+<!-- translated-from: README.md @ 6410fba4c8de -->
 
 <p align="center"><img src="../media/lxgameqa-icon.png" alt="LxGameQA" width="96" /></p>
 
@@ -59,7 +59,7 @@ System One 自定义接口使用 Bearer 鉴权与 `state` 字段。文字探测�
 3. 存档重启后可读，支持改名、修改起点、删除、导入导出 JSON；旧存档和项目开关继续有效。
 4. 在助手虚拟屏准备相同起点和布局，在聊天中说：「在虚拟屏回放『小鸡冒险』项目中的『起点到终点』一次。」
 
-助手先用 `phone_game_profiles` 获取真实 ID，检查 `virtualScreenReplay`，再调用 `phone_game_replay`。聊天回放复用当前任务虚拟屏，必要时通过原任务安全启动游戏；可先用 `phone_launch_app` 在同一屏准备起点。设置回放创建原录制尺寸的专用虚拟屏，完成后释放。不依赖截图或 Jev；可从通知或游戏自动化设置停止。若在主屏准备起点，先按 Home 将游戏留在后台；不会抢走用户前台游戏或其他任务的游戏。`phone_game_stop` 共用停止通道，手动停止后需在设置重新启用。
+助手先用 `phone_game_profiles` 获取真实 ID，检查 `virtualScreenReplay`，再调用 `phone_game_replay`。聊天回放复用当前任务虚拟屏，必要时通过原任务安全启动游戏；可先用 `phone_launch_app` 在同一屏准备起点。设置回放使用录制尺寸与已记录的密度创建专用虚拟屏，显示可单指操作的准备预览，每轮均确认起点后开始。离开页面不会停止服务，完成后保留虚拟屏查看结果，点击结束释放；准备和结果查看等待最多五分钟。新增布局信息校验、实际事件进度和本地报告，用户标记的游戏结果与输入投递分别记录。不依赖截图或 Jev；可从通知或游戏自动化设置停止。若在主屏准备起点，先按 Home 将游戏留在后台；不会抢走用户前台游戏或其他任务的游戏。`phone_game_stop` 共用停止通道，手动停止后需在设置重新启用。
 
 单条录制最多三个触点、120 秒、6000 个事件；一次回放最多十次重复，累计动作时间最多 120 秒。helper 必须能读取唯一的直接触摸 Type-B 设备；权限不足或不支持时明确报错。
 
@@ -71,12 +71,12 @@ System One 自定义接口使用 Bearer 鉴权与 `state` 字段。文字探测�
 
 ```powershell
 # Windows PowerShell，在仓库根目录执行
-.\gradlew.bat :app:assemblePerf --max-workers=1 '-Pkotlin.daemon.jvmargs=-Xmx4g'
+.\gradlew.bat :app:assemblePerf -PsingleApk --max-workers=1 '-Pkotlin.daemon.jvmargs=-Xmx4g'
 ```
 
 ```bash
 # Linux / macOS，在仓库根目录执行
-./gradlew :app:assemblePerf --max-workers=1
+./gradlew :app:assemblePerf -PsingleApk --max-workers=1
 ```
 
 `perf` 不可调试，使用构建机器的 Android debug/test 证书，与上游正式签名不同。产物在 app/build/outputs/apk/perf/。新机器的测试证书也会不同，不能假定可保留数据覆盖安装。完整命令见[构建说明](../LXGAMEQA_BUILD.md)。
@@ -86,7 +86,7 @@ System One 自定义接口使用 Bearer 鉴权与 `state` 字段。文字探测�
 已交付 0.1.52 APK 对应提交 `6e92a5b512f00123ec1a7207c67ae1714a3f08b3`，通过 165 项 core JVM 测试、42 项 Android JVM 测试、资源检查、签名、对齐和完整性校验。这是选定套件，不代表所有仓库测试，见[交付记录](../LXGAMEQA_RELEASE_0.1.52.md)。
 
 - 未做真机、模拟器或实际游戏测试，设备验收由用户完成。
-- 虚拟屏首帧 `frame_unavailable` 仍未修复；Jev 依赖观察通道，虚拟屏存档回放不要求取到画面。
+- Jev realtime/probe 与 adaptive 首帧在五秒内有限重试并提供取帧诊断，真实设备仍可能返回 `frame_unavailable`；Jev 依赖观察通道，虚拟屏存档回放不要求取到画面。
 - 回放要求游戏、当前 Android 用户和精确逻辑尺寸一致；虚拟屏自然旋转可与物理录制不同，但回放期间旋转、目标或布局变化会停止。
 - 随机障碍、时序、起点差异会影响结果，没有通用游戏求解器或本地物理预测器。
 - 观察图像发送到你配置的 Jev 接口。私有录制保存触摸与项目数据，不含 API Key、视频或截图；卸载前需保留时先导出。
@@ -136,4 +136,4 @@ System One 自定义接口使用 Bearer 鉴权与 `state` 字段。文字探测�
 
 [Apache-2.0](../../LICENSE) · [原始 NOTICE](../../NOTICE) · [第三方许可](../../licenses/THIRD_PARTY_NOTICES.md)
 
-保留原作者版权、第三方署名及用于兼容的 `com.wangzan101.mika`、类名、包名、工具名、路径和协议键。当前版本：**0.1.53 / versionCode 54**。
+保留原作者版权、第三方署名及用于兼容的 `com.wangzan101.mika`、类名、包名、工具名、路径和协议键。当前版本：**0.1.54 / versionCode 55**。

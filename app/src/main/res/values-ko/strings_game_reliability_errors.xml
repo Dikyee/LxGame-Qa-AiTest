@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_macro_remaining">예상 남은 동작 시간: %1$d ms</string>
+    <string name="game_macro_timing_error">입력 지연이 제한을 초과하여 중지했습니다. 동시 작업을 줄이고 시작 지점에서 다시 시도하세요.</string>
+    <string name="game_macro_input_error">입력 실패. 휴대전화 도우미와 권한을 확인하세요.</string>
+    <string name="game_macro_profile_error">게임 프로젝트가 없습니다. 자동화를 켜고 기존 프로젝트를 선택하세요.</string>
+    <string name="game_macro_recording_error">저장된 기록이 없습니다. 기존 동작을 선택하세요.</string>
+    <string name="game_macro_layout_label">기록된 조작 배치: %1$s</string>
+    <string name="game_macro_confirm_layout">조작 위치 확인 후 배치 정보 갱신</string>
+</resources>

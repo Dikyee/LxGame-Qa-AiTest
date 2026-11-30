@@ -20,6 +20,8 @@ class GameRealtimeAutomationTest {
         var sameImage = false
         var portrait = false
         var noFrame = false
+        var firstFrameAt = 0L
+        var dropAfterCaptures: Int? = null
         var extraTime = 0L
         var captures = 0
         var opens = 0
@@ -35,7 +37,7 @@ class GameRealtimeAutomationTest {
         override suspend fun valid(profile: GameProfile) = valid
         override suspend fun observe(profile: GameProfile): GameObservation? {
             captures++
-            return if (noFrame) null else GameObservation(if (portrait) 1080 else 1920, if (portrait) 1920 else 1080,
+            return if (noFrame || now() < firstFrameAt || dropAfterCaptures?.let { captures > it } == true) null else GameObservation(if (portrait) 1080 else 1920, if (portrait) 1920 else 1080,
                 if (oldFrame) now() - 500 else if (frozen) 1000 else now(), byteArrayOf((if (sameImage) 1 else captures).toByte()))
         }
         override suspend fun inject(profile: GameProfile, timeline: GameTimeline): GameInputResult = error("Realtime used legacy timeline")
@@ -199,6 +201,26 @@ class GameRealtimeAutomationTest {
         assertEquals("jev_unavailable", run(e, null).status)
         e.profile = e.profile!!.copy(realtime = false)
         assertEquals("realtime_disabled", run(e).status); assertEquals(0, e.captures)
+    }
+    @Test fun slowFirstFrameIsRetriedBeforeAnyInputOrDecisionRequest() = runTest {
+        val e = Environment(this).apply { firstFrameAt = 3000 }
+        val r = run(e, model { _, q -> assertTrue(e.now() >= 3000); answers(q) }, request.copy(mode = "probe", steps = 1))
+        assertEquals("probe_complete", r.status); assertEquals(0, e.opens)
+        assertTrue(r.observation!!.missing >= 15); assertTrue(r.observation.firstFrameWaitMs >= 2000)
+        assertEquals(1, r.decisions!!.samples)
+    }
+    @Test fun permanentlyMissingFramesHaveABoundedDiagnosticAndNeverCallJev() = runTest {
+        val e = Environment(this).apply { noFrame = true }
+        val r = run(e, model { _, _ -> error("Missing frames reached Jev") })
+        assertEquals("frame_unavailable", r.status); assertEquals(0, e.opens); assertEquals(0, r.decisions!!.samples)
+        assertTrue(r.observation!!.missing > 1); assertTrue(r.elapsedMs in 4900..5100)
+        assertEquals("first_frame", r.observation.stage)
+    }
+    @Test fun captureDropDuringMovementDoesNotExtendTheHelperLease() = runTest {
+        val e = Environment(this).apply { profile = profile!!.copy(controlLeaseMs = 300); dropAfterCaptures = 1 }
+        val r = run(e)
+        assertEquals("control_expired", r.status); assertEquals(1, e.commands.size); assertEquals(1, e.closes)
+        assertTrue(r.control!!.released); assertTrue(r.observation!!.missing > 0)
     }
 
     @Test fun parentCancellationWaitsForControlCleanup() = runTest {

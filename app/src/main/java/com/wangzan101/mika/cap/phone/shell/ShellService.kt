@@ -226,6 +226,30 @@ class ShellService(
         return gameInput.execute(displayId, taskId, packageName, width, height, rotation, timeline, owner, recording = true)
     }
     override fun cancelGameRecordingPlayback(owner: IBinder) = gameInput.cancel(owner)
+    override fun gameRecordingPlaybackState(owner: IBinder): Bundle = gameInput.playbackState(owner)
+    override fun gameReplayLayout(displayId: Int, taskId: Int, packageName: String): Bundle = Bundle().apply {
+        putString("status", "target_changed")
+        if ((displayId != Display.DEFAULT_DISPLAY && !ownDisplay(displayId)) || topTaskId(displayId) != taskId ||
+            packageOfTask(taskId) != packageName || userOfTask(taskId) != myUser) return@apply
+        val display = displayManager.getDisplay(displayId) ?: return@apply
+        val metrics = android.util.DisplayMetrics()
+        @Suppress("DEPRECATION") display.getRealMetrics(metrics)
+        putString("status", "ok"); putInt("densityDpi", metrics.densityDpi)
+        // TaskInfo configuration exposes app bounds when the OS permits it. Never substitute full-screen bounds.
+        runCatching {
+            val configuration = TASK_INFO.getField("configuration").get(task(taskId))
+            val window = configuration.javaClass.getField("windowConfiguration").get(configuration)
+            val bounds = window.javaClass.getMethod("getAppBounds").invoke(window) as? android.graphics.Rect
+            if (bounds != null && !bounds.isEmpty && bounds.left >= 0 && bounds.top >= 0 &&
+                bounds.right <= metrics.widthPixels && bounds.bottom <= metrics.heightPixels)
+                putIntArray("appBounds", intArrayOf(bounds.left, bounds.top, bounds.right, bounds.bottom))
+        }
+        runCatching {
+            @Suppress("DEPRECATION") val info = context.packageManager.getPackageInfo(packageName, 0)
+            putLong("gameVersionCode", info.longVersionCode)
+        }
+        if (topTaskId(displayId) != taskId || packageOfTask(taskId) != packageName) { clear(); putString("status", "target_changed") }
+    }
 
     override fun releaseDisplay(displayId: Int) {
         gameInput.cancelDisplay(displayId)

@@ -12,6 +12,15 @@ import kotlinx.serialization.json.*
 import java.util.Base64
 
 data class GameObservation(val width: Int, val height: Int, val capturedAtMs: Long, val png: ByteArray)
+
+@Serializable data class GameObservationDiagnostics(
+    val stage: String = "first_frame", val reason: String = "waiting",
+    val attempts: Int = 0, val missing: Int = 0, val stale: Int = 0,
+    val framesAccepted: Int = 0, val firstFrameWaitMs: Long = 0,
+    val displayId: Int = -1, val taskId: Int = -1, val displayState: Int? = null,
+    val producerFrames: Long = 0, val lastFrameAgeMs: Long? = null,
+    val guardPending: Boolean = false, val captureErrors: Long = 0,
+)
 data class GameRequest(
     val profileId: String, val mode: String = "skill", val skill: String? = null,
     val direction: GameDirection? = null, val durationMs: Int = 1200,
@@ -34,7 +43,8 @@ data class GameRequest(
                                        val maxLateMs: Long, val released: Boolean, val probability: Double? = null)
 @Serializable data class GameRunResult(val status: String, val profileId: String,
                                      val steps: List<GameStepResult> = emptyList(), val elapsedMs: Long = 0,
-                                     val decisions: GameDecisionMetrics? = null, val control: GameInputResult? = null) {
+                                     val decisions: GameDecisionMetrics? = null, val control: GameInputResult? = null,
+                                     val observation: GameObservationDiagnostics? = null) {
     fun json(): JsonObject = JsonObject((Json.encodeToJsonElement(serializer(), this) as JsonObject) + mapOf(
         "ok" to JsonPrimitive(status in setOf("sequence_injected", "step_limit", "goal_appears_done", "probe_complete")),
         "gameplayVerified" to JsonPrimitive(false),
@@ -45,6 +55,7 @@ data class GameRequest(
 interface GameEnvironment {
     fun currentProfile(id: String): GameProfile?
     suspend fun observe(profile: GameProfile): GameObservation?
+    fun observationDiagnostics(): GameObservationDiagnostics? = null
     suspend fun valid(profile: GameProfile): Boolean
     suspend fun inject(profile: GameProfile, timeline: GameTimeline): GameInputResult
     suspend fun openControl(profile: GameProfile, spec: GameControlSpec): GameControlChannel? = null
@@ -73,7 +84,9 @@ class GameAutomation(
         if (!mutex.tryLock()) return GameRunResult("busy", request.profileId)
         val started = clock()
         val results = mutableListOf<GameStepResult>()
-        fun result(status: String) = GameRunResult(status, request.profileId, results.toList(), clock() - started)
+        var observationInfo: GameObservationDiagnostics? = null
+        var previousCapturedAt: Long? = null
+        fun result(status: String) = GameRunResult(status, request.profileId, results.toList(), clock() - started, observation = observationInfo)
         try {
             if (request.mode in setOf("realtime", "probe"))
                 return GameRealtimeAutomation(environment, { model() as? DecisionBatchModel }, clock).run(request)
@@ -88,7 +101,12 @@ class GameAutomation(
                 repeat(if (adaptive) request.steps else request.repeats) { index ->
                     currentCoroutineContext().ensureActive()
                     if (!environment.valid(profile) || environment.currentProfile(profile.id) != profile) return@withTimeoutOrNull result("target_changed")
-                    val observation = environment.observe(profile) ?: return@withTimeoutOrNull result("frame_unavailable")
+                    val observation = if (adaptive) {
+                        val observed = awaitGameObservation(environment, profile, clock, previousCapturedAt)
+                        observationInfo = observed.diagnostics
+                        observed.frame ?: return@withTimeoutOrNull result(observed.status)
+                    } else environment.observe(profile) ?: return@withTimeoutOrNull result("frame_unavailable")
+                    previousCapturedAt = observation.capturedAtMs
                     if ((observation.width > observation.height) != profile.landscape) return@withTimeoutOrNull result("orientation_mismatch")
                     if (clock() - observation.capturedAtMs !in 0..350) return@withTimeoutOrNull result("stale_frame")
                     val signature = observation.png.contentHashCode()

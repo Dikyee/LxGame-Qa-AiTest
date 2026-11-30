@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ e8851b37725b -->
+<!-- translated-from: README.md @ 6410fba4c8de -->
 
 <p align="center"><img src="../media/lxgameqa-icon.png" alt="LxGameQA" width="96" /></p>
 
@@ -30,7 +30,7 @@ System One Bearer ve `state` kullanır. Görüntülü kararlar yapılandırılm�
 
 Projede sanal ekran oynatmasına izin verin, benzersiz ad ve başlangıç açıklaması girin. Ana ekranda yüzen denetimlerle elle dokunmaları kaydedip saklayın. Düzenleme, silme ve JSON içe/dışa aktarma desteklenir; eski kayıt ve izinler geçerlidir.
 
-Asistanın sanal ekranında aynı başlangıç ve düzeni hazırlayıp adıyla oynatma isteyin. AI gerçek kimlikleri ve `virtualScreenReplay` değerini kontrol edip `phone_game_replay` çağırır. Sohbet kendi görevinin sanal ekranını kullanır, gerekirse oyunu güvenle açar; aynı görevde `phone_launch_app` ile başlangıcı hazırlayabilirsiniz. Ayarlar kayıt boyutunda özel sanal ekran oluşturur ve bitince bırakır. Görüntü veya Jev gerekmez; bildirimden ya da ayarlardan durdurun. Ana ekranda hazırladıysanız Home ile oyunu arka plana alın. Kullanıcı veya başka görevlerin oyunu zorla taşınmaz. Elle durdurmadan sonra ayarlarda yeniden etkinleştirin; `phone_game_stop` ortak durdurma yoludur.
+Asistanın sanal ekranında aynı başlangıç ve düzeni hazırlayıp adıyla oynatma isteyin. AI gerçek kimlikleri ve `virtualScreenReplay` değerini kontrol edip `phone_game_replay` çağırır. Sohbet kendi görevinin sanal ekranını kullanır, gerekirse oyunu güvenle açar; aynı görevde `phone_launch_app` ile başlangıcı hazırlayabilirsiniz. Ayarlar kaydedilen boyut ve yoğunlukla özel ekran oluşturur. Tek parmakla hazırlık önizlemesi ve her tekrar için başlangıç onayı sunar. Sayfadan çıkınca hizmet sürer; bitince sonucu inceleyip ekranı kapatabilirsiniz. Hazırlık ve inceleme beş dakika bekler. Düzen kontrolü, gerçek olay ilerlemesi ve yerel raporlar eklendi; kullanıcının oyun sonucu işareti giriş iletiminden ayrıdır. Görüntü veya Jev gerekmez; bildirimden ya da ayarlardan durdurun. Ana ekranda hazırladıysanız Home ile oyunu arka plana alın. Kullanıcı veya başka görevlerin oyunu zorla taşınmaz. Elle durdurmadan sonra ayarlarda yeniden etkinleştirin; `phone_game_stop` ortak durdurma yoludur.
 
 En fazla üç temas, kayıt başına 120 saniye ve 6000 olay; oynatma başına on tekrar ve toplam 120 saniye. helper tek bir doğrudan Type-B aygıta erişmelidir. `replay_complete` yalnızca giriş teslimidir, `gameplayVerified=false` olur. [Kayıt rehberi](../LXGAMEQA_RECORDING.md).
 
@@ -39,7 +39,7 @@ En fazla üç temas, kayıt başına 120 saniye ve 6000 olay; oynatma başına o
 JDK 17, Android SDK Platform 36, Gradle Wrapper 8.11.1 ve SDK yolunu hazırlayın.
 
 ```powershell
-.\gradlew.bat :app:assemblePerf --max-workers=1 '-Pkotlin.daemon.jvmargs=-Xmx4g'
+.\gradlew.bat :app:assemblePerf -PsingleApk --max-workers=1 '-Pkotlin.daemon.jvmargs=-Xmx4g'
 ```
 
 Linux/macOS: `./gradlew :app:assemblePerf`. perf hata ayıklanamaz ve yerel debug/test sertifikası kullanır; orijinal sürüm imzası değildir. Başka bilgisayarın farklı imzasıyla verileri koruyarak güncelleme yapılacağı varsayılmamalıdır. Çıktı: app/build/outputs/apk/perf/. [Derleme](../LXGAMEQA_BUILD.md).
@@ -48,7 +48,7 @@ Linux/macOS: `./gradlew :app:assemblePerf`. perf hata ayıklanamaz ve yerel debu
 
 0.1.52 APK kaynağı `6e92a5b512f00123ec1a7207c67ae1714a3f08b3`'tür. Seçilen 165 core ve 42 Android JVM testi ile kaynak, imza, hizalama ve bütünlük denetimleri geçti; tüm depo testleri değildir. Gerçek cihaz, emülatör veya oyun denenmedi; kullanıcı doğrular.
 
-Sanal ekranın `frame_unavailable` sorunu çözülmedi. Jev gözleme bağlıdır, sanal ekran kayıt oynatması görüntü yakalamayı gerektirmez. Oyun, Android kullanıcısı ve tam mantıksal boyutlar aynı olmalıdır. Doğal dönüş kayıttan farklı olabilir; oynatma sırasında dönüş veya hedef değişirse durur. Rastgelelik ve başlangıç sonucu etkiler. Görüntüler kendi Jev bağlantınıza gider; kayıtlarda anahtar, video veya görüntü yoktur. Kaldırmadan önce dışa aktarın.
+Jev realtime/probe ve adaptive ilk kareyi beş saniyeye kadar yeniden dener ve tanılama sunar. Cihazlar yine `frame_unavailable` döndürebilir. Jev gözleme bağlıdır, sanal ekran kayıt oynatması görüntü yakalamayı gerektirmez. Oyun, Android kullanıcısı ve tam mantıksal boyutlar aynı olmalıdır. Doğal dönüş kayıttan farklı olabilir; oynatma sırasında dönüş veya hedef değişirse durur. Rastgelelik ve başlangıç sonucu etkiler. Görüntüler kendi Jev bağlantınıza gider; kayıtlarda anahtar, video veya görüntü yoktur. Kaldırmadan önce dışa aktarın.
 
 ## Belgeler
 
@@ -62,4 +62,4 @@ Model ve bilgi listeleri İngilizce ve Basitleştirilmiş Çince README'dedir. D
 
 ## Lisans ve teşekkür
 
-wangzan101'in Mika `55f9d837e23c8aa8f0daf6d08228d0c7eb08db8d` (0.1.49/50) sürümünden özelleştirmedir; resmî sürüm değildir. Görsel özelleştirme için sağlanmıştır. [Apache-2.0](../../LICENSE), [NOTICE](../../NOTICE), [üçüncü taraf bildirimleri](../../licenses/THIRD_PARTY_NOTICES.md) korunur. Uyumluluk için `com.wangzan101.mika`, paketler, sınıflar, araçlar, yollar ve protokol anahtarları kalır. Güncel sürüm 0.1.53/54'tür.
+wangzan101'in Mika `55f9d837e23c8aa8f0daf6d08228d0c7eb08db8d` (0.1.49/50) sürümünden özelleştirmedir; resmî sürüm değildir. Görsel özelleştirme için sağlanmıştır. [Apache-2.0](../../LICENSE), [NOTICE](../../NOTICE), [üçüncü taraf bildirimleri](../../licenses/THIRD_PARTY_NOTICES.md) korunur. Uyumluluk için `com.wangzan101.mika`, paketler, sınıflar, araçlar, yollar ve protokol anahtarları kalır. Güncel sürüm 0.1.54/55'tür.

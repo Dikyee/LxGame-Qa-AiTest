@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_macro_remaining">Примерное оставшееся время действий: %1$d мс</string>
+    <string name="game_macro_timing_error">Задержка ввода превысила предел. Снизьте параллельную нагрузку и повторите с начальной точки.</string>
+    <string name="game_macro_input_error">Ошибка ввода. Проверьте помощник телефона и разрешения.</string>
+    <string name="game_macro_profile_error">Проект недоступен. Включите автоматизацию и выберите существующий проект.</string>
+    <string name="game_macro_recording_error">Запись недоступна. Выберите сохранённое действие.</string>
+    <string name="game_macro_layout_label">Записанное расположение управления: %1$s</string>
+    <string name="game_macro_confirm_layout">Управление проверено: обновить данные</string>
+</resources>

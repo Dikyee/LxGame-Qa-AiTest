@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_macro_prepare_replay">Siapkan pemutaran layar virtual</string>
+    <string name="game_macro_ready">Menunggu konfirmasi titik awal</string>
+    <string name="game_macro_review">Aksi terkirim; periksa hasil permainan</string>
+    <string name="game_macro_confirm">Konfirmasi awal dan putar</string>
+    <string name="game_macro_close_screen">Selesai dan tutup layar virtual</string>
+    <string name="game_macro_prepare_help">Siapkan titik awal dengan satu jari pada pratinjau: ketuk, tahan, atau geser. Gestur dikirim saat jari dilepas, maksimal lima detik. Konfirmasi setiap pengulangan. Meninggalkan halaman tidak menghentikan sesi; persiapan dan tinjauan ditutup setelah lima menit menunggu.</string>
+    <string name="game_macro_preview">Pratinjau layar virtual permainan</string>
+    <string name="game_macro_preview_missing">Pratinjau tidak tersedia. Pemutaran tetap bisa berjalan setelah titik awal layar virtual dikonfirmasi secara jelas. Tanpa gambar, hasil tidak dapat dinilai.</string>
+    <string name="game_macro_gesture_limit">Gunakan satu jari selama maksimal lima detik. Gestur ini tidak dikirim.</string>
+    <string name="game_macro_progress">Putaran %1$d/%2$d · %3$d/%4$d dtk · peristiwa %5$d/%6$d</string>
+    <string name="game_macro_starting_at">Titik awal rekaman: %1$s</string>
+    <string name="game_macro_layout_unknown">Sebagian data tata letak tidak tersedia. Periksa titik awal dan posisi kontrol.</string>
+    <string name="game_macro_version_changed">Versi permainan berubah. Periksa kontrol dan titik awal di Pengaturan; rekam ulang jika tata letak berubah.</string>
+    <string name="game_macro_layout_tag">Label tata letak kontrol</string>
+    <string name="game_macro_layout_tag_hint">Opsional, contoh: kontrol standar v1</string>
+    <string name="game_macro_enable_first">Aktifkan otomatisasi permainan sebelum merekam atau memutar.</string>
+    <string name="game_macro_duplicate">Nama aksi sudah ada di proyek ini. Gunakan nama lain.</string>
+    <string name="game_macro_repeat_error">Gunakan 1–10 pengulangan dengan total aksi maksimal 120 detik.</string>
+    <string name="game_macro_import_error">Impor gagal. Periksa JSON, paket permainan, orientasi, dan nama ganda.</string>
+    <string name="game_macro_export_error">Ekspor gagal. Periksa tujuan dan akses berkas.</string>
+    <string name="game_macro_reports">Laporan pemutaran</string>
+    <string name="game_macro_report_metrics">Peristiwa %1$d/%2$d · keterlambatan maksimum %3$d ms · sentuhan %4$s</string>
+    <string name="game_macro_released">dilepas</string>
+    <string name="game_macro_not_released">pelepasan belum dikonfirmasi</string>
+    <string name="game_macro_outcome_unknown">Hasil permainan: belum diverifikasi</string>
+    <string name="game_macro_outcome_success">Hasil permainan: pengguna menandai berhasil</string>
+    <string name="game_macro_outcome_failure">Hasil permainan: pengguna menandai gagal</string>
+    <string name="game_macro_mark_success">Tandai berhasil</string>
+    <string name="game_macro_mark_failure">Tandai gagal</string>
+    <string name="game_macro_copy_report">Salin laporan diagnostik</string>
+    <string name="game_macro_preparation_timeout">Waktu persiapan habis. Layar virtual ditutup; siapkan pemutaran baru.</string>
+    <string name="game_macro_report_save_error">Laporan tidak dapat disimpan. Periksa penyimpanan; hasil saat ini tetap terlihat.</string>
+    <string name="game_observation_metrics">Percobaan %1$d · hilang %2$d · usang %3$d · diterima %4$d · tunggu awal %5$d ms</string>
+    <string name="game_observation_source">Layar %1$d · tugas %2$d · bingkai %3$d · umur %4$d ms (-1 tidak diketahui) · galat %5$d</string>
+    <string name="game_observation_available">Bingkai permainan baru tersedia.</string>
+    <string name="game_observation_waiting">Bingkai pertama belum ada. Periksa apakah permainan berjalan di layar virtual.</string>
+    <string name="game_observation_guarded">Menunggu bingkai setelah peluncuran; bingkai lama tetap diblokir.</string>
+    <string name="game_observation_target">Permainan atau layar virtual tidak tersedia. Buka permainan pada tugas ini.</string>
+    <string name="game_observation_decode">Dekode atau ukuran bingkai gagal. Periksa orientasi dan layar virtual.</string>
+    <string name="game_observation_capture">Pengambilan tidak tersedia. Periksa status layar dan jumlah bingkai; ini tidak membuktikan konten terlindungi.</string>
+</resources>

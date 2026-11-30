@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_macro_prepare_replay">Prepare virtual-screen replay</string>
+    <string name="game_macro_ready">Waiting for starting-point confirmation</string>
+    <string name="game_macro_review">Replay delivered; inspect the game result</string>
+    <string name="game_macro_confirm">Confirm starting point and replay</string>
+    <string name="game_macro_close_screen">Finish and close virtual screen</string>
+    <string name="game_macro_prepare_help">Tap, hold or swipe the preview with one finger to prepare the recorded starting point. Lift to send a gesture, up to five seconds. Confirm each repeat. Leaving this page keeps the session running; inactive preparation and review close after five minutes.</string>
+    <string name="game_macro_preview">Game virtual-screen preview</string>
+    <string name="game_macro_preview_missing">Preview unavailable. Replay can still run after you explicitly confirm that the virtual-screen starting point is ready. No game result can be inferred from a missing preview.</string>
+    <string name="game_macro_gesture_limit">Use one finger and a gesture under five seconds. This gesture was not sent.</string>
+    <string name="game_macro_progress">Round %1$d/%2$d · %3$d/%4$d s · events %5$d/%6$d</string>
+    <string name="game_macro_starting_at">Recorded starting point: %1$s</string>
+    <string name="game_macro_layout_unknown">Some layout metadata is unavailable. Check the starting point and control positions before confirming.</string>
+    <string name="game_macro_version_changed">The installed game version changed. Check its controls and starting point in Settings before replaying; record again if the layout changed.</string>
+    <string name="game_macro_layout_tag">Control layout label</string>
+    <string name="game_macro_layout_tag_hint">Optional, for example: default controls v1</string>
+    <string name="game_macro_enable_first">Enable game automation before starting a recording or replay.</string>
+    <string name="game_macro_duplicate">This project already has that action name. Choose a different name.</string>
+    <string name="game_macro_repeat_error">Use 1…10 repeats with no more than 120 seconds of total recorded action time.</string>
+    <string name="game_macro_import_error">Import failed. Check the JSON, game package, orientation and unique action name.</string>
+    <string name="game_macro_export_error">Export failed. Check the destination and file access, then retry.</string>
+    <string name="game_macro_reports">Replay reports</string>
+    <string name="game_macro_report_metrics">Events %1$d/%2$d · maximum lateness %3$d ms · touches %4$s</string>
+    <string name="game_macro_released">released</string>
+    <string name="game_macro_not_released">release unconfirmed</string>
+    <string name="game_macro_outcome_unknown">Game outcome: unverified</string>
+    <string name="game_macro_outcome_success">Game outcome: user marked success</string>
+    <string name="game_macro_outcome_failure">Game outcome: user marked failure</string>
+    <string name="game_macro_mark_success">Mark game success</string>
+    <string name="game_macro_mark_failure">Mark game failure</string>
+    <string name="game_macro_copy_report">Copy diagnostic report</string>
+    <string name="game_macro_preparation_timeout">Preparation timed out. The virtual screen was closed; prepare a new replay.</string>
+    <string name="game_macro_report_save_error">The replay report could not be saved. Check available storage; the live result is still shown.</string>
+    <string name="game_observation_metrics">Capture attempts %1$d · missing %2$d · stale %3$d · accepted %4$d · first-frame wait %5$d ms</string>
+    <string name="game_observation_source">Display %1$d · task %2$d · produced frames %3$d · last age %4$d ms (-1 unknown) · capture errors %5$d</string>
+    <string name="game_observation_available">Fresh game frames are available.</string>
+    <string name="game_observation_waiting">No first frame yet. Check that the game is running on the virtual screen.</string>
+    <string name="game_observation_guarded">Waiting for a post-launch frame; older frames remain blocked.</string>
+    <string name="game_observation_target">Game task or virtual screen is unavailable. Open the game in this task and retry.</string>
+    <string name="game_observation_decode">Frame decoding or dimensions failed. Check the game orientation and virtual screen.</string>
+    <string name="game_observation_capture">Capture is unavailable. Check display state and frame counters; this alone cannot identify protected content.</string>
+</resources>

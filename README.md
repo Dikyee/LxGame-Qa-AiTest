@@ -57,7 +57,7 @@ The main model uses `phone_game_profiles` and `phone_game_run`; Jev supplies dec
 3. Tap Stop and save. Recordings survive app restarts and support renaming, starting-state edits, deletion and JSON import/export.
 4. Prepare the same starting point, logical dimensions and control layout on the assistant display. Say: “Replay ‘start to finish’ from the ‘Chicken Adventure’ project once on the virtual screen.”
 
-The assistant queries `phone_game_profiles` for actual IDs, checks `virtualScreenReplay`, then calls `phone_game_replay`. Chat playback reuses the task's virtual display, safely opening the game there if needed. You may first use `phone_launch_app` in the same task to prepare the starting state. Settings playback creates a dedicated virtual display with the recording's dimensions and releases it after playback. It needs neither screenshots nor Jev; stop from the notification or Game automation settings. If preparing on the main screen, press Home and leave the game in the background before replaying. User foreground games and other tasks are never forcibly moved. Old archives and project permissions remain valid. `phone_game_stop` uses the common stop channel; after a manual stop, re-enable game control in settings.
+The assistant queries `phone_game_profiles` for actual IDs, checks `virtualScreenReplay`, then calls `phone_game_replay`. Chat playback reuses the task's virtual display, safely opening the game there if needed. You may first use `phone_launch_app` in the same task to prepare the starting state. Settings playback creates a dedicated virtual display with the recorded dimensions and density, shows a preparation preview, and requires starting-point confirmation before each repeat. Leaving the page keeps the service running. Completion keeps the display for result inspection until you close it; preparation and review time out after five minutes. Optional layout metadata detects known density or app-bound mismatches and warns about missing fields or a changed game version. Actual helper event counts, timing and release are saved in bounded replay reports; user game-outcome labels remain distinct from input delivery. It needs neither screenshots nor Jev; stop from the notification or Game automation settings. If preparing on the main screen, press Home and leave the game in the background before replaying. User foreground games and other tasks are never forcibly moved. Old archives and project permissions remain valid. `phone_game_stop` uses the common stop channel; after a manual stop, re-enable game control in settings.
 
 Limits: three touch pointers, 120 seconds and 6,000 events per recording; ten repeats and 120 seconds of combined action time per replay. Capture requires helper access to a unique directly attached Type-B touchscreen. Unsupported hardware or insufficient permission produces an explicit error.
 
@@ -69,12 +69,12 @@ Use JDK 17, Android SDK Platform 36 and the checked-in Gradle Wrapper 8.11.1. Se
 
 ```powershell
 # Windows PowerShell, from the repository root
-.\gradlew.bat :app:assemblePerf --max-workers=1 '-Pkotlin.daemon.jvmargs=-Xmx4g'
+.\gradlew.bat :app:assemblePerf -PsingleApk --max-workers=1 '-Pkotlin.daemon.jvmargs=-Xmx4g'
 ```
 
 ```bash
 # Linux / macOS, from the repository root
-./gradlew :app:assemblePerf --max-workers=1
+./gradlew :app:assemblePerf -PsingleApk --max-workers=1
 ```
 
 The `perf` variant is non-debuggable and uses the build machine's Android debug/test certificate. It is not signed with the upstream release key. APKs are under app/build/outputs/apk/perf/. A new machine's test certificate will differ from the previous delivery, so do not assume it can overwrite an installed APK while preserving data. See [build and test instructions](docs/LXGAMEQA_BUILD.md).
@@ -84,7 +84,7 @@ The `perf` variant is non-debuggable and uses the build machine's Android debug/
 The delivered 0.1.52 APKs were built from commit `6e92a5b512f00123ec1a7207c67ae1714a3f08b3`. Focused verification passed 165 core JVM tests and 42 Android JVM tests, resource checks, APK signatures, alignment and archive integrity. These are selected suites, not all repository tests. See [the delivery record](docs/LXGAMEQA_RELEASE_0.1.52.md).
 
 - No physical-device, emulator or actual-game tests were performed; device acceptance is performed by the user.
-- Virtual-screen first-frame failure `frame_unavailable` remains unresolved. Jev modes need that observation channel; virtual-screen recorded replay does not require a captured frame.
+- Jev realtime/probe and adaptive modes now retry the first frame within a five-second limit and report capture diagnostics. Actual devices may still return `frame_unavailable`; retries preserve guarded capture and never extend input leases. Virtual-screen recorded replay does not require a captured frame.
 - Replay requires matching game, current Android user and exact logical dimensions. A virtual display's natural rotation may differ from the original capture; changes to the playback target, dimensions or rotation stop input.
 - Random obstacles, timing and a different starting state can change results. There is no universal game solver or local physics predictor.
 - Observations go to your configured Jev endpoint. Private recordings contain touch/project data, not API keys, video or screenshots. Export recordings before uninstalling if you want to keep them.
@@ -134,4 +134,4 @@ Based on Mika by **wangzan101**, starting at commit `55f9d837e23c8aa8f0daf6d0822
 
 [Apache-2.0](LICENSE) · [Original NOTICE](NOTICE) · [Third-party notices](licenses/THIRD_PARTY_NOTICES.md)
 
-Original copyrights and third-party attribution are retained. `com.wangzan101.mika`, package/class names, existing tool names, storage paths and protocol keys remain for compatibility. Current app version: **0.1.53 / versionCode 54**.
+Original copyrights and third-party attribution are retained. `com.wangzan101.mika`, package/class names, existing tool names, storage paths and protocol keys remain for compatibility. Current app version: **0.1.54 / versionCode 55**.

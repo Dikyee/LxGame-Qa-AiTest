@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_macro_prepare_replay">准备虚拟屏回放</string>
+    <string name="game_macro_ready">等待确认游戏起点</string>
+    <string name="game_macro_review">动作已投递，请查看游戏结果</string>
+    <string name="game_macro_confirm">确认起点并开始回放</string>
+    <string name="game_macro_close_screen">结束并关闭虚拟屏</string>
+    <string name="game_macro_prepare_help">可在预览中单指点击、按住或滑动来准备录制起点，松手后投递，单次最长5秒。每轮回放前均需确认。离开页面不会停止会话；准备和结果查看闲置5分钟后关闭。</string>
+    <string name="game_macro_preview">游戏虚拟屏预览</string>
+    <string name="game_macro_preview_missing">暂时没有预览。明确确认虚拟屏起点已准备好后，仍可执行纯回放；无法根据缺失的画面判断游戏结果。</string>
+    <string name="game_macro_gesture_limit">请使用单指且每次不超过5秒，本次手势未投递。</string>
+    <string name="game_macro_progress">第 %1$d/%2$d 轮 · %3$d/%4$d 秒 · 事件 %5$d/%6$d</string>
+    <string name="game_macro_starting_at">录制起点：%1$s</string>
+    <string name="game_macro_layout_unknown">部分布局信息缺失，请核对起点和控件位置后确认。</string>
+    <string name="game_macro_version_changed">游戏版本已变化。请先在设置预览中检查控件和起点；布局变化时需要重新录制。</string>
+    <string name="game_macro_layout_tag">控件布局标识</string>
+    <string name="game_macro_layout_tag_hint">选填，例如：默认控件v1</string>
+    <string name="game_macro_enable_first">请先启用游戏自动化，再开始录制或回放。</string>
+    <string name="game_macro_duplicate">当前项目已有同名动作，请使用其他名称。</string>
+    <string name="game_macro_repeat_error">重复次数为1到10次，累计录制动作时间不得超过120秒。</string>
+    <string name="game_macro_import_error">导入失败，请检查JSON、游戏包名、方向和动作名称是否重复。</string>
+    <string name="game_macro_export_error">导出失败，请检查保存位置和文件访问权限后重试。</string>
+    <string name="game_macro_reports">回放执行报告</string>
+    <string name="game_macro_report_metrics">事件 %1$d/%2$d · 最大迟到 %3$d 毫秒 · 触摸%4$s</string>
+    <string name="game_macro_released">已释放</string>
+    <string name="game_macro_not_released">释放未确认</string>
+    <string name="game_macro_outcome_unknown">游戏结果：未验证</string>
+    <string name="game_macro_outcome_success">游戏结果：用户标记成功</string>
+    <string name="game_macro_outcome_failure">游戏结果：用户标记失败</string>
+    <string name="game_macro_mark_success">标记游戏成功</string>
+    <string name="game_macro_mark_failure">标记游戏失败</string>
+    <string name="game_macro_copy_report">复制诊断报告</string>
+    <string name="game_macro_preparation_timeout">准备等待超时，虚拟屏已关闭，请重新准备回放。</string>
+    <string name="game_macro_report_save_error">执行报告保存失败，请检查可用存储；当前结果仍可查看。</string>
+    <string name="game_observation_metrics">取帧尝试 %1$d · 缺帧 %2$d · 过期 %3$d · 接受 %4$d · 首帧等待 %5$d 毫秒</string>
+    <string name="game_observation_source">屏幕 %1$d · 任务 %2$d · 产出帧 %3$d · 最近帧龄 %4$d 毫秒（-1表示未知）· 捕获错误 %5$d</string>
+    <string name="game_observation_available">已取得新鲜游戏画面。</string>
+    <string name="game_observation_waiting">尚未收到首帧，请检查游戏是否在虚拟屏运行。</string>
+    <string name="game_observation_guarded">正在等待启动后的新帧，旧画面仍受保护。</string>
+    <string name="game_observation_target">游戏任务或虚拟屏不可用，请在当前任务打开游戏后重试。</string>
+    <string name="game_observation_decode">画面解码或尺寸不符，请检查游戏方向和虚拟屏。</string>
+    <string name="game_observation_capture">捕获画面不可用，请检查屏幕状态和帧计数；仅凭此结果不能认定存在防截屏。</string>
+</resources>

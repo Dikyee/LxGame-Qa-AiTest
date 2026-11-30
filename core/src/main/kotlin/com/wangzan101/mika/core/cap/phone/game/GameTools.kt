@@ -29,6 +29,7 @@ internal object PhoneGameProfiles : PhoneTool {
             put("recordings", JsonArray(ctx.phone.game!!.recordings(p.id).map { r -> buildJsonObject {
                 put("id", r.id); put("name", r.name); put("startingState", r.startingState)
                 put("durationMs", r.durationMs); put("width", r.width); put("height", r.height); put("rotation", r.rotation)
+                r.layout?.let { put("layout", Json.encodeToJsonElement(GameReplayLayout.serializer(), it)) }
             } }))
             putJsonObject("skills") { p.skills().forEach { (k, v) -> put(k, v) } }
         } }))
@@ -65,6 +66,8 @@ internal object PhoneGameReplay : PhoneTool {
         return ToolExecution(buildJsonObject {
             put("ok", result.status == "replay_complete" && result.released)
             put("status", result.status); put("eventsSent", result.eventsSent); put("released", result.released)
+            put("maxLateMs", result.maxLateMs)
+            result.replay?.let { put("report", Json.encodeToJsonElement(GameReplayReport.serializer(), it)) }
             put("replayDisplay", "assistant")
             put("gameplayVerified", false)
         })
