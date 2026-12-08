@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- New realtime feature: English text pending reviewed locale translation. -->
+    <string name="game_local_title">Local realtime skills</string>
+    <string name="game_local_help">Familiar scenes can use saved visual anchors and calibrated controls locally. Enable local mode, teach and confirm a skill, then use its exact saved goal. Existing chat, memory, recordings and saved tests remain available.</string>
+    <string name="game_local_enable">Enable local realtime control</string>
+    <string name="game_local_fallback">Allow Jev fallback in unknown scenes</string>
+    <string name="game_local_fallback_help">Requires project Jev. Unknown scenes release all touches before inference; late or changed-scene answers are discarded. Cloud latency is outside the 200 ms target.</string>
+    <string name="game_local_add">Teach or edit a local skill</string>
+    <string name="game_local_empty">No local skills. Add a screenshot anchor, calibrated action and explicit task goal first.</string>
+    <string name="game_local_confirmed">Human-confirmed scope; game result still needs independent verification</string>
+    <string name="game_local_draft">Draft: excluded from automatic control</string>
+    <string name="game_local_error">Check screenshot dimensions, non-flat anchor, 90–100 percent threshold, goal, calibrated buttons and axis length ≤1. Jev fallback needs Jev enabled.</string>
+    <string name="game_local_sample">Open project “%1$s” on the virtual screen. Use local realtime mode with the exact goal “%2$s”, for at most 15 seconds. Stop on an unmatched scene. Use phone_game_run mode=realtime; do not paraphrase the saved goal.</string>
+    <string name="game_local_teach_help">Import an actual upright game screenshot with the same logical dimensions as the assistant display. Tap the top-left and bottom-right of a stable, distinctive region. Avoid a plain tile or a universally visible HUD. A 16×16 RGB anchor is saved locally. For feedback, import a later screenshot and mark an independent changed result region.</string>
+    <string name="game_local_goal">Exact task goal (used to select the skill)</string>
+    <string name="game_local_threshold">Anchor match threshold (%)</string>
+    <string name="game_local_limit">Maximum use of this skill in one run (ms)</string>
+    <string name="game_local_scene">Starting scene anchor</string>
+    <string name="game_local_feedback">Independent feedback anchor (optional)</string>
+    <string name="game_local_anchor_state">Scene anchors: %1$d · Feedback anchors: %2$d · Logical size: %3$d × %4$d</string>
+    <string name="game_local_clear_feedback">Remove feedback anchor</string>
+    <string name="game_local_action">Calibrated continuous intention</string>
+    <string name="game_local_axis">Arbitrary joystick vector</string>
+    <string name="game_local_confirm">Confirm this scene and action scope</string>
+    <string name="game_local_confirm_help">I checked that this anchor identifies the intended scene and the action is appropriate for this exact goal. Confirmation is not proof of gameplay success.</string>
+    <string name="game_local_status">No matching confirmed local skill, scene changed, or skill duration reached</string>
+    <string name="game_camera">Independent camera drag area</string>
+    <string name="game_camera_center_x">Camera center X (0…999)</string>
+    <string name="game_camera_center_y">Camera center Y (0…999)</string>
+    <string name="game_camera_x">Camera X velocity (-1…1)</string>
+    <string name="game_camera_y">Camera Y velocity (-1…1)</string>
+    <string name="game_helper_restart">Restart the phone helper after upgrading; Shizuku service also needs a restart</string>
+    <string name="game_performance_counts">Local %1$d · Cloud %2$d · Input samples %3$d · Feedback samples %4$d · Discarded %5$d</string>
+    <string name="game_performance_latency">P95 (ms): frame ready %1$s · decision %2$s · capture→input %3$s · capture→feedback %4$s</string>
+    <string name="game_performance_help">— means missing evidence. Input acknowledgement does not prove a game response. Feedback measures only the independently taught visual condition. Device P95, task success, thermal and long-run acceptance are pending. Copy the report for per-action timestamps.</string>
+</resources>

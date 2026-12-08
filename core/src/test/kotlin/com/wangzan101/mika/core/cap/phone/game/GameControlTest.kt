@@ -158,4 +158,23 @@ class GameControlTest {
             assertTrue(r.maxLateMs >= 700)
         }
     }
+
+    @Test fun arbitraryAxisAndCameraRemainIndependentOfMovementAndButtons() {
+        val p = Harness().profile.copy(camera = GamePoint(600, 500))
+        val h = Harness(p)
+        val command = h.command(1, null, jump = true, attack = true).copy(joystick = GameAxis(.3, -.4), camera = GameAxis(.5, 0.0))
+        assertEquals("control_queued", h.mailbox.offer(command))
+        val r = h.run()
+        assertTrue(h.sent.any { (_, f, _) -> f.fingers.map { it.id }.containsAll(listOf(0, 1, 2, 3)) })
+        assertTrue(h.sent.any { (_, f, _) -> f.touch == GameTouch.Move && f.fingers.any { it.id == 3 && it.point.x > 600 } })
+        assertTrue(r.inputAtMs != null); assertTrue(r.consumedAtMs != null)
+        assertTrue(r.released); assertEquals(listOf(0, 3), h.released.map { it.id })
+    }
+
+    @Test fun outOfRangeAxisAndUncalibratedCameraAreRejectedBeforeTouch() {
+        val h = Harness()
+        assertEquals("invalid_axis", h.mailbox.offer(h.command(1, null).copy(joystick = GameAxis(1.0, 1.0))))
+        assertEquals("uncalibrated_camera", h.mailbox.offer(h.command(1).copy(camera = GameAxis(.5, 0.0))))
+        assertNull(h.mailbox.take()); assertTrue(h.sent.isEmpty())
+    }
 }

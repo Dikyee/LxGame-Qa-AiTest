@@ -6,6 +6,8 @@ An Android AI automation assistant based on [Mika](https://github.com/wangzan101
 
 English · [简体中文](docs/readme/README.zh-CN.md) · [繁體中文](docs/readme/README.zh-Hant.md) · [日本語](docs/readme/README.ja.md) · [한국어](docs/readme/README.ko.md) · [Español](docs/readme/README.es.md) · [Türkçe](docs/readme/README.tr.md)
 
+Version **0.1.57** adds stage-one local realtime control: correlated performance traces, frame-driven RGB observation, persistent human-confirmed visual skills, and asynchronous continuous joystick/buttons/camera. Familiar matching scenes make zero Jev requests; unknown scenes release input. The P95 <200ms target still requires device and independent-feedback acceptance. See [setup and limits](docs/LXGAMEQA_LOCAL_REALTIME.md).
+
 ## Overview
 
 LxGameQA retains Mika's chat, phone-control, browser, memory, file and sandbox architecture and adds game projects and reusable touch recordings.
@@ -142,4 +144,4 @@ Based on Mika by **wangzan101**, starting at commit `55f9d837e23c8aa8f0daf6d0822
 
 [Apache-2.0](LICENSE) · [Original NOTICE](NOTICE) · [Third-party notices](licenses/THIRD_PARTY_NOTICES.md)
 
-Original copyrights and third-party attribution are retained. `com.wangzan101.mika`, package/class names, existing tool names, storage paths and protocol keys remain for compatibility. Current app version: **0.1.54 / versionCode 55**.
+Original copyrights and third-party attribution are retained. `com.wangzan101.mika`, package/class names, existing tool names, storage paths and protocol keys remain for compatibility. Current app version: **0.1.57 / versionCode 58**.

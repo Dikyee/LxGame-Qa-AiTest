@@ -5,7 +5,7 @@
     <string name="game_observation_ms">画像取得間隔</string>
     <string name="game_lease_ms">指令の最大有効期間</string>
     <string name="game_cooldown_ms">ボタンの再入力間隔</string>
-    <string name="game_realtime_validation">画像間隔 100…1000 ms、指令 250…3000 ms、ボタン間隔 100…5000 ms。Jev を有効にし、名前、パッケージ、座標、動作時間も確認してください。</string>
+    <string name="game_realtime_validation">画像間隔 33…1000 ms、指令 250…3000 ms、ボタン間隔 100…5000 ms。Jev を有効にし、名前、パッケージ、座標、動作時間も確認してください。</string>
     <string name="game_copy_realtime">連続制御の例をコピー</string>
     <string name="game_sample_realtime">%1$s を設定済みプロファイルで開き、realtime モードで観察を続けながら右に移動し見える障害をジャンプしてください。最大 10 判断、15 秒。不確実なら停止し、遅延とタッチ解放を報告してください。</string>
     <string name="game_copy_probe">画像テストの例をコピー</string>

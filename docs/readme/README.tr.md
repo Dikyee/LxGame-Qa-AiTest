@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ 38d1b5c738d7 -->
+<!-- translated-from: README.md @ 077958bae629 -->
 
 <p align="center"><img src="../media/lxgameqa-icon.png" alt="LxGameQA" width="96" /></p>
 
@@ -7,6 +7,8 @@
 [Mika](https://github.com/wangzan101/Mika) tabanlı Android yapay zekâ otomasyon yardımcısı. Kalibre edilmiş oyun kontrolleri, Jev kararları, elle yapılan dokunuşları kaydetme ve doğal dille tekrar oynatma sunar.
 
 [English](../../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Türkçe](README.tr.md)
+
+**0.1.57** sürümü performans izleri, kare tabanlı RGB gözlem, insan tarafından onaylanmış kalıcı görsel beceriler ve eşzamansız sürekli joystick, düğme ve kamera kontrolü ekler. Eşleşen tanıdık sahnelerde Jev isteği gerekmez; bilinmeyen sahnelerde giriş bırakılır. 200ms altındaki P95 hedefi cihazda ve bağımsız görsel geri bildirimle doğrulanmalıdır. [Kurulum ve sınırlar](../LXGAMEQA_LOCAL_REALTIME.md).
 
 ## Genel bakış
 

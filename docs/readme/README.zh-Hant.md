@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ 38d1b5c738d7 -->
+<!-- translated-from: README.md @ 077958bae629 -->
 
 <p align="center"><img src="../media/lxgameqa-icon.png" alt="LxGameQA" width="96" /></p>
 
@@ -7,6 +7,8 @@
 基於 [Mika](https://github.com/wangzan101/Mika) 的 Android AI 自動化助手，支援遊戲控制校準、Jev 決策、人工觸控錄製及自然語言回放。
 
 [English](../../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Türkçe](README.tr.md)
+
+**0.1.57** 新增第一階段本地即時優化：關聯耗時報告、影格驅動RGB觀察、人工確認並持久儲存的視覺技能，以及非同步連續搖桿、按鈕和視角控制。熟悉且匹配的場景不請求Jev，陌生場景先釋放操作。P95低於200ms仍需實機及獨立畫面回饋驗收。見[使用與限制](../LXGAMEQA_LOCAL_REALTIME.md)。
 
 ## 專案概覽
 

@@ -62,4 +62,27 @@ class GameSettingsTest {
         val text = File(temp.root, "game-control.json").readText()
         assertFalse(text.contains("png")); assertFalse(text.contains("apiKey")); assertFalse(text.contains("goal"))
     }
+
+    @Test fun localRulesAndIndependentTimingEvidencePersistAlongsideLegacyProfiles() {
+        val store = GameSettings(temp.root)
+        store.saveProfile(profile)
+        val rgb = List(256) { if (it % 2 == 0) 0x202020 else 0xe0e0e0 }
+        val anchor = com.wangzan101.mika.core.cap.phone.game.GameVisualAnchor(100, 100, 400, 400, rgb)
+        val skill = com.wangzan101.mika.core.cap.phone.game.GameLocalSkill("walk", "Walk", "Move right", 1920, 1080,
+            anchor, direction = com.wangzan101.mika.core.cap.phone.game.GameDirection.right, confirmed = true)
+        store.saveProfile(profile.copy(realtime = true, localRealtime = true, localSkills = listOf(skill), observationMs = 50))
+        val trace = com.wangzan101.mika.core.cap.phone.game.GamePerformanceTrace("session")
+        trace.add(com.wangzan101.mika.core.cap.phone.game.GameActionTiming(5, 1, "local", profileRevision = 2,
+            capturedAtMs = 1000, readyAtMs = 1005, decisionStartedAtMs = 1005, decisionEndedAtMs = 1007,
+            queuedAtMs = 1008, consumedAtMs = 1016, inputAtMs = 1017, outcome = "control_queued"))
+        store.record(GameRunResult("budget_exhausted", "demo", performance = trace.report()))
+        val restored = GameSettings(temp.root).state.value
+        assertFalse(restored.profiles.single().useJev)
+        assertEquals(skill, restored.profiles.single().localSkills.single())
+        assertEquals(17L, restored.history.single().performance!!.captureToInputP95Ms)
+        assertNull(restored.history.single().performance!!.captureToFeedbackP95Ms)
+        val before = File(temp.root, "game-control.json").readText()
+        assertTrue(runCatching { store.saveProfile(restored.profiles.single().copy(localSkills = listOf(skill, skill))) }.isFailure)
+        assertEquals(before, File(temp.root, "game-control.json").readText())
+    }
 }

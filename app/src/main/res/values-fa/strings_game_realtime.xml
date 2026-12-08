@@ -5,7 +5,7 @@
     <string name="game_observation_ms">فاصله دریافت تصویر</string>
     <string name="game_lease_ms">بیشترین اعتبار فرمان</string>
     <string name="game_cooldown_ms">فاصله تکرار دکمه</string>
-    <string name="game_realtime_validation">کالیبراسیون، نام و بسته را بررسی کنید. تصویر 100…1000 میلی‌ثانیه، فرمان 250…3000، دکمه 100…5000. Jev باید فعال باشد.</string>
+    <string name="game_realtime_validation">کالیبراسیون، نام و بسته را بررسی کنید. تصویر 33…1000 میلی‌ثانیه، فرمان 250…3000، دکمه 100…5000. Jev باید فعال باشد.</string>
     <string name="game_copy_realtime">کپی نمونه کنترل پیوسته</string>
     <string name="game_sample_realtime">%1$s را با پروفایل باز کن. با realtime هنگام حرکت به راست و پرش از موانع قابل مشاهده، پیوسته مشاهده کن. حداکثر 10 تصمیم و15 ثانیه. هنگام تردید توقف و تأخیر و آزاد شدن لمس را گزارش کن.</string>
     <string name="game_copy_probe">کپی آزمون تصویر</string>

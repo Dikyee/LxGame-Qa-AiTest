@@ -19,6 +19,7 @@ internal class ShellGameInput(
     private class Session(val owner: IBinder, val cancelled: AtomicBoolean = AtomicBoolean(),
                           val mailbox: GameControlMailbox? = null) {
         @Volatile var state = GameInputResult("running")
+        val changed = Object()
     }
     private val sessions = ConcurrentHashMap<Int, Session>()
     private val completed = linkedMapOf<IBinder, Pair<Long, GameInputResult>>()
@@ -42,6 +43,9 @@ internal class ShellGameInput(
     private fun reply(r: GameInputResult) = Bundle().apply {
         putString("status", r.status); putInt("eventsSent", r.eventsSent); putLong("maxLateMs", r.maxLateMs)
         putBoolean("released", r.released); putLong("sequence", r.sequence)
+        r.queuedAtMs?.let { putLong("queuedAtMs", it) }
+        r.consumedAtMs?.let { putLong("consumedAtMs", it) }
+        r.inputAtMs?.let { putLong("inputAtMs", it) }
     }
 
     fun updateControl(owner: IBinder, encoded: String): Bundle {
@@ -51,7 +55,25 @@ internal class ShellGameInput(
         val session = sessions.values.find { it.owner == owner && it.mailbox != null }
             ?: return controlState(owner)
         if (session.cancelled.get() || !owner.isBinderAlive) return reply(GameInputResult("cancelled", released = false))
-        return reply(session.state.copy(status = session.mailbox!!.offer(command)))
+        return reply(session.state.copy(status = session.mailbox!!.offer(command), queuedAtMs = System.nanoTime() / 1_000_000))
+    }
+
+    fun awaitControl(owner: IBinder, sequence: Long, timeoutMs: Int): Bundle {
+        if (sequence <= 0 || timeoutMs !in 1..350) return reply(GameInputResult("invalid_command"))
+        val session = sessions.values.find { it.owner == owner && it.mailbox != null } ?: return controlState(owner)
+        val deadline = System.nanoTime() / 1_000_000 + timeoutMs
+        synchronized(session.changed) {
+            while (true) {
+                val state = session.state
+                val now = System.nanoTime() / 1_000_000
+                if (state.status != "running") return reply(state)
+                if (state.sequence >= sequence && (state.inputAtMs != null ||
+                        state.consumedAtMs?.let { now - it >= GameControlRunner.TICK_MS } == true)) return reply(state)
+                val remaining = deadline - now
+                if (remaining <= 0) return reply(state.copy(status = "input_ack_timeout"))
+                session.changed.wait(remaining)
+            }
+        }
     }
 
     fun controlState(owner: IBinder): Bundle {
@@ -126,10 +148,11 @@ internal class ShellGameInput(
                     send(frame.fingers, action, down)
                 }, release = { fingers, down ->
                     send(fingers, MotionEvent.ACTION_CANCEL, down) || send(fingers, MotionEvent.ACTION_CANCEL, down)
-                }, progress = { session.state = it })
+                }, progress = { synchronized(session.changed) { session.state = it; session.changed.notifyAll() } })
         } catch (_: Exception) { result = GameInputResult("cancelled") }
         finally {
             session.mailbox?.close()
+            synchronized(session.changed) { session.state = result; session.changed.notifyAll() }
             runCatching { owner.unlinkToDeath(died, 0) }
             synchronized(completed) {
                 completed[owner] = SystemClock.elapsedRealtime() to result

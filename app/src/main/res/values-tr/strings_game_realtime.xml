@@ -5,7 +5,7 @@
     <string name="game_observation_ms">Görüntü aralığı</string>
     <string name="game_lease_ms">Komutun en uzun süresi</string>
     <string name="game_cooldown_ms">Düğme tekrar aralığı</string>
-    <string name="game_realtime_validation">Kalibrasyon, ad ve paketi kontrol edin. Görüntü 100…1000 ms, komut 250…3000 ms, düğme 100…5000 ms. Sürekli mod için Jev gerekir.</string>
+    <string name="game_realtime_validation">Kalibrasyon, ad ve paketi kontrol edin. Görüntü 33…1000 ms, komut 250…3000 ms, düğme 100…5000 ms. Sürekli mod için Jev gerekir.</string>
     <string name="game_copy_realtime">Sürekli örneği kopyala</string>
     <string name="game_sample_realtime">%1$s profilini aç ve realtime ile sürekli gözlem yaparak sağa ilerle, görünen engellerden atla. En fazla 10 karar ve 15 saniye. Belirsizlikte dur, gecikmeyi ve dokunuş bırakmayı bildir.</string>
     <string name="game_copy_probe">Görüntü testini kopyala</string>

@@ -134,6 +134,21 @@ internal class ScreenCapture(private val screen: AndroidScreen) {
         }
     }
 
+    /** Guard the exact atomic RGB snapshot, not a different, later frame's timestamp. */
+    internal fun realtimeFrame(): com.wangzan101.mika.cap.phone.display.AgentDisplay.RealtimeFrame? {
+        val frame = screen.display.current?.realtimeFrames?.value ?: return null
+        if (FrameFreshness.serve({ frame.timestampNanos }, screen.frameGuardSince) == FrameFreshness.Serve.Guarded) return null
+        if (frame.width != screen.screenWidth || frame.height != screen.screenHeight) return null
+        val pixels = frame.pixels
+        val black = (0 until 64).all { index ->
+            val color = pixels.pixel((index % 8) * (pixels.width - 1) / 7, (index / 8) * (pixels.height - 1) / 7)
+            ((color shr 16) and 255) <= 8 && ((color shr 8) and 255) <= 8 && (color and 255) <= 8
+        }
+        if (black) return null
+        screen.frameGuardSince = null
+        return frame
+    }
+
     /** 等这次画面变化之后的首帧;等不到也继续保持保护,不能把旧帧放行。 */
     internal suspend fun awaitFrameAfter(startedAt: Long) {
         screen.frameGuardSince = startedAt

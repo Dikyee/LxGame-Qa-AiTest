@@ -198,6 +198,7 @@ class ShellService(
         gameInput.executeControl(displayId, taskId, packageName, width, height, rotation, spec, owner)
     override fun updateGameControl(owner: IBinder, command: String): Bundle = gameInput.updateControl(owner, command)
     override fun gameControlState(owner: IBinder): Bundle = gameInput.controlState(owner)
+    override fun awaitGameControl(owner: IBinder, sequence: Long, timeoutMs: Int): Bundle = gameInput.awaitControl(owner, sequence, timeoutMs)
 
     private fun mainGameValid(pkg: String, width: Int, height: Int, rotation: Int, task: Int? = null): Boolean = runCatching {
         if (pkg == context.packageName || !com.wangzan101.mika.core.tool.PACKAGE_NAME_RE.matches(pkg)) return@runCatching false

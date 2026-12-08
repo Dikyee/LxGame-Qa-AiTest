@@ -54,6 +54,7 @@ fun GameSettingsScreen(onBack: () -> Unit) {
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
     var recordingProject by rememberSaveable { mutableStateOf<String?>(null) }
     var testingProject by rememberSaveable { mutableStateOf<String?>(null) }
+    var localProject by rememberSaveable { mutableStateOf<String?>(null) }
     var error by remember { mutableStateOf(false) }
     var deleting by remember { mutableStateOf<GameProfile?>(null) }
     val clipboard = LocalClipboardManager.current
@@ -76,6 +77,12 @@ fun GameSettingsScreen(onBack: () -> Unit) {
             editing = false
         }
         return
+    }
+    localProject?.let { id ->
+        saved.profiles.find { it.id == id }?.let { profile ->
+            GameLocalSkillsScreen(profile) { localProject = null }
+            return
+        }
     }
     PageScaffold(stringResource(R.string.game_title), onBack) {
         GroupCard {
@@ -105,6 +112,7 @@ fun GameSettingsScreen(onBack: () -> Unit) {
                 TextButton({ deleting = profile }) { Text(stringResource(R.string.game_delete)) }
                 TextButton({ recordingProject = profile.id }) { Text(stringResource(R.string.game_macro_title)) }
                 TextButton({ testingProject = profile.id }) { Text(stringResource(R.string.game_test_title)) }
+                TextButton({ localProject = profile.id }) { Text(stringResource(R.string.game_local_title)) }
             }
         }
         GroupLabel(stringResource(R.string.game_control))
@@ -135,6 +143,12 @@ fun GameSettingsScreen(onBack: () -> Unit) {
                         d.providerHttpStatus?.let { FooterNote(stringResource(R.string.game_decision_http, it), color = MikaTheme.colors.bad) }
                     }
                     result.control?.let { c -> FooterNote(stringResource(R.string.game_control_metrics, c.eventsSent, c.sequence)) }
+                    result.performance?.let { p ->
+                        FooterNote(stringResource(R.string.game_performance_counts, p.localDecisions, p.cloudRequests, p.inputSamples, p.feedbackSamples, p.discarded))
+                        FooterNote(stringResource(R.string.game_performance_latency, p.captureReadyP95Ms?.toString() ?: "—",
+                            p.decisionP95Ms?.toString() ?: "—", p.captureToInputP95Ms?.toString() ?: "—", p.captureToFeedbackP95Ms?.toString() ?: "—"))
+                        FooterNote(stringResource(R.string.game_performance_help))
+                    }
                     result.observation?.let { o ->
                         FooterNote(stringResource(R.string.game_observation_metrics, o.attempts, o.missing, o.stale, o.framesAccepted, o.firstFrameWaitMs))
                         FooterNote(stringResource(R.string.game_observation_source, o.displayId, o.taskId, o.producerFrames,
@@ -172,6 +186,8 @@ internal fun gameStatusResource(status: String): Int = when (status) {
     "probe_complete" -> R.string.game_status_probe
     "control_expired", "stale_command", "input_ack_timeout" -> R.string.game_status_control_expired
     "realtime_disabled" -> R.string.game_status_realtime_disabled
+    "local_skill_unavailable", "local_scene_unmatched", "local_skill_limit" -> R.string.game_local_status
+    "helper_restart_required" -> R.string.game_helper_restart
     "decision_auth_failed" -> R.string.game_status_auth
     "goal_appears_done" -> R.string.game_status_done
     "step_limit", "budget_exhausted" -> R.string.game_status_limit
@@ -205,6 +221,10 @@ private fun GameProfileEditor(original: GameProfile?, onBack: () -> Unit, onSave
     var attackOn by rememberSaveable(p.id) { mutableStateOf(p.attack != null) }
     var attackX by rememberSaveable(p.id) { mutableStateOf((p.attack?.x ?: 750).toString()) }
     var attackY by rememberSaveable(p.id) { mutableStateOf((p.attack?.y ?: 650).toString()) }
+    var cameraOn by rememberSaveable(p.id) { mutableStateOf(p.camera != null) }
+    var cameraX by rememberSaveable(p.id) { mutableStateOf((p.camera?.x ?: 600).toString()) }
+    var cameraY by rememberSaveable(p.id) { mutableStateOf((p.camera?.y ?: 500).toString()) }
+    var cameraRadius by rememberSaveable(p.id) { mutableStateOf(p.cameraRadius.toString()) }
     var skillMs by rememberSaveable(p.id) { mutableStateOf(p.skillMs.toString()) }
     var buttonMs by rememberSaveable(p.id) { mutableStateOf(p.buttonMs.toString()) }
     var jumpAtMs by rememberSaveable(p.id) { mutableStateOf(p.jumpAtMs.toString()) }
@@ -290,6 +310,12 @@ private fun GameProfileEditor(original: GameProfile?, onBack: () -> Unit, onSave
                 InputRow(stringResource(R.string.game_attack_x), attackX, { attackX = it }, "0…999", keyboard = KeyboardType.Number)
                 InputRow(stringResource(R.string.game_attack_y), attackY, { attackY = it }, "0…999", keyboard = KeyboardType.Number)
             }
+            ListRow(MikaIcons.Phone, stringResource(R.string.game_camera)) { MikaSwitch(cameraOn, { cameraOn = it }) }
+            if (cameraOn) {
+                InputRow(stringResource(R.string.game_camera_center_x), cameraX, { cameraX = it }, "0…999", keyboard = KeyboardType.Number)
+                InputRow(stringResource(R.string.game_camera_center_y), cameraY, { cameraY = it }, "0…999", keyboard = KeyboardType.Number)
+                InputRow(stringResource(R.string.game_radius), cameraRadius, { cameraRadius = it }, "1…300", keyboard = KeyboardType.Number)
+            }
         }
         GroupLabel(stringResource(R.string.game_timing))
         GroupCard {
@@ -300,19 +326,19 @@ private fun GameProfileEditor(original: GameProfile?, onBack: () -> Unit, onSave
         GroupLabel(stringResource(R.string.game_jev))
         FooterNote(stringResource(R.string.game_jev_help))
         GroupCard {
-            ListRow(MikaIcons.Spark, stringResource(R.string.game_jev), first = true) { MikaSwitch(jev, { jev = it; if (!it) realtime = false }) }
+            ListRow(MikaIcons.Spark, stringResource(R.string.game_jev), first = true) { MikaSwitch(jev, { jev = it; if (!it && !p.localRealtime) realtime = false }) }
             InputRow(stringResource(R.string.game_deadline), deadline, { deadline = it }, "250…5000 ms", keyboard = KeyboardType.Number)
             InputRow(stringResource(R.string.game_threshold), threshold, { threshold = it }, "50…100 %", keyboard = KeyboardType.Number)
         }
-        if (jev) {
+        if (jev || p.localRealtime) {
             GroupLabel(stringResource(R.string.game_realtime))
-            FooterNote(stringResource(R.string.game_realtime_help))
+            FooterNote(stringResource(if (p.localRealtime) R.string.game_local_help else R.string.game_realtime_help))
             GroupCard {
                 ListRow(MikaIcons.Spark, stringResource(R.string.game_realtime), first = true) {
                     MikaSwitch(realtime, { realtime = it }, Modifier.testTag("game-realtime"))
                 }
                 if (realtime) {
-                    InputRow(stringResource(R.string.game_observation_ms), observationMs, { observationMs = it }, "100…1000 ms", keyboard = KeyboardType.Number)
+                    InputRow(stringResource(R.string.game_observation_ms), observationMs, { observationMs = it }, "33…1000 ms", keyboard = KeyboardType.Number)
                     InputRow(stringResource(R.string.game_lease_ms), leaseMs, { leaseMs = it }, "250…3000 ms", keyboard = KeyboardType.Number)
                     InputRow(stringResource(R.string.game_cooldown_ms), cooldownMs, { cooldownMs = it }, "100…5000 ms", keyboard = KeyboardType.Number)
                 }
@@ -328,7 +354,9 @@ private fun GameProfileEditor(original: GameProfile?, onBack: () -> Unit, onSave
                         attack = if (attackOn) GamePoint(attackX.toInt(), attackY.toInt()) else null,
                         skillMs = skillMs.toInt(), buttonMs = buttonMs.toInt(), jumpAtMs = jumpAtMs.toInt(),
                         useJev = jev, decisionMs = deadline.toInt(), minProbability = threshold.toInt() / 100.0,
-                        realtime = realtime && jev, observationMs = observationMs.toInt(), controlLeaseMs = leaseMs.toInt(),
+                        realtime = realtime && (jev || p.localRealtime), observationMs = observationMs.toInt(), controlLeaseMs = leaseMs.toInt(),
+                        camera = if (cameraOn) GamePoint(cameraX.toInt(), cameraY.toInt()) else null, cameraRadius = cameraRadius.toInt(),
+                        localCloudFallback = p.localCloudFallback && jev,
                         buttonCooldownMs = cooldownMs.toInt()).also { it.validate() }
                 }.getOrNull()
                 if (next == null) {

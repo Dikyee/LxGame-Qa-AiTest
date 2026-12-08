@@ -15,11 +15,12 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import java.io.ByteArrayOutputStream
+import com.wangzan101.mika.core.cap.phone.game.GamePixels
+import java.util.concurrent.atomic.AtomicInteger
 
 /**
  * Agent 专用的虚拟屏。画面输出到本进程的 ImageReader,截图不依赖无障碍截图接口。
- * 帧处理限速到 ≤10 帧/秒:来帧时若离上次处理不足 100ms 就延后到期再取最新一帧,
- * 期间旧帧由 acquireLatestImage 丢弃。
+ * 预览最多10Hz；按需RGB控制最多约30Hz。未采样帧立即获取并关闭，避免限速把渲染队列堵住。
  */
 class AgentDisplay(
     private val shell: IMikaShell,
@@ -43,6 +44,23 @@ class AgentDisplay(
     private val _frames = MutableStateFlow<Bitmap?>(null)
     /** 实时画面:限速 ≤10 帧/秒,缩到短边 ≤360。 */
     val frames: StateFlow<Bitmap?> = _frames.asStateFlow()
+    data class RealtimeFrame(val id: Long, val timestampNanos: Long, val readyAtMs: Long,
+                             val width: Int, val height: Int, val pixels: GamePixels)
+    private val _realtimeFrames = MutableStateFlow<RealtimeFrame?>(null)
+    val realtimeFrames: StateFlow<RealtimeFrame?> = _realtimeFrames.asStateFlow()
+    private val realtimeReaders = AtomicInteger()
+    @Volatile private var realtimeIntervalMs = 33L
+    private var lastPreviewAt = 0L
+    /** Reference-counted demand; fast copies stop when the bounded game session ends. */
+    fun realtime(intervalMs: Int): AutoCloseable {
+        realtimeIntervalMs = intervalMs.coerceIn(33, 1000).toLong()
+        realtimeReaders.incrementAndGet()
+        handler.post {
+            handler.removeCallbacks(process); pending = false; schedule()
+        }
+        val closed = java.util.concurrent.atomic.AtomicBoolean()
+        return AutoCloseable { if (closed.compareAndSet(false, true) && realtimeReaders.decrementAndGet() == 0) _realtimeFrames.value = null }
+    }
 
     private val frameLock = Any()
     private var fullFrame: Bitmap? = null // 带行填充的整帧,宽 = rowStride / pixelStride
@@ -60,7 +78,6 @@ class AgentDisplay(
 
     private val process = Runnable {
         pending = false
-        lastProcessedAt = SystemClock.uptimeMillis()
         processLatest()
     }
 
@@ -84,8 +101,7 @@ class AgentDisplay(
     private fun schedule() {
         if (pending || released) return
         pending = true
-        val wait = lastProcessedAt + FRAME_INTERVAL_MS - SystemClock.uptimeMillis()
-        if (wait > 0) handler.postDelayed(process, wait) else handler.post(process)
+        handler.post(process)
     }
 
     private fun processLatest() {
@@ -99,6 +115,11 @@ class AgentDisplay(
             null
         } ?: return
         try {
+            val now = SystemClock.uptimeMillis()
+            val interval = if (realtimeReaders.get() > 0) realtimeIntervalMs else FRAME_INTERVAL_MS
+            // Always drain first. Throttle CPU copies, not the game's Surface producer.
+            if (hasFrame && now - lastProcessedAt < interval) return
+            lastProcessedAt = now
             val plane = image.planes[0]
             val strideWidth = plane.rowStride / plane.pixelStride
             val capturedGeometry = geometry
@@ -115,7 +136,22 @@ class AgentDisplay(
                 frameTimestampNanos = image.timestamp
                 producerFrames++
                 frameGeometry = capturedGeometry
-                _frames.value = uprightDisplayFrame(bmp, capturedGeometry, capturedGeometry.previewWidth(PREVIEW_SHORT_SIDE), paint)
+                if (realtimeReaders.get() > 0) {
+                    val maxWidth = minOf(capturedGeometry.width, (640.0 * capturedGeometry.width /
+                        maxOf(capturedGeometry.width, capturedGeometry.height)).toInt())
+                    val small = uprightDisplayFrame(bmp, capturedGeometry, maxWidth, paint)
+                    try {
+                        val rgb = IntArray(small.width * small.height)
+                        small.getPixels(rgb, 0, small.width, 0, 0, small.width, small.height)
+                        _realtimeFrames.value = RealtimeFrame(producerFrames, image.timestamp, System.nanoTime() / 1_000_000,
+                            capturedGeometry.width, capturedGeometry.height, GamePixels(small.width, small.height, rgb))
+                    } finally { small.recycle() }
+                }
+                val previewAt = SystemClock.uptimeMillis()
+                if (previewAt - lastPreviewAt >= FRAME_INTERVAL_MS || _frames.value == null) {
+                    lastPreviewAt = previewAt
+                    _frames.value = uprightDisplayFrame(bmp, capturedGeometry, capturedGeometry.previewWidth(PREVIEW_SHORT_SIDE), paint)
+                }
             }
         } catch (t: Exception) {
             synchronized(frameLock) { captureErrors++; hasFrame = false; _frames.value = null }
@@ -156,6 +192,7 @@ class AgentDisplay(
         runCatching { shell.releaseDisplay(displayId) }
         closeLocal()
         _frames.value = null
+        _realtimeFrames.value = null
     }
 
     private fun closeLocal() {

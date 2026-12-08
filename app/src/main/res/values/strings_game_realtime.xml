@@ -5,7 +5,7 @@
     <string name="game_observation_ms">Observation interval</string>
     <string name="game_lease_ms">Maximum command lifetime</string>
     <string name="game_cooldown_ms">Button repeat interval</string>
-    <string name="game_realtime_validation">Check calibration and timing. Observation 100…1000 ms, command lifetime 250…3000 ms, button repeat 100…5000 ms. Continuous mode requires Jev. Check the name, package and existing action settings too.</string>
+    <string name="game_realtime_validation">Check calibration and timing. Observation 33…1000 ms, command lifetime 250…3000 ms, button repeat 100…5000 ms. Continuous mode requires Jev. Check the name, package and existing action settings too.</string>
     <string name="game_copy_realtime">Copy continuous Jev example</string>
     <string name="game_sample_realtime">Open %1$s with its game profile. Use realtime Jev control to move right and jump over visible obstacles while continuing to observe, at most 10 decisions and 15 seconds. Stop if uncertain and report latency and touch release.</string>
     <string name="game_copy_probe">Copy observation test example</string>

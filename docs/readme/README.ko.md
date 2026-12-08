@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ 38d1b5c738d7 -->
+<!-- translated-from: README.md @ 077958bae629 -->
 
 <p align="center"><img src="../media/lxgameqa-icon.png" alt="LxGameQA" width="96" /></p>
 
@@ -7,6 +7,8 @@
 [Mika](https://github.com/wangzan101/Mika)를 기반으로 한 Android AI 자동화 도우미입니다. 게임 제어 보정, Jev 판단, 수동 터치 녹화와 자연어 재생을 지원합니다.
 
 [English](../../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Türkçe](README.tr.md)
+
+**0.1.57**은 처리 시간 추적, 프레임 기반 RGB 관찰, 사람이 확인하고 저장한 시각 스킬, 비동기 연속 조이스틱·버튼·카메라 제어를 추가합니다. 익숙한 장면이 일치하면 Jev 요청 없이 실행하며, 알 수 없는 장면에서는 입력을 해제합니다. P95 200ms 미만 목표는 실제 기기와 독립적인 화면 피드백으로 검증해야 합니다. [설정과 제한](../LXGAMEQA_LOCAL_REALTIME.md)을 참고하세요.
 
 ## 개요
 

@@ -182,6 +182,7 @@ class AndroidScreen(
     fun foregroundApps(): Flow<TargetApp> = capture.foregroundApps()
     override suspend fun screenshotPng(): ByteArray? = capture.screenshotPng()
     internal fun frameServable(): Boolean = capture.frameServable()
+    internal fun realtimeFrame() = capture.realtimeFrame()
     internal suspend fun awaitFrameAfter(startedAt: Long) = capture.awaitFrameAfter(startedAt)
     override suspend fun readVisibleText(): List<VisibleTextLine>? = capture.readVisibleText()
     override suspend fun frameGrid(): FrameGrid? = capture.frameGrid()

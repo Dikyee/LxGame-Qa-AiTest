@@ -11,7 +11,13 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.*
 import java.util.Base64
 
-data class GameObservation(val width: Int, val height: Int, val capturedAtMs: Long, val png: ByteArray)
+class GameObservation(val width: Int, val height: Int, val capturedAtMs: Long, png: ByteArray,
+                      val pixels: GamePixels? = null, val frameId: Long = capturedAtMs,
+                      val readyAtMs: Long = capturedAtMs, encoder: (() -> ByteArray)? = null) {
+    /** Encoding occurs only if a remote/legacy consumer actually asks for an image. */
+    val png: ByteArray by lazy { if (png.isNotEmpty()) png else encoder?.invoke() ?: byteArrayOf() }
+    fun signature() = pixels?.signature() ?: png.contentHashCode()
+}
 
 @Serializable data class GameObservationDiagnostics(
     val stage: String = "first_frame", val reason: String = "waiting",
@@ -44,7 +50,8 @@ data class GameRequest(
 @Serializable data class GameRunResult(val status: String, val profileId: String,
                                      val steps: List<GameStepResult> = emptyList(), val elapsedMs: Long = 0,
                                      val decisions: GameDecisionMetrics? = null, val control: GameInputResult? = null,
-                                     val observation: GameObservationDiagnostics? = null) {
+                                     val observation: GameObservationDiagnostics? = null,
+                                     val performance: GamePerformanceReport? = null) {
     fun json(): JsonObject = JsonObject((Json.encodeToJsonElement(serializer(), this) as JsonObject) + mapOf(
         "ok" to JsonPrimitive(status in setOf("sequence_injected", "step_limit", "goal_appears_done", "probe_complete")),
         "gameplayVerified" to JsonPrimitive(false),
@@ -55,6 +62,10 @@ data class GameRequest(
 interface GameEnvironment {
     fun currentProfile(id: String): GameProfile?
     suspend fun observe(profile: GameProfile): GameObservation?
+    /** Android overrides with a guarded, frame-driven RGB path; legacy environments remain compatible. */
+    suspend fun observeRealtime(profile: GameProfile, afterMs: Long): GameObservation? = observe(profile)
+    fun beginRealtime(profile: GameProfile) {}
+    fun endRealtime() {}
     fun observationDiagnostics(): GameObservationDiagnostics? = null
     suspend fun valid(profile: GameProfile): Boolean
     suspend fun inject(profile: GameProfile, timeline: GameTimeline): GameInputResult
@@ -89,8 +100,15 @@ class GameAutomation(
         var previousCapturedAt: Long? = null
         fun result(status: String) = GameRunResult(status, request.profileId, results.toList(), clock() - started, observation = observationInfo)
         try {
-            if (request.mode in setOf("realtime", "probe"))
-                return GameRealtimeAutomation(environment, { model() as? DecisionBatchModel }, clock).run(request)
+            if (request.mode in setOf("realtime", "probe")) {
+                val profile = environment.currentProfile(request.profileId)
+                environment.beginRealtime(profile ?: return result("profile_unavailable"))
+                try {
+                    return if (request.mode == "realtime" && profile.localRealtime)
+                        GameLocalRealtimeAutomation(environment, { model() as? DecisionBatchModel }, clock).run(request)
+                    else GameRealtimeAutomation(environment, { model() as? DecisionBatchModel }, clock).run(request)
+                } finally { environment.endRealtime() }
+            }
             val profile = environment.currentProfile(request.profileId) ?: return result("profile_unavailable")
             profile.validate()
             val adaptive = request.mode == "adaptive"

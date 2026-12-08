@@ -5,7 +5,7 @@
     <string name="game_observation_ms">畫面擷取間隔</string>
     <string name="game_lease_ms">指令最長有效期</string>
     <string name="game_cooldown_ms">按鈕重複間隔</string>
-    <string name="game_realtime_validation">檢查校準及時序：擷取間隔 100…1000 毫秒，指令有效期 250…3000 毫秒，按鈕重複間隔 100…5000 毫秒。持續模式須啟用 Jev，也請檢查名稱、套件及原有動作設定。</string>
+    <string name="game_realtime_validation">檢查校準及時序：擷取間隔 33…1000 毫秒，指令有效期 250…3000 毫秒，按鈕重複間隔 100…5000 毫秒。持續模式須啟用 Jev，也請檢查名稱、套件及原有動作設定。</string>
     <string name="game_copy_realtime">複製 Jev 持續控制範例</string>
     <string name="game_sample_realtime">開啟 %1$s 並使用對應遊戲設定。用 realtime 模式讓 Jev 在持續觀察時控制向右移動並跳過可見障礙，最多 10 次決策、15 秒。不確定時停止，回報延遲及觸控釋放情況。</string>
     <string name="game_copy_probe">複製畫面測試範例</string>

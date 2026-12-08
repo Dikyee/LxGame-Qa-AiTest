@@ -5,7 +5,7 @@
     <string name="game_observation_ms">Intervalo de captura</string>
     <string name="game_lease_ms">Vigencia máxima del comando</string>
     <string name="game_cooldown_ms">Intervalo entre pulsaciones</string>
-    <string name="game_realtime_validation">Revisa calibración, nombre y paquete. Captura 100…1000 ms, comando 250…3000 ms, botones 100…5000 ms. El modo continuo requiere Jev.</string>
+    <string name="game_realtime_validation">Revisa calibración, nombre y paquete. Captura 33…1000 ms, comando 250…3000 ms, botones 100…5000 ms. El modo continuo requiere Jev.</string>
     <string name="game_copy_realtime">Copiar ejemplo continuo</string>
     <string name="game_sample_realtime">Abre %1$s con su perfil y usa realtime para observar mientras te mueves a la derecha y saltas obstáculos visibles. Máximo 10 decisiones y 15 segundos. Detente ante dudas e informa latencia y liberación de toques.</string>
     <string name="game_copy_probe">Copiar prueba de imagen</string>

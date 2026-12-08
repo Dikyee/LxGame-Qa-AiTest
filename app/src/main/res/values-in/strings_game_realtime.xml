@@ -5,7 +5,7 @@
     <string name="game_observation_ms">Interval gambar</string>
     <string name="game_lease_ms">Masa berlaku maksimum perintah</string>
     <string name="game_cooldown_ms">Interval pengulangan tombol</string>
-    <string name="game_realtime_validation">Periksa kalibrasi, nama dan paket. Gambar 100…1000 ms, perintah 250…3000 ms, tombol 100…5000 ms. Mode berkelanjutan memerlukan Jev.</string>
+    <string name="game_realtime_validation">Periksa kalibrasi, nama dan paket. Gambar 33…1000 ms, perintah 250…3000 ms, tombol 100…5000 ms. Mode berkelanjutan memerlukan Jev.</string>
     <string name="game_copy_realtime">Salin contoh berkelanjutan</string>
     <string name="game_sample_realtime">Buka %1$s dengan profilnya. Gunakan realtime untuk terus mengamati sambil bergerak ke kanan dan melompati rintangan terlihat. Maksimal 10 keputusan dan 15 detik. Berhenti jika ragu, laporkan latensi dan pelepasan sentuhan.</string>
     <string name="game_copy_probe">Salin tes gambar</string>

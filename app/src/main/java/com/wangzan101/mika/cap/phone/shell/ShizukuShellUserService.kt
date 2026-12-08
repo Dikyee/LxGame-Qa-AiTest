@@ -223,6 +223,7 @@ class ShizukuShellUserService : IMikaShell.Stub {
         delegate.executeGameControl(displayId, taskId, packageName, width, height, rotation, spec, owner)
     override fun updateGameControl(owner: IBinder, command: String): Bundle = delegate.updateGameControl(owner, command)
     override fun gameControlState(owner: IBinder): Bundle = delegate.gameControlState(owner)
+    override fun awaitGameControl(owner: IBinder, sequence: Long, timeoutMs: Int): Bundle = delegate.awaitGameControl(owner, sequence, timeoutMs)
 
     override fun startGameRecording(packageName: String, width: Int, height: Int, rotation: Int, excludedBounds: IntArray, owner: IBinder): Bundle =
         delegate.startGameRecording(packageName, width, height, rotation, excludedBounds, owner)

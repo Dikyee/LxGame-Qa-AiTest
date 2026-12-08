@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_local_title">本地实时技能</string>
+    <string name="game_local_help">熟悉场景可通过已存档的视觉区域和校准动作在本地决策。开启本地模式，录入并确认技能，再使用原样保存的任务目标。聊天、持久记忆、录制回放和固化测试仍可使用。</string>
+    <string name="game_local_enable">启用本地实时控制</string>
+    <string name="game_local_fallback">陌生场景允许 Jev 判断</string>
+    <string name="game_local_fallback_help">需要项目已开启 Jev。陌生场景先释放全部触摸再推理；过时或场景已变的答复丢弃。云端判断耗时不属于 200ms 验收目标。</string>
+    <string name="game_local_add">录入或编辑本地技能</string>
+    <string name="game_local_empty">暂无本地技能。请先录入截图区域、校准动作和明确任务目标。</string>
+    <string name="game_local_confirmed">适用范围已由人工确认；游戏结果仍需独立验证</string>
+    <string name="game_local_draft">草稿：不会自动执行</string>
+    <string name="game_local_error">请检查截图尺寸、非纯色区域、90–100% 阈值、任务目标、按钮校准及向量长度≤1。启用云端回退前需要开启 Jev。</string>
+    <string name="game_local_sample">在虚拟屏打开“%1$s”项目，使用本地实时模式，任务目标原样为“%2$s”，最多运行15秒。场景不匹配时停止。使用 phone_game_run 的 mode=realtime，不要改写保存的目标。</string>
+    <string name="game_local_teach_help">导入与助手虚拟屏逻辑尺寸一致的正向游戏截图。先点左上角，再点右下角，选择稳定且能区分场景的区域；避免纯色块或所有场景都有的 HUD。保存的是16×16 RGB区域。反馈可另导入动作后的截图，标记独立变化的结果区域。</string>
+    <string name="game_local_goal">准确任务目标（用于选择技能）</string>
+    <string name="game_local_threshold">区域匹配阈值（%）</string>
+    <string name="game_local_limit">单次运行使用该技能的时长上限（ms）</string>
+    <string name="game_local_scene">起始场景区域</string>
+    <string name="game_local_feedback">独立反馈区域（可选）</string>
+    <string name="game_local_anchor_state">场景区域：%1$d · 反馈区域：%2$d · 逻辑尺寸：%3$d × %4$d</string>
+    <string name="game_local_clear_feedback">清除反馈区域</string>
+    <string name="game_local_action">校准后的连续操作意图</string>
+    <string name="game_local_axis">任意方向摇杆向量</string>
+    <string name="game_local_confirm">确认该场景及动作适用范围</string>
+    <string name="game_local_confirm_help">我已检查该区域能够识别目标场景，且动作适用于此准确任务目标。确认不代表游戏任务已成功。</string>
+    <string name="game_local_status">没有匹配的已确认本地技能、场景已变化，或技能时长已达上限</string>
+    <string name="game_camera">独立视角拖动区域</string>
+    <string name="game_camera_center_x">视角区域中心X（0…999）</string>
+    <string name="game_camera_center_y">视角区域中心Y（0…999）</string>
+    <string name="game_camera_x">视角X速度（-1…1）</string>
+    <string name="game_camera_y">视角Y速度（-1…1）</string>
+    <string name="game_helper_restart">升级后请重启手机控制助手；Shizuku 服务也需重启</string>
+    <string name="game_performance_counts">本地判断 %1$d · 云端请求 %2$d · 输入样本 %3$d · 反馈样本 %4$d · 丢弃 %5$d</string>
+    <string name="game_performance_latency">P95（ms）：帧就绪 %1$s · 判断 %2$s · 取帧→输入 %3$s · 取帧→反馈 %4$s</string>
+    <string name="game_performance_help">— 表示缺少证据。输入送达不代表游戏已响应；反馈只测量单独录入的视觉条件。真机P95、任务成功率、温控和长期运行尚待验收。复制报告可查看逐动作时间戳。</string>
+</resources>

@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ 38d1b5c738d7 -->
+<!-- translated-from: README.md @ 077958bae629 -->
 
 <p align="center"><img src="../media/lxgameqa-icon.png" alt="LxGameQA" width="96" /></p>
 
@@ -7,6 +7,8 @@
 Asistente de automatización con IA para Android basado en [Mika](https://github.com/wangzan101/Mika), con controles de juego calibrados, decisiones Jev y grabación de gestos con reproducción por lenguaje natural.
 
 [English](../../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Türkçe](README.tr.md)
+
+La versión **0.1.57** añade trazas de rendimiento, observación RGB por fotogramas, habilidades visuales guardadas y confirmadas por una persona, y control continuo asíncrono de joystick, botones y cámara. Las escenas conocidas coincidentes no requieren Jev; las desconocidas liberan la entrada. El objetivo P95 inferior a 200ms aún necesita validación en dispositivo y con evidencia visual independiente. Consulte [configuración y límites](../LXGAMEQA_LOCAL_REALTIME.md).
 
 ## Descripción
 

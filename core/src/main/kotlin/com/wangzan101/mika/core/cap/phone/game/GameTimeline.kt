@@ -29,7 +29,9 @@ data class GameFinger(val id: Int, val point: GamePoint)
 data class GameTouchFrame(val atMs: Long, val touch: GameTouch, val actionIndex: Int, val fingers: List<GameFinger>)
 @Serializable data class GameInputResult(val status: String, val eventsSent: Int = 0, val maxLateMs: Long = 0,
                                        val released: Boolean = true, val sequence: Long = 0,
-                                       val replay: GameReplayReport? = null)
+                                       val replay: GameReplayReport? = null,
+                                       val queuedAtMs: Long? = null, val consumedAtMs: Long? = null,
+                                       val inputAtMs: Long? = null)
 
 /** Clock and sink are injectable: the privileged helper runs this without coroutine scheduling or model latency. */
 object GameTimelineRunner {

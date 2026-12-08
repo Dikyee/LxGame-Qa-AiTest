@@ -44,9 +44,10 @@ class GameRealtimeAutomation(
         var observationDiagnostics = GameObservationDiagnostics()
         val intent = AtomicReference<Intent?>(null)
         val session = UUID.randomUUID().toString()
+        val trace = GamePerformanceTrace(session)
         fun metrics() = GameDecisionMetrics(attempts, accepted, timedOut, expired,
             percentile(latencies, .5), percentile(latencies, .95), percentile(ages, .95), latencies.maxOrNull() ?: 0, httpStatus)
-        fun finish() = GameRunResult(status, request.profileId, steps.toList(), clock() - started, metrics(), cleanup, observationDiagnostics)
+        fun finish() = GameRunResult(status, request.profileId, steps.toList(), clock() - started, metrics(), cleanup, observationDiagnostics, trace.report())
         val profile = environment.currentProfile(request.profileId) ?: return GameRunResult("profile_unavailable", request.profileId)
         profile.validate()
         val probe = request.mode == "probe"
@@ -63,8 +64,11 @@ class GameRealtimeAutomation(
                         var firstAt: Long? = null
                         var gapSince: Long? = null
                         while (isActive) {
+                            val iteration = clock()
                             if (!environment.valid(profile) || environment.currentProfile(profile.id) != profile) throw ControlAbort("target_changed")
-                            val frame = withTimeoutOrNull(CAPTURE_ATTEMPT_MS) { environment.observe(profile) }
+                            val frame = withTimeoutOrNull(CAPTURE_ATTEMPT_MS) {
+                                environment.observeRealtime(profile, latest.value?.capturedAtMs ?: -1)
+                            }
                             val source = environment.observationDiagnostics() ?: observationDiagnostics
                             val stale = frame != null && clock() - frame.capturedAtMs !in 0..350
                             observationDiagnostics = source.copy(
@@ -93,14 +97,14 @@ class GameRealtimeAutomation(
                                 if (firstAt == null) firstAt = clock()
                                 observationDiagnostics = observationDiagnostics.copy(reason = "frame_available",
                                     framesAccepted = observationDiagnostics.framesAccepted + 1, firstFrameWaitMs = firstAt!! - started)
-                                val hash = frame.png.contentHashCode()
+                                val hash = frame.signature()
                                 if (hash != signature || intent.get()?.direction == null) changedAt = clock()
                                 signature = hash
                                 if (!probe && clock() - changedAt >= maxOf(3000, profile.decisionMs + profile.controlLeaseMs))
                                     throw ControlAbort("stalled")
                                 latest.value = frame
                             }
-                            delay(profile.observationMs.toLong())
+                            delay((profile.observationMs - (clock() - iteration)).coerceAtLeast(1))
                         }
                     }
                     var monitor: Job? = null
@@ -117,6 +121,7 @@ class GameRealtimeAutomation(
                             if (clock() - observation.capturedAtMs !in 0..350) throw ControlAbort("stale_frame")
                             val issued = clock()
                             attempts++
+                            trace.cloud++
                             val answer = try {
                                 withTimeoutOrNull(profile.decisionMs.toLong()) {
                                     jev.chooseBatch(state(request.goal!!, profile, observation, session, index + 1L, intent.get(), probe),
@@ -129,6 +134,7 @@ class GameRealtimeAutomation(
                             catch (_: Exception) { throw ControlAbort("decision_failed") }
                             finally { latencies += (clock() - issued).coerceAtLeast(0) }
                             if (answer == null) { timedOut++; throw ControlAbort("decision_timeout") }
+                            val decisionEnded = clock()
                             ages += (clock() - observation.capturedAtMs).coerceAtLeast(0)
                             if (clock() - observation.capturedAtMs !in 0..profile.decisionMs.toLong()) {
                                 expired++; throw ControlAbort("stale_decision")
@@ -137,6 +143,9 @@ class GameRealtimeAutomation(
                             if (answer.keys != questions(profile).keys || answer.any { (key, value) -> value.choice !in questions(profile).getValue(key).options })
                                 throw ControlAbort("invalid_decision")
                             if (probe) {
+                                trace.add(GameActionTiming(observation.frameId, index + 1L, "cloud_probe", profileRevision = profile.revision,
+                                    capturedAtMs = observation.capturedAtMs, readyAtMs = observation.readyAtMs,
+                                    decisionStartedAtMs = issued, decisionEndedAtMs = decisionEnded, outcome = "observed_only"))
                                 // Tests request/response shape and measures actual configured service timing. Does not assert visual accuracy.
                                 steps += GameStepResult("probe_${answer.getValue("scene").choice}", "observed_only", 0, 0, true,
                                     answer.getValue("scene").probability)
@@ -173,6 +182,11 @@ class GameRealtimeAutomation(
                             val attack = answer["attack"]?.choice == "yes"
                             val command = GameControlCommand(session, index + 1L, observation.capturedAtMs, now, expires, direction, jump, attack)
                             val input = channel!!.update(command)
+                            trace.add(GameActionTiming(observation.frameId, command.sequence, "cloud", profileRevision = profile.revision,
+                                capturedAtMs = observation.capturedAtMs, readyAtMs = observation.readyAtMs,
+                                decisionStartedAtMs = issued, decisionEndedAtMs = decisionEnded,
+                                queuedAtMs = input.queuedAtMs, consumedAtMs = input.consumedAtMs, inputAtMs = input.inputAtMs,
+                                outcome = input.status))
                             if (input.status != "control_queued") {
                                 if (input.status in setOf("stale_command", "control_expired")) expired++
                                 throw ControlAbort(input.status)

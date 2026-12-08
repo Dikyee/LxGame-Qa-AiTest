@@ -168,6 +168,8 @@ interface IMikaShell {
     Bundle gameReplayLayout(int displayId, int taskId, String packageName) = 73;
     // Actual timeline progress and release acknowledgement, keyed by its one-use input owner.
     Bundle gameRecordingPlaybackState(IBinder owner) = 74;
+    // Bounded condition wait for consumed control/input, no repeated state Binder polling.
+    Bundle awaitGameControl(IBinder owner, long sequence, int timeoutMs) = 75;
 
     // 沿用早先定下的销毁事务号;AIDL 要求要么全部方法编号要么都不编号
     void destroy() = 16777114;

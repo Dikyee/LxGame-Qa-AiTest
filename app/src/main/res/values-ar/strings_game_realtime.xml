@@ -5,7 +5,7 @@
     <string name="game_observation_ms">فاصل التقاط الصورة</string>
     <string name="game_lease_ms">أقصى صلاحية للأمر</string>
     <string name="game_cooldown_ms">فاصل تكرار الزر</string>
-    <string name="game_realtime_validation">راجع المعايرة والاسم والحزمة. الصورة 100…1000 مللي ثانية، الأمر 250…3000، الأزرار 100…5000. يلزم تفعيل Jev.</string>
+    <string name="game_realtime_validation">راجع المعايرة والاسم والحزمة. الصورة 33…1000 مللي ثانية، الأمر 250…3000، الأزرار 100…5000. يلزم تفعيل Jev.</string>
     <string name="game_copy_realtime">نسخ مثال التحكم المستمر</string>
     <string name="game_sample_realtime">افتح %1$s بملفه واستخدم realtime للمراقبة أثناء التحرك يمينا والقفز فوق العوائق المرئية. بحد أقصى 10 قرارات و15 ثانية. توقف عند الشك وأبلغ التأخير وتحرير اللمس.</string>
     <string name="game_copy_probe">نسخ اختبار الصورة</string>

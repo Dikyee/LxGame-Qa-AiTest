@@ -32,6 +32,12 @@ import kotlin.math.hypot
     val observationMs: Int = 150,
     val controlLeaseMs: Int = 1500,
     val buttonCooldownMs: Int = 500,
+    val localRealtime: Boolean = false,
+    val localSkills: List<GameLocalSkill> = emptyList(),
+    val localStableFrames: Int = 2,
+    val localCloudFallback: Boolean = false,
+    val camera: GamePoint? = null,
+    val cameraRadius: Int = 100,
 ) {
     fun validate() {
         require(id.matches(Regex("[A-Za-z0-9_-]{1,80}"))) { "id" }
@@ -42,8 +48,12 @@ import kotlin.math.hypot
         require(skillMs in 200..5000 && buttonMs in 40..500 && jumpAtMs in 0..skillMs - buttonMs) { "timing" }
         require(decisionMs in 250..5000 && minProbability.isFinite() && minProbability in 0.5..1.0) { "decision" }
         require(revision > 0) { "revision" }
-        require(!realtime || useJev) { "realtime_requires_jev" }
-        require(observationMs in 100..1000 && controlLeaseMs in 250..3000 && buttonCooldownMs in 100..5000) { "realtime_timing" }
+        require(!realtime || useJev || localRealtime) { "realtime_requires_jev" }
+        require(observationMs in 33..1000 && controlLeaseMs in 250..3000 && buttonCooldownMs in 100..5000) { "realtime_timing" }
+        camera?.validate(); require(cameraRadius in 1..300)
+        require(localStableFrames in 1..3 && localSkills.size <= 32 && localSkills.map { it.id }.distinct().size == localSkills.size)
+        require(!localCloudFallback || useJev) { "fallback_requires_jev" }
+        localSkills.forEach { it.validate(this) }
     }
 
     fun skills(): Map<String, String> = buildMap {

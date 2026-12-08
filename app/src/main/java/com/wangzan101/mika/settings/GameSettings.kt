@@ -15,7 +15,8 @@ import java.nio.file.StandardCopyOption
 @Serializable data class GameSaved(val version: Int = 1, val enabled: Boolean = false,
                                   val profiles: List<GameProfile> = emptyList(), val history: List<GameRunResult> = emptyList())
 
-/** No credentials or screenshots are persisted here. Publish only after an atomic, validated write. */
+/** No credentials/full screenshots. Explicitly taught small RGB anchors are private project data.
+ * Publish only after an atomic, validated write; runtime traces are written once per bounded run. */
 class GameSettings(private val dir: File) {
     private val file = File(dir, "game-control.json")
     private val mutable = MutableStateFlow(runCatching {
@@ -34,7 +35,7 @@ class GameSettings(private val dir: File) {
     private fun validate(saved: GameSaved) {
         require(saved.version == 1 && saved.profiles.size <= 16 && saved.profiles.map { it.id }.distinct().size == saved.profiles.size)
         saved.profiles.forEach(GameProfile::validate)
-        require(saved.history.size <= 20 && saved.history.all { it.steps.size <= 20 })
+        require(saved.history.size <= 20 && saved.history.all { it.steps.size <= 20 && (it.performance?.samples?.size ?: 0) <= 1800 })
     }
     private fun save(next: GameSaved) {
         validate(next)

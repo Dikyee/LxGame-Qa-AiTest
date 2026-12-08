@@ -14,6 +14,7 @@ import com.wangzan101.mika.core.uistate.ActionResult
 import com.wangzan101.mika.settings.DecisionSettings
 import com.wangzan101.mika.settings.GameSettings
 import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.first
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import java.io.ByteArrayOutputStream
@@ -50,6 +51,35 @@ class AndroidGamePort(
     @Volatile private var cleanup: GameInputResult? = null
     @Volatile private var decisionRevision: Long? = null
     @Volatile private var observationInfo = GameObservationDiagnostics()
+    private var realtimeSubscription: AutoCloseable? = null
+    override fun beginRealtime(profile: GameProfile) {
+        realtimeSubscription?.close()
+        realtimeSubscription = if (profile.localRealtime) screen()?.display?.current?.realtime(profile.observationMs) else null
+    }
+    override fun endRealtime() { realtimeSubscription?.close(); realtimeSubscription = null }
+    override suspend fun observeRealtime(profile: GameProfile, afterMs: Long): GameObservation? =
+        if (!profile.localRealtime) observe(profile) else withContext(Dispatchers.IO) {
+        if (!valid(profile)) return@withContext null
+        val s = screen() ?: return@withContext null
+        val display = s.display.current ?: return@withContext null
+        withTimeoutOrNull(650) { display.realtimeFrames.first { it != null && it.timestampNanos / 1_000_000 > afterMs } }
+        // valid() also checks the outer guarded port's app-access policy before any pixels escape.
+        if (!valid(profile) || screen() !== s) return@withContext null
+        val stats = display.captureStats()
+        val frame = s.realtimeFrame()
+        observationInfo = GameObservationDiagnostics(reason = if (frame == null) "guarded_frame" else "frame_available",
+            displayId = s.displayId, taskId = s.target.value?.taskId ?: -1,
+            producerFrames = stats.frames, captureErrors = stats.errors, guardPending = s.frameGuardSince != null,
+            lastFrameAgeMs = stats.timestampNanos?.let { (System.nanoTime() - it) / 1_000_000 })
+        if (frame == null || frame.timestampNanos / 1_000_000 <= afterMs) return@withContext null
+        GameObservation(frame.width, frame.height, frame.timestampNanos / 1_000_000, byteArrayOf(),
+            frame.pixels, frame.id, frame.readyAtMs, encoder = {
+                val p = frame.pixels
+                val bitmap = Bitmap.createBitmap(p.rgb, p.width, p.height, Bitmap.Config.ARGB_8888)
+                try { ByteArrayOutputStream().also { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }.toByteArray() }
+                finally { bitmap.recycle() }
+            })
+    }
     override fun observationDiagnostics() = observationInfo
     private val engine = GameAutomation(this, model = {
         DecisionSettings.get(context).takeIf { it.state.value.protocol == DecisionProtocol.SystemOne }?.createModel()
@@ -238,7 +268,7 @@ class AndroidGamePort(
         workers.execute {
             val result = runCatching {
                 decode(s.shell.executeGameControl(s.displayId, target.taskId, profile.packageName, width, height,
-                    rotation, Json.encodeToString(spec), token))
+                    rotation, Json.encodeToString(spec.copy(profile = profile.copy(localSkills = emptyList()))), token))
             }.getOrDefault(GameInputResult("transport_failed", released = false))
             finished.complete(result)
         }
@@ -253,16 +283,11 @@ class AndroidGamePort(
                 val queued = binder { decode(s.shell.updateGameControl(token, Json.encodeToString(command))) }
                 if (queued.status != "control_queued") return queued
                 // Confirm the helper consumed the command, rather than treating mailbox acceptance as input delivery.
-                return withTimeoutOrNull(350) {
-                    while (true) {
-                        val input = state()
-                        if (input.status != "running") return@withTimeoutOrNull input
-                        if (input.sequence == command.sequence) return@withTimeoutOrNull input.copy(status = "control_queued")
-                        if (input.sequence > command.sequence) return@withTimeoutOrNull input.copy(status = "superseded_command")
-                        delay(8)
-                    }
-                    @Suppress("UNREACHABLE_CODE") queued
-                } ?: GameInputResult("input_ack_timeout", released = false)
+                val input = try { binder { decode(s.shell.awaitGameControl(token, command.sequence, 250)) } }
+                    catch (e: CancellationException) { throw e }
+                    catch (_: Exception) { return GameInputResult("helper_restart_required", released = false) }
+                return input.copy(status = if (input.status != "running") input.status else
+                    if (input.sequence == command.sequence) "control_queued" else "superseded_command", queuedAtMs = queued.queuedAtMs)
             }
             override suspend fun close(): GameInputResult = withContext(NonCancellable) {
                 releaseInput()
@@ -294,7 +319,10 @@ class AndroidGamePort(
         }
     }
     private fun decode(b: android.os.Bundle) = GameInputResult(b.getString("status") ?: "input_failed",
-        b.getInt("eventsSent"), b.getLong("maxLateMs"), b.getBoolean("released", false), b.getLong("sequence"))
+        b.getInt("eventsSent"), b.getLong("maxLateMs"), b.getBoolean("released", false), b.getLong("sequence"),
+        queuedAtMs = b.takeIf { it.containsKey("queuedAtMs") }?.getLong("queuedAtMs"),
+        consumedAtMs = b.takeIf { it.containsKey("consumedAtMs") }?.getLong("consumedAtMs"),
+        inputAtMs = b.takeIf { it.containsKey("inputAtMs") }?.getLong("inputAtMs"))
 
     private companion object {
         val workers = Executors.newCachedThreadPool { r -> Thread(r, "game-input").apply { isDaemon = true } }

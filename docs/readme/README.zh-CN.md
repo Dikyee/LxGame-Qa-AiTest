@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ 38d1b5c738d7 -->
+<!-- translated-from: README.md @ 077958bae629 -->
 
 <p align="center"><img src="../media/lxgameqa-icon.png" alt="LxGameQA" width="96" /></p>
 
@@ -7,6 +7,8 @@
 基于 [Mika](https://github.com/wangzan101/Mika) 二次开发的 Android AI 自动化助手，支持游戏控件校准、Jev 决策、人工触摸录制，以及按游戏项目存档和自然语言调用回放。
 
 [English](../../README.md) · 简体中文 · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Türkçe](README.tr.md)
+
+**0.1.57** 新增第一阶段本地实时优化：关联耗时报告、帧驱动RGB观察、人工确认并持久化的视觉技能，以及异步连续摇杆、按钮和视角控制。熟悉且匹配的场景不请求Jev，陌生场景先释放操作。P95低于200ms仍需真机及独立画面反馈验收。见[使用与限制](../LXGAMEQA_LOCAL_REALTIME.md)。
 
 ## 项目概览
 
@@ -144,4 +146,4 @@ Poco 只读观察兼容所检查的 Unity TCP 与 Cocos JS/Creator WebSocket 协
 
 [Apache-2.0](../../LICENSE) · [原始 NOTICE](../../NOTICE) · [第三方许可](../../licenses/THIRD_PARTY_NOTICES.md)
 
-保留原作者版权、第三方署名及用于兼容的 `com.wangzan101.mika`、类名、包名、工具名、路径和协议键。当前版本：**0.1.54 / versionCode 55**。
+保留原作者版权、第三方署名及用于兼容的 `com.wangzan101.mika`、类名、包名、工具名、路径和协议键。当前版本：**0.1.57 / versionCode 58**。

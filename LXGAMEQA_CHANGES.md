@@ -5,6 +5,22 @@ Original version: 0.1.49, version code 50. Changes dated 2026-11-20.
 
 ## Changes
 
+- 0.1.57 (2026-12-09): added bounded correlated timing reports with producer frame IDs, action sequences,
+  profile revisions and frame/decision/queue/consumption/input times plus optional independent visual feedback.
+  Missing evidence stays null; first-scene timing includes consecutive-frame confirmation. Added demand-driven
+  guarded RGB frames separate from preview, immediate drain of unselected frames and on-demand cloud encoding.
+  Added project-persisted, human-confirmed visual skills with exact goal/geometry scope, ambiguity rejection,
+  fresh-frame confirmation and bounded reuse. Familiar scenes use zero Jev requests; unknown scenes release input.
+  Optional asynchronous Jev fallback rejects changed/old scenes and is cancelled when a local rule applies again.
+  Extended the existing controller with arbitrary joystick vectors and a fourth camera pointer. Kept recording
+  protocols and their three-pointer limits. AIDL transaction75 adds condition-based acknowledgement, with both
+  standard and Shizuku forwarding; restart the helper after upgrade. Added native teaching and report settings.
+  New UI text is Chinese/English; other locales use English for this new section, preserving existing translations.
+  Added local routing, stale-frame/goal/geometry/confirmation/ambiguity, async cancellation, vector/camera, release
+  and persistence regressions. No device/game performance acceptance; P95 <200ms, task success, thermal and long-run
+  targets remain unverified. Existing branding, hidden entries, updates, storage and memory/task paths are retained.
+  Usage and boundaries: docs/LXGAMEQA_LOCAL_REALTIME.md.
+
 - 0.1.56 (2026-12-09): added direct saved-case execution in a dedicated foreground virtual-screen
   service; typed parameter validation and named presets; human-confirmed scopes tied to case/game/device/
   layout/recording/parameter hashes; and explicitly saved, bounded Jev takeover before any original input.

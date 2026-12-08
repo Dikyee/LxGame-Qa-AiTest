@@ -5,7 +5,7 @@
     <string name="game_observation_ms">Интервал кадров</string>
     <string name="game_lease_ms">Максимальный срок команды</string>
     <string name="game_cooldown_ms">Интервал нажатий</string>
-    <string name="game_realtime_validation">Проверьте калибровку, имя и пакет. Кадры 100…1000 мс, команда 250…3000 мс, кнопки 100…5000 мс. Нужен включённый Jev.</string>
+    <string name="game_realtime_validation">Проверьте калибровку, имя и пакет. Кадры 33…1000 мс, команда 250…3000 мс, кнопки 100…5000 мс. Нужен включённый Jev.</string>
     <string name="game_copy_realtime">Копировать пример управления</string>
     <string name="game_sample_realtime">Открой %1$s с профилем. Используй realtime для движения вправо и прыжков через видимые препятствия с постоянным наблюдением. Не более 10 решений и 15 секунд. При сомнении остановись и сообщи задержку и снятие касаний.</string>
     <string name="game_copy_probe">Копировать тест изображения</string>
