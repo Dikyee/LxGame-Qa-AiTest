@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_flow_notification">اختبار اللعبة المحفوظ قيد التنفيذ؛ أوقفه من الإشعار</string>
+    <string name="game_flow_run">تشغيل الحالة</string>
+    <string name="game_flow_edit">تعديل المسار</string>
+    <string name="game_flow_duplicate">نسخ الحالة</string>
+    <string name="game_flow_deterministic">حالة حتمية: يمكن التنفيذ دون طلبات إلى النموذج.</string>
+    <string name="game_flow_needs_ai">تحتوي الحالة على تحقق بصري أو خطوات Adaptive وتتطلب AI.</string>
+    <string name="game_flow_approved_scope">تأكيد بشري: إصدار اللعبة %1$d · %2$s؛ يجب تطابق المعلمات والتخطيط أيضا.</string>
+    <string name="game_flow_revoke">إلغاء التأكيد</string>
+    <string name="game_flow_confirm_stable">تأكيد المسار المستقر</string>
+    <string name="game_flow_confirm_help">أكد أنك راجعت بنفسك هذا التنفيذ الناجح دون طلبات للنموذج. ينطبق فقط على هذه الحالة وإصدار اللعبة والجهاز والتخطيط والتسجيلات والمعلمات. التعديل يلغي التأكيد.</string>
+    <string name="game_flow_run_help">جهز شاشة افتراضية مستقلة وتحقق من البداية ثم نفذ دون دردشة. يمكن الإيقاف من الإشعار وتستمر الخدمة بعد مغادرة الصفحة.</string>
+    <string name="game_flow_parameters">المعلمات</string>
+    <string name="game_flow_no_parameters">لا توجد معلمات معلنة. أضفها في تعديل المسار.</string>
+    <string name="game_flow_rounds">الجولات</string>
+    <string name="game_flow_allow_ai">السماح بـ AI محدود</string>
+    <string name="game_flow_model_limit">حد طلبات النموذج</string>
+    <string name="game_flow_takeover_limit">حد الاستلام</string>
+    <string name="game_flow_ai_help">يشترك التحقق البصري وJev في حد الطلبات. يستخدم الاستلام التسجيلات المرشحة المحفوظة فقط قبل الإدخال الأصلي. تبقى النتائج الفاشلة والإدخالات الجزئية محفوظة.</string>
+    <string name="game_flow_require_stable">اشتراط النطاق المؤكد بشريا</string>
+    <string name="game_flow_stable_help">عند التعطيل يجري تحقق عادي. عند التفعيل يلزم نطاق مؤكد مطابق قبل الإدخال؛ تغيير اللعبة أو الجهاز أو التخطيط أو التسجيلات أو المعلمات يوقف التنفيذ.</string>
+    <string name="game_flow_presets">إعدادات المعلمات المسبقة</string>
+    <string name="game_flow_preset_name">اسم الإعداد</string>
+    <string name="game_flow_save_preset">حفظ الإعداد</string>
+    <string name="game_flow_prepare">تجهيز الشاشة الافتراضية</string>
+    <string name="game_flow_paused">التحكم متوقف. أعد تفعيله في إعدادات أتمتة الألعاب.</string>
+    <string name="game_flow_ai_required">فعل AI محدودا أو احذف خطوات التحقق البصري وAdaptive.</string>
+    <string name="game_flow_preparing">جار تجهيز الشاشة الافتراضية…</string>
+    <string name="game_flow_ready">جهز البداية في المعاينة ثم أكد التنفيذ. ترسل الإيماءات إلى الشاشة الافتراضية فقط.</string>
+    <string name="game_flow_running">جار تشغيل الحالة المحفوظة</string>
+    <string name="game_flow_review">انتهى التنفيذ؛ راجع النتيجة والتقرير.</string>
+    <string name="game_flow_closed">أغلقت الشاشة الافتراضية؛ التقرير محفوظ.</string>
+    <string name="game_flow_start">التنفيذ من هذه النقطة</string>
+    <string name="game_flow_close_review">إغلاق الشاشة الافتراضية</string>
+    <string name="game_flow_editor_help">تحفظ التغييرات مراجعة جديدة وتلغي تأكيد الاستقرار. حافظ على المعرفات والتوقعات وتحقق من التسجيلات.</string>
+    <string name="game_flow_parameter_key">مفتاح المعلمة</string>
+    <string name="game_flow_parameter_default">القيمة الافتراضية</string>
+    <string name="game_flow_choices">خيارات مفصولة بـ |</string>
+    <string name="game_flow_add_parameter">إضافة معلمة أو تحديثها</string>
+    <string name="game_flow_placeholder_help">استخدم ${minimumScore} في توقع JSON أو المحدد. لا تستبدل معرفات التسجيل وحقول البروتوكول.</string>
+    <string name="game_flow_takeover">استلام حالة غير مغطاة</string>
+    <string name="game_flow_takeover_help">فعل لكل خطوة واختر تسجيلات كاملة. لا يستعاد إلا فقدان عقدة Poco المطلوبة قبل الإدخال الأصلي. لا استلام أثناء إعادة الضبط أو بعد فشل التحقق أو إدخال جزئي.</string>
+    <string name="game_flow_takeover_goal">هدف الاستعادة</string>
+    <string name="game_flow_plan_json">JSON الحالة الكامل</string>
+</resources>

@@ -24,15 +24,22 @@ import kotlin.math.roundToInt
 internal fun GameReplayPreview(state: GameMacroState) {
     val frame by GameMacroRuntime.preview.collectAsState()
     val interactive = state.status == "replay_ready" && !state.preparationInput
-    var gestureTooLong by remember(state.displayId) { mutableStateOf(false) }
+    GameTouchPreview(frame, state.displayId, interactive, GameMacroRuntime::prepareGesture,
+        state.status in setOf("replay_ready", "replay_review"))
+}
+
+@Composable
+internal fun GameTouchPreview(frame: android.graphics.Bitmap?, displayId: Int, interactive: Boolean,
+                              onGesture: (GameTimeline) -> Unit, showMissing: Boolean = true) {
+    var gestureTooLong by remember(displayId) { mutableStateOf(false) }
     val bmp = frame
     if (bmp == null) {
-        if (state.status in setOf("replay_ready", "replay_review")) FooterNote(stringResource(R.string.game_macro_preview_missing))
+        if (showMissing) FooterNote(stringResource(R.string.game_macro_preview_missing))
         return
     }
     Image(bmp.asImageBitmap(), stringResource(R.string.game_macro_preview),
         Modifier.fillMaxWidth().aspectRatio(bmp.width.toFloat() / bmp.height).testTag("game-macro-preview")
-            .then(if (!interactive) Modifier else Modifier.pointerInput(state.displayId, interactive) {
+            .then(if (!interactive) Modifier else Modifier.pointerInput(displayId, interactive) {
                 awaitEachGesture {
                     val down = awaitFirstDown(requireUnconsumed = false); down.consume()
                     fun point(x: Float, y: Float) = GamePoint((x / size.width * 999).roundToInt().coerceIn(0, 999),
@@ -56,7 +63,7 @@ internal fun GameReplayPreview(state: GameMacroState) {
                         lastPoint = next
                     }
                     gestureTooLong = invalid
-                    if (ended && !invalid) GameMacroRuntime.prepareGesture(GameTimeline(events))
+                    if (ended && !invalid) onGesture(GameTimeline(events))
                 }
             }), contentScale = ContentScale.Fit)
     if (gestureTooLong) FooterNote(stringResource(R.string.game_macro_gesture_limit))

@@ -85,4 +85,61 @@ class GameTestStoreTest {
         val s = GameTestStore(temp.root).state.value
         assertTrue(s.cases.isEmpty()); assertTrue(s.history.isEmpty()); assertTrue(s.knowledge.isEmpty()); assertTrue(s.poco.isEmpty())
     }
+    private fun stableReport(c: GameTestCase) = report().copy(snapshot = buildJsonObject {
+        put("case", Json.encodeToJsonElement(c)); put("templateHash", c.templateHash())
+        put("profile", "profile"); put("poco", "poco"); put("recordings", JsonArray(emptyList()))
+        put("gameVersion", 10); put("device", "Maker/device"); put("androidSdk", 35)
+        putJsonObject("target") { put("displayId", 2); put("taskId", 4); put("width", 1920); put("height", 1080); put("rotation", 0)
+            put("layout", Json.encodeToJsonElement(GameReplayLayout(320, GameViewport(0, 0, 1920, 1080)))) }
+    })
+    @Test fun presetsPersistAndInvalidOverridesNeverOverwriteFiles() {
+        val store = GameTestStore(temp.root); val c = store.saveCase(plan().copy(variables = mapOf("level" to "1")))
+        store.savePreset(GameTestPreset("p", c.id, "Level 2", variables = mapOf("level" to "2")))
+        val before = File(temp.root, "game-tests.json").readText()
+        assertThrows(IllegalArgumentException::class.java) { store.savePreset(GameTestPreset("p", c.id, "Wrong", variables = mapOf("unknown" to "2"))) }
+        assertEquals(before, File(temp.root, "game-tests.json").readText())
+        assertEquals("2", GameTestStore(temp.root).state.value.presets.single().variables["level"])
+        store.removeCase(c.id); assertTrue(store.state.value.presets.isEmpty())
+    }
+    @Test fun humanConfirmationRequiresZeroModelPassingCurrentRevision() {
+        val store = GameTestStore(temp.root); val c = store.saveCase(plan())
+        store.saveReport(stableReport(c)); store.confirmStable("run")
+        assertEquals(c.templateHash(), GameTestStore(temp.root).state.value.approvals.single().context.templateHash)
+        for (r in listOf(stableReport(c).copy(modelCalls = 1), stableReport(c).copy(outcome = GameTestOutcome.Failed),
+            stableReport(c).copy(labelledOutcome = GameTestOutcome.Failed))) {
+            store.saveReport(r)
+            assertThrows(IllegalArgumentException::class.java) { store.confirmStable("run") }
+        }
+    }
+    @Test fun editOrHumanFailedLabelRevokesConfirmationButNotReports() {
+        val store = GameTestStore(temp.root); val c = store.saveCase(plan())
+        store.saveReport(stableReport(c)); store.confirmStable("run")
+        store.label("run", GameTestOutcome.Failed); assertTrue(store.state.value.approvals.isEmpty())
+        store.label("run", GameTestOutcome.Passed); store.confirmStable("run")
+        store.saveCase(c.copy(name = "Edited")); assertTrue(store.state.value.approvals.isEmpty())
+        assertEquals(1, store.state.value.history.size)
+        assertThrows(IllegalArgumentException::class.java) { store.confirmStable("run") }
+    }
+    @Test fun exportsAndImportsCannotTransferHumanTrustToAnotherDevice() {
+        val store = GameTestStore(temp.root); val c = store.saveCase(plan())
+        store.saveReport(stableReport(c)); store.confirmStable("run")
+        val exported = Json.decodeFromString<GameTestSaved>(store.export("demo")); assertTrue(exported.approvals.isEmpty())
+        val foreign = GameTestSaved(cases = listOf(c), approvals = store.state.value.approvals)
+        val another = GameTestStore(temp.newFolder())
+        assertThrows(IllegalArgumentException::class.java) { another.importArchive(Json.encodeToString(foreign), GameProfile("demo", "Demo", "com.example.game"), emptyList()) }
+    }
+    @Test fun parameterDeclarationEditsDropOnlyInvalidPresets() {
+        val store = GameTestStore(temp.root); val c = store.saveCase(plan().copy(variables = mapOf("level" to "1")))
+        store.savePreset(GameTestPreset("p", c.id, "Level", variables = mapOf("level" to "2")))
+        store.saveCase(c.copy(variables = emptyMap()))
+        assertTrue(store.state.value.presets.isEmpty())
+    }
+    @Test fun copiesHaveUniqueNamesAndDoNotInheritConfirmation() {
+        val store = GameTestStore(temp.root); val c = store.saveCase(plan())
+        store.saveReport(stableReport(c)); store.confirmStable("run")
+        val first = store.duplicateCase(c.id); val second = store.duplicateCase(c.id)
+        assertEquals("Test (2)", first.name); assertEquals("Test (3)", second.name)
+        assertNotEquals(c.id, first.id); assertEquals(c.steps, first.steps)
+        assertEquals(listOf(c.id), store.state.value.approvals.map { it.context.caseId })
+    }
 }

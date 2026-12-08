@@ -76,6 +76,7 @@ fun GameTestObservation.decisionState(goal: String, image: JsonObject? = null): 
     val goal: String? = null, val candidates: List<String> = emptyList(),
     val before: List<GameCheck> = emptyList(), val after: List<GameCheck> = emptyList(),
     val fallback: String? = null,
+    val takeover: GameTakeover? = null,
 ) {
     fun validate() {
         testId(id); require(description.isNotBlank() && description.length <= 500 && before.size <= 8 && after.size <= 8) { "step" }
@@ -92,6 +93,8 @@ fun GameTestObservation.decisionState(goal: String, image: JsonObject? = null): 
         recording?.let(::testId); fallback?.let(::testId); candidates.forEach(::testId)
         skill?.let { require(it.matches(Regex("[a-z_]{1,40}"))) { "skill" } }
         require(fallback == null || action == GameTestAction.Replay) { "fallback_action" }
+        takeover?.validate()
+        require(takeover == null || action in setOf(GameTestAction.Tap, GameTestAction.Replay, GameTestAction.Skill)) { "takeover_action" }
     }
 }
 @Serializable data class GameTestCase(
@@ -100,6 +103,7 @@ fun GameTestObservation.decisionState(goal: String, image: JsonObject? = null): 
     val start: List<GameCheck>, val reset: List<GameTestStep> = emptyList(),
     val assertions: List<GameCheck>, val failureChecks: List<GameCheck> = emptyList(),
     val budgetMs: Int = 60000, val resetEachRound: Boolean = true, val retryObservation: Int = 1,
+    val parameters: Map<String, GameParameterSpec> = emptyMap(),
 ) {
     fun validate() {
         testId(id); testId(profileId)
@@ -107,6 +111,8 @@ fun GameTestObservation.decisionState(goal: String, image: JsonObject? = null): 
         require(steps.size in 1..40 && reset.size <= 12 && start.size in 1..8 && assertions.size in 1..16 && failureChecks.size <= 8) { "test_checks" }
         require(retryObservation in 0..2 && variables.size <= 16) { "test_retry" }
         variables.forEach { (k, v) -> require(k.matches(Regex("[A-Za-z][A-Za-z0-9_]{0,39}")) && v.length <= 200) { "variable" } }
+        require(parameters.keys.all { it in variables }) { "unknown_parameter" }
+        parameters.forEach { (key, spec) -> spec.validate(); require(spec.accepts(variables.getValue(key))) { "parameter_value:$key" } }
         (steps + reset).forEach(GameTestStep::validate)
         require((steps + reset).map { it.id }.distinct().size == steps.size + reset.size) { "duplicate_step" }
         (start + assertions + failureChecks).forEach(GameCheck::validate)
@@ -116,17 +122,20 @@ fun GameTestObservation.decisionState(goal: String, image: JsonObject? = null): 
     fun bind(overrides: Map<String, String>): GameTestCase {
         require(overrides.keys.all { it in variables } && overrides.values.all { it.length <= 200 }) { "unknown_variable" }
         val values = variables + overrides
+        parameters.forEach { (key, spec) -> require(spec.accepts(values.getValue(key))) { "parameter_value:$key" } }
         fun text(s: String) = Regex("\\$\\{([A-Za-z][A-Za-z0-9_]*)}").replace(s) { m -> values[m.groupValues[1]] ?: error("missing_variable") }
         fun selector(s: GameSelector?) = s?.copy(name = text(s.name), path = text(s.path), text = text(s.text))
-        fun check(c: GameCheck) = c.copy(selector = selector(c.selector), expected = text(c.expected), description = text(c.description))
-        fun step(s: GameTestStep) = s.copy(description = text(s.description), selector = selector(s.selector), goal = s.goal?.let(::text), before = s.before.map(::check), after = s.after.map(::check))
+        fun check(c: GameCheck) = c.copy(selector = selector(c.selector), expected = text(c.expected), description = text(c.description)).also {
+            if (it.kind in setOf(GameCheckKind.GreaterOrEqual, GameCheckKind.LessOrEqual)) require(it.expected.toDoubleOrNull()?.isFinite() == true) { "numeric_expectation_invalid" }
+        }
+        fun step(s: GameTestStep) = s.copy(description = text(s.description), selector = selector(s.selector), goal = s.goal?.let(::text), before = s.before.map(::check), after = s.after.map(::check), takeover = s.takeover?.copy(goal = text(s.takeover.goal)))
         return copy(variables = values, steps = steps.map(::step), reset = reset.map(::step), start = start.map(::check), assertions = assertions.map(::check), failureChecks = failureChecks.map(::check)).also(GameTestCase::validate)
     }
     fun references(profile: GameProfile, recordings: List<GameRecording>) {
         require(profile.id == profileId) { "test_profile" }
         (steps + reset).forEach { s ->
             s.skill?.let { require(it in profile.skills()) { "unknown_skill" } }
-            listOfNotNull(s.recording, s.fallback).plus(s.candidates).forEach { id ->
+            listOfNotNull(s.recording, s.fallback).plus(s.candidates).plus(s.takeover?.candidates.orEmpty()).forEach { id ->
                 require(recordings.any { it.id == id && it.profileId == profileId && it.packageName == profile.packageName }) { "recording_unavailable" }
             }
         }

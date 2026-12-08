@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ a6724307af56 -->
+<!-- translated-from: README.md @ 38d1b5c738d7 -->
 
 <p align="center"><img src="../media/lxgameqa-icon.png" alt="LxGameQA" width="96" /></p>
 
@@ -35,6 +35,8 @@ Asistanın sanal ekranında aynı başlangıç ve düzeni hazırlayıp adıyla o
 En fazla üç temas, kayıt başına 120 saniye ve 6000 olay; oynatma başına on tekrar ve toplam 120 saniye. helper tek bir doğrudan Type-B aygıta erişmelidir. `replay_complete` yalnızca giriş teslimidir, `gameplayVerified=false` olur. [Kayıt rehberi](../LXGAMEQA_RECORDING.md).
 
 ## Kaydedilmiş oyun testleri ve Poco
+
+0.1.56, sohbetsiz doğrudan çalıştırma, tür kontrollü parametreler ve ön ayarlar, insan doğrulamalı kapsamlar ve kayıtlı adaylardan sınırlı Jev devralması ekler. Deterministik yürütme model isteği yapmaz. Visual ve Adaptive için açık AI izni ve ortak sınır gerekir. Doğrulama hatası ve kısmi girişten sonra otomatik kurtarma yapılmaz.[Kayıtlı akış kılavuzuna](../LXGAMEQA_SAVED_FLOWS.md) bakın.
 
 0.1.55 sürümü proje başına oyun testleri ekler. Bir kaydı başlangıç koşulu ve bağımsız beklenen sonuçla kaydedip sohbetten görev sanal ekranında çalıştırabilirsiniz. Değişkenler, düğüm dokunuşları, koşullu bekleme, kayıtlı beceriler ve sınırlı Jev seçimi desteklenir. Tekrarlarda sıfırlama ve başlangıç doğrulaması gerekir. Eksik, eski, belirsiz veya eşlenmemiş kanıt doğrulanmamış kalır; girişin tamamlanması testi geçirmez.
 

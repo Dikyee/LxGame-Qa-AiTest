@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ a6724307af56 -->
+<!-- translated-from: README.md @ 38d1b5c738d7 -->
 
 <p align="center"><img src="../media/lxgameqa-icon.png" alt="LxGameQA" width="96" /></p>
 
@@ -35,6 +35,8 @@ System One 使用 Bearer 與 `state`；圖像決策需介面支援結構化圖�
 最多三指、單條 120 秒／6000 事件；最多十次重複及累計 120 秒。helper 需能讀取唯一直接連接的 Type-B 裝置。`replay_complete` 僅表示输入投遞，`gameplayVerified=false`。見[錄製指南](../LXGAMEQA_RECORDING.md)。
 
 ## 遊戲測試用例與 Poco
+
+0.1.56 新增 App 內直接執行、類型參數與具名預設、人工確認的穩定流程範圍，以及有限 Jev 候選錄製接管。確定性模式不發模型請求；截圖及自適應步驟需要明確授權 AI 並共用請求上限。斷言失敗及部分輸入後不自動接管或重跑。參閱[固化流程指南](../LXGAMEQA_SAVED_FLOWS.md)。
 
 0.1.55 新增專案內「遊戲測試」。從錄製建立用例，填寫起點及獨立預期，再讓聊天於任務虛擬螢幕執行已儲存用例。多步驟支援變數、節點點擊、條件等待、錄製技能及有限 Jev 選擇。多輪必須先復位並驗證起點；證據缺失、過期、歧義或未綁定保持未驗證，輸入投遞完成本身不代表測試通過。
 

@@ -38,6 +38,8 @@ internal fun GameTestingScreen(profile: GameProfile, onBack: () -> Unit) {
     val recordings by GameRecordingStore.get(context).state.collectAsState()
     val clipboard = LocalClipboardManager.current
     var editor by remember { mutableStateOf(false) }
+    var runningCase by remember { mutableStateOf<GameTestCase?>(null) }
+    var editingCase by remember { mutableStateOf<GameTestCase?>(null) }
     var report by remember { mutableStateOf<GameTestReport?>(null) }
     var notice by remember { mutableStateOf<String?>(null) }
     var inspecting by remember { mutableStateOf(false) }
@@ -79,6 +81,8 @@ internal fun GameTestingScreen(profile: GameProfile, onBack: () -> Unit) {
         }; return
     }
     report?.let { selected -> GameTestReportScreen(selected, store, { report = null }) { outcome -> operation { store.label(selected.id, outcome) } }; return }
+    runningCase?.let { c -> GameCaseRunScreen(c, profile, store, { runningCase = null }); return }
+    editingCase?.let { c -> GameCaseEditor(c, profile, recordings.recordings.filter { it.profileId == profile.id }, store, { editingCase = null }); return }
     PageScaffold(stringResource(R.string.game_test_title), onBack) {
         FooterNote(stringResource(R.string.game_test_help))
         store.loadError?.let { FooterNote(stringResource(R.string.game_test_archive_error), color = MikaTheme.colors.bad) }
@@ -130,6 +134,16 @@ internal fun GameTestingScreen(profile: GameProfile, onBack: () -> Unit) {
         cases.forEach { c ->
             GroupCard {
                 ListRow(MikaIcons.Phone, c.name, stringResource(R.string.game_test_case_summary, c.steps.size, c.assertions.size), first = true) {}
+                FooterNote(stringResource(if (c.requiresAi()) R.string.game_flow_needs_ai else R.string.game_flow_deterministic))
+                saved.approvals.find { it.context.caseId == c.id }?.let { a ->
+                    FooterNote(stringResource(R.string.game_flow_approved_scope, a.context.gameVersion, a.context.device))
+                    TextButton({ operation { store.revokeStable(c.id) } }) { Text(stringResource(R.string.game_flow_revoke)) }
+                }
+                RowActions {
+                    MikaButton(stringResource(R.string.game_flow_run), { runningCase = c }, size = ButtonSize.Small)
+                    MikaButton(stringResource(R.string.game_flow_edit), { editingCase = c }, size = ButtonSize.Small, kind = ButtonKind.Tonal)
+                    MikaButton(stringResource(R.string.game_flow_duplicate), { operation { store.duplicateCase(c.id) } }, size = ButtonSize.Small, kind = ButtonKind.Tonal)
+                }
                 val sample = stringResource(R.string.game_test_run_sample, c.name)
                 TextButton({ clipboard.setText(AnnotatedString(sample)) }) { Text(stringResource(R.string.game_test_copy_run)) }
                 TextButton({ clipboard.setText(AnnotatedString(Json.encodeToString(c))) }) { Text(stringResource(R.string.game_test_copy_case)) }
@@ -141,6 +155,7 @@ internal fun GameTestingScreen(profile: GameProfile, onBack: () -> Unit) {
             TextButton({ importing.launch("application/json") }) { Text(stringResource(R.string.game_test_import)) }
         }
         GroupLabel(stringResource(R.string.game_test_reports))
+        GameDirectTestPanel(profile.id, store) { report = it }
         saved.progress.find { it.profileId == profile.id }?.let { p ->
             FooterNote(stringResource(R.string.game_test_progress, p.round, p.step,
                 if (p.status == "interrupted") stringResource(R.string.game_test_interrupted) else p.status))
@@ -216,6 +231,7 @@ private fun GameTestReportScreen(report: GameTestReport, store: GameTestStore, o
     val clipboard = LocalClipboardManager.current
     val context = LocalContext.current; val scope = rememberCoroutineScope()
     var notice by remember { mutableStateOf<String?>(null) }
+    var confirming by remember { mutableStateOf(false) }
     val savedNotice = stringResource(R.string.game_test_saved)
     val export = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri ->
         if (uri != null) scope.launch {
@@ -225,10 +241,25 @@ private fun GameTestReportScreen(report: GameTestReport, store: GameTestStore, o
     }
     val saved by store.state.collectAsState()
     val current = saved.history.find { it.id == report.id } ?: report
+    if (confirming) AlertDialog(onDismissRequest = { confirming = false },
+        title = { Text(stringResource(R.string.game_flow_confirm_stable)) },
+        text = { Text(stringResource(R.string.game_flow_confirm_help)) },
+        confirmButton = { TextButton({
+            confirming = false
+            scope.launch {
+                try { withContext(Dispatchers.IO) { store.confirmStable(current.id) }; notice = savedNotice }
+                catch (e: CancellationException) { throw e } catch (e: Exception) { notice = testUiError(context, e) }
+            }
+        }) { Text(stringResource(R.string.game_flow_confirm_stable)) } },
+        dismissButton = { TextButton({ confirming = false }) { Text(stringResource(R.string.cancel)) } })
     PageScaffold(stringResource(R.string.game_test_report_details), onBack) {
         FooterNote("${stringResource(outcomeText(current.outcome))}: ${current.reason}")
         FooterNote(stringResource(R.string.game_test_report_metrics, current.elapsedMs, current.eventsSent, current.modelCalls))
         FooterNote("SHA-256: ${current.configHash}")
+        if (current.outcome == GameTestOutcome.Passed && current.modelCalls == 0 && gameStableContext(current.snapshot) != null) {
+            TextButton({ confirming = true }) { Text(stringResource(R.string.game_flow_confirm_stable)) }
+            FooterNote(stringResource(R.string.game_flow_confirm_help))
+        }
         TextButton({ clipboard.setText(AnnotatedString(Json.encodeToString(current))) }) { Text(stringResource(R.string.game_macro_copy_report)) }
         TextButton({ export.launch("LxGameQA-${current.id}-report.zip") }) { Text(stringResource(R.string.game_test_export_report)) }
         notice?.let { FooterNote(it) }

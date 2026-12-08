@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_flow_notification">Выполняется сохранённый тест игры; остановка через уведомление</string>
+    <string name="game_flow_run">Запустить тест</string>
+    <string name="game_flow_edit">Изменить сценарий</string>
+    <string name="game_flow_duplicate">Дублировать</string>
+    <string name="game_flow_deterministic">Детерминированный тест: выполнение возможно без запросов к модели.</string>
+    <string name="game_flow_needs_ai">Тест содержит визуальные проверки или шаги Adaptive и требует ИИ.</string>
+    <string name="game_flow_approved_scope">Подтверждено человеком: версия %1$d · %2$s; параметры и разметка также должны совпадать.</string>
+    <string name="game_flow_revoke">Отозвать подтверждение</string>
+    <string name="game_flow_confirm_stable">Подтвердить стабильный сценарий</string>
+    <string name="game_flow_confirm_help">Подтвердите, что лично проверили успешный запуск без запросов к модели. Это относится только к данному тесту, версии игры, устройству, разметке, записям и параметрам. Редактирование отменяет подтверждение.</string>
+    <string name="game_flow_run_help">Подготовьте отдельный виртуальный экран и проверьте начало для запуска без чата. Остановка через уведомление; служба работает после выхода со страницы.</string>
+    <string name="game_flow_parameters">Параметры</string>
+    <string name="game_flow_no_parameters">Параметры не объявлены. Добавьте их в редакторе.</string>
+    <string name="game_flow_rounds">Повторы</string>
+    <string name="game_flow_allow_ai">Разрешить ограниченный ИИ</string>
+    <string name="game_flow_model_limit">Лимит запросов</string>
+    <string name="game_flow_takeover_limit">Лимит перехватов</string>
+    <string name="game_flow_ai_help">Визуальные проверки и Jev используют общий лимит. Перехват выбирает только сохранённые записи до исходного ввода. Ошибки результатов и частичный ввод сохраняются.</string>
+    <string name="game_flow_require_stable">Требовать подтверждённую область</string>
+    <string name="game_flow_stable_help">Выключено: обычная проверка. Включено: до ввода нужна совпадающая область подтверждения; изменение игры, устройства, разметки, записей или параметров останавливает тест.</string>
+    <string name="game_flow_presets">Наборы параметров</string>
+    <string name="game_flow_preset_name">Имя набора</string>
+    <string name="game_flow_save_preset">Сохранить набор</string>
+    <string name="game_flow_prepare">Подготовить виртуальный экран</string>
+    <string name="game_flow_paused">Управление остановлено. Включите его снова в настройках автоматизации игр.</string>
+    <string name="game_flow_ai_required">Включите ограниченный ИИ или удалите визуальные и Adaptive шаги.</string>
+    <string name="game_flow_preparing">Подготовка виртуального экрана…</string>
+    <string name="game_flow_ready">Подготовьте начало в предпросмотре и подтвердите запуск. Жесты отправляются только на виртуальный экран.</string>
+    <string name="game_flow_running">Выполняется сохранённый тест</string>
+    <string name="game_flow_review">Выполнение завершено; проверьте результат и отчёт.</string>
+    <string name="game_flow_closed">Виртуальный экран закрыт; отчёт сохранён.</string>
+    <string name="game_flow_start">Запустить с этой точки</string>
+    <string name="game_flow_close_review">Закрыть виртуальный экран</string>
+    <string name="game_flow_editor_help">Изменения сохраняют новую редакцию и отменяют подтверждение. Сохраните ID и ожидания; проверьте ссылки на записи.</string>
+    <string name="game_flow_parameter_key">Ключ параметра</string>
+    <string name="game_flow_parameter_default">Значение по умолчанию</string>
+    <string name="game_flow_choices">Варианты через |</string>
+    <string name="game_flow_add_parameter">Добавить или обновить параметр</string>
+    <string name="game_flow_placeholder_help">Используйте ${minimumScore} в ожидании или селекторе JSON. ID записей и поля протокола не заменяются.</string>
+    <string name="game_flow_takeover">Перехват неизвестного состояния</string>
+    <string name="game_flow_takeover_help">Включайте для каждого шага и выбирайте полные записи. Восстановление возможно только при отсутствии обязательного узла Poco до исходного ввода. Оно запрещено при сбросе, ошибках проверок и частичном вводе.</string>
+    <string name="game_flow_takeover_goal">Цель восстановления</string>
+    <string name="game_flow_plan_json">Полный JSON теста</string>
+</resources>

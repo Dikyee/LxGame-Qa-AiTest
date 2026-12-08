@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ a6724307af56 -->
+<!-- translated-from: README.md @ 38d1b5c738d7 -->
 
 <p align="center"><img src="../media/lxgameqa-icon.png" alt="LxGameQA" width="96" /></p>
 
@@ -35,6 +35,8 @@ System One은 Bearer 인증과 `state`를 사용합니다. 이미지 판단에�
 최대 세 터치, 녹화 120초·6000이벤트, 재생 열 번·총 120초입니다. helper가 유일한 직접 연결 Type-B 장치를 읽을 수 있어야 합니다. `replay_complete`는 입력 전달만 확인하며 `gameplayVerified=false`입니다. [녹화 안내](../LXGAMEQA_RECORDING.md)。
 
 ## 저장된 게임 테스트와 Poco
+
+0.1.56은 채팅 없는 직접 실행, 타입 매개변수와 프리셋, 사람이 확인한 적용 범위, 저장된 후보에서 제한된 Jev 인계를 추가합니다. 결정적 실행은 모델 요청이 0회입니다. 이미지와 Adaptive에는 명시적인 AI 허용 및 공통 제한이 필요합니다. 검증 실패와 부분 입력 후에는 자동 복구하지 않습니다.[저장 흐름 안내](../LXGAMEQA_SAVED_FLOWS.md)를 참고하세요.
 
 0.1.55는 프로젝트별 게임 테스트 화면을 추가합니다. 녹화로 시작 조건과 독립적인 예상 결과를 저장한 뒤 채팅에서 작업 가상 화면으로 실행합니다. 변수, 노드 탭, 조건 대기, 녹화 스킬, 제한된 Jev 선택을 조합할 수 있습니다. 반복에는 초기화와 시작 상태 검증이 필요합니다. 누락되거나 오래되거나 모호하거나 미바인딩된 증거는 미검증으로 남으며, 입력 완료만으로 통과하지 않습니다.
 

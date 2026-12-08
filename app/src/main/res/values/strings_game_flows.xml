@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_flow_notification">Saved game test running; stop from this notification</string>
+    <string name="game_flow_run">Run case</string>
+    <string name="game_flow_edit">Edit flow</string>
+    <string name="game_flow_duplicate">Duplicate</string>
+    <string name="game_flow_deterministic">Deterministic case: execution can make zero model requests.</string>
+    <string name="game_flow_needs_ai">This case includes visual or Adaptive steps and requires AI.</string>
+    <string name="game_flow_approved_scope">Human confirmed: game version %1$d · %2$s; parameters and layout must also match.</string>
+    <string name="game_flow_revoke">Revoke confirmation</string>
+    <string name="game_flow_confirm_stable">Confirm stable flow</string>
+    <string name="game_flow_confirm_help">Confirm that you personally checked this passing, zero model request run. Applies only to this case, game version, device, layout, recordings and parameter values. Editing the case revokes confirmation.</string>
+    <string name="game_flow_run_help">Prepare a dedicated virtual display, verify the start, then run directly without chat. The notification can stop execution; leaving this page keeps the service running.</string>
+    <string name="game_flow_parameters">Parameters</string>
+    <string name="game_flow_no_parameters">No parameters declared. Add them in Edit flow.</string>
+    <string name="game_flow_rounds">Rounds</string>
+    <string name="game_flow_allow_ai">Allow bounded AI</string>
+    <string name="game_flow_model_limit">Model call cap</string>
+    <string name="game_flow_takeover_limit">Takeover cap</string>
+    <string name="game_flow_ai_help">Visual assertions and Jev share this request cap. Takeover uses only candidates explicitly saved in the case, before original input; failed results and partial trajectories are retained.</string>
+    <string name="game_flow_require_stable">Require human confirmed scope</string>
+    <string name="game_flow_stable_help">Off: validate the case normally. On: require a matching human confirmation before input; changed game, device, layout, recordings or parameters stop the run.</string>
+    <string name="game_flow_presets">Parameter presets</string>
+    <string name="game_flow_preset_name">Preset name</string>
+    <string name="game_flow_save_preset">Save preset</string>
+    <string name="game_flow_prepare">Prepare virtual display</string>
+    <string name="game_flow_paused">Game control is stopped. Re-enable it in Game automation settings.</string>
+    <string name="game_flow_ai_required">Enable bounded AI or remove visual and Adaptive steps before direct deterministic execution.</string>
+    <string name="game_flow_preparing">Preparing the virtual display…</string>
+    <string name="game_flow_ready">Prepare the start in this preview, then confirm execution. Gestures are sent only to the virtual display.</string>
+    <string name="game_flow_running">Running saved case</string>
+    <string name="game_flow_review">Run finished; inspect the result and report.</string>
+    <string name="game_flow_closed">Virtual display closed; report retained.</string>
+    <string name="game_flow_start">Start from this point</string>
+    <string name="game_flow_close_review">Close virtual display</string>
+    <string name="game_flow_editor_help">Changes save a new revision and revoke stable confirmation. Keep IDs and authoritative expectations intact; validate actual recording references before saving.</string>
+    <string name="game_flow_parameter_key">Parameter key</string>
+    <string name="game_flow_parameter_default">Default value</string>
+    <string name="game_flow_choices">Choices separated by |</string>
+    <string name="game_flow_add_parameter">Add or update parameter</string>
+    <string name="game_flow_placeholder_help">Use ${minimumScore} in the JSON expectation or selector to reference a declared parameter. Recording IDs and protocol fields are never substituted.</string>
+    <string name="game_flow_takeover">Unexpected state takeover</string>
+    <string name="game_flow_takeover_help">Opt in per step and choose complete recordings. Only a missing required Poco node before any original input can trigger recovery. No takeover during reset or after failed assertions or partial input.</string>
+    <string name="game_flow_takeover_goal">Recovery goal</string>
+    <string name="game_flow_plan_json">Full case JSON</string>
+</resources>

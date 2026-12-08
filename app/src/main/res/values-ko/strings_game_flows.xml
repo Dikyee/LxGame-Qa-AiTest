@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_flow_notification">저장된 게임 테스트 실행 중. 알림에서 중지할 수 있습니다</string>
+    <string name="game_flow_run">테스트 실행</string>
+    <string name="game_flow_edit">흐름 편집</string>
+    <string name="game_flow_duplicate">복제</string>
+    <string name="game_flow_deterministic">결정적 테스트: 실행 중 모델 요청을 0회로 유지할 수 있습니다.</string>
+    <string name="game_flow_needs_ai">이미지 검증 또는 Adaptive 단계가 있어 AI가 필요합니다.</string>
+    <string name="game_flow_approved_scope">수동 확인: 게임 버전 %1$d · %2$s. 매개변수와 레이아웃도 일치해야 합니다.</string>
+    <string name="game_flow_revoke">확인 취소</string>
+    <string name="game_flow_confirm_stable">안정된 흐름 확인</string>
+    <string name="game_flow_confirm_help">통과했고 모델 요청이 0회인 실행을 직접 확인했음을 승인합니다. 이 테스트, 게임 버전, 기기, 레이아웃, 녹화와 매개변수 값에만 적용됩니다. 편집하면 확인이 취소됩니다.</string>
+    <string name="game_flow_run_help">전용 가상 화면에서 시작점을 준비한 후 채팅 없이 실행합니다. 알림에서 중지할 수 있고 페이지를 떠나도 서비스는 계속됩니다.</string>
+    <string name="game_flow_parameters">매개변수</string>
+    <string name="game_flow_no_parameters">선언된 매개변수가 없습니다. 흐름 편집에서 추가하세요.</string>
+    <string name="game_flow_rounds">실행 횟수</string>
+    <string name="game_flow_allow_ai">제한된 AI 허용</string>
+    <string name="game_flow_model_limit">모델 요청 제한</string>
+    <string name="game_flow_takeover_limit">인계 횟수 제한</string>
+    <string name="game_flow_ai_help">이미지 검증과 Jev가 요청 제한을 공유합니다. 인계는 저장된 후보 녹화만 사용하며 원래 단계 입력 전에만 가능합니다. 실패 결과와 부분 입력은 유지합니다.</string>
+    <string name="game_flow_require_stable">수동 확인 범위 일치 요구</string>
+    <string name="game_flow_stable_help">끄면 일반 검증을 수행합니다. 켜면 입력 전에 확인 범위가 일치해야 합니다. 게임, 기기, 레이아웃, 녹화 또는 매개변수가 다르면 중지합니다.</string>
+    <string name="game_flow_presets">매개변수 프리셋</string>
+    <string name="game_flow_preset_name">프리셋 이름</string>
+    <string name="game_flow_save_preset">프리셋 저장</string>
+    <string name="game_flow_prepare">가상 화면 준비</string>
+    <string name="game_flow_paused">게임 제어가 중지되었습니다. 게임 자동화 설정에서 다시 활성화하세요.</string>
+    <string name="game_flow_ai_required">제한된 AI를 켜거나 이미지 및 Adaptive 단계를 제거하세요.</string>
+    <string name="game_flow_preparing">가상 화면 준비 중…</string>
+    <string name="game_flow_ready">미리보기에서 시작점을 준비한 후 실행을 확인하세요. 제스처는 가상 화면으로만 전송됩니다.</string>
+    <string name="game_flow_running">저장된 테스트 실행 중</string>
+    <string name="game_flow_review">실행 완료. 화면과 보고서를 확인하세요.</string>
+    <string name="game_flow_closed">가상 화면을 닫았습니다. 보고서는 보존됩니다.</string>
+    <string name="game_flow_start">현재 시작점에서 실행</string>
+    <string name="game_flow_close_review">가상 화면 닫기</string>
+    <string name="game_flow_editor_help">변경하면 새 수정본을 저장하고 안정 확인을 취소합니다. ID와 명시된 기대를 유지하고 실제 녹화 참조를 확인하세요.</string>
+    <string name="game_flow_parameter_key">매개변수 키</string>
+    <string name="game_flow_parameter_default">기본값</string>
+    <string name="game_flow_choices">선택지는 |로 구분</string>
+    <string name="game_flow_add_parameter">매개변수 추가 또는 갱신</string>
+    <string name="game_flow_placeholder_help">JSON 기대값 또는 선택자에서 ${minimumScore}를 사용하세요. 녹화 ID와 프로토콜 필드는 치환하지 않습니다.</string>
+    <string name="game_flow_takeover">미지원 상태 인계</string>
+    <string name="game_flow_takeover_help">단계별로 허용하고 완전한 녹화를 선택하세요. 원래 입력 전에 필수 Poco 노드가 없을 때만 복구합니다. 초기화, 검증 실패 또는 부분 입력 후에는 인계하지 않습니다.</string>
+    <string name="game_flow_takeover_goal">복구 목표</string>
+    <string name="game_flow_plan_json">전체 테스트 JSON</string>
+</resources>

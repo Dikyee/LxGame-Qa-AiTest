@@ -5,6 +5,14 @@ Original version: 0.1.49, version code 50. Changes dated 2026-11-20.
 
 ## Changes
 
+- 0.1.56 (2026-12-09): added direct saved-case execution in a dedicated foreground virtual-screen
+  service; typed parameter validation and named presets; human-confirmed scopes tied to case/game/device/
+  layout/recording/parameter hashes; and explicitly saved, bounded Jev takeover before any original input.
+  Default direct mode makes no model requests. Assertions and decisions share a request budget.
+  Case edits revoke stability confirmation; imports cannot grant trust. Failed assertions and partial
+  trajectories never trigger automatic takeover. Existing recordings, branding, hidden settings, licenses,
+  applicationId and stop protection are preserved. One universal APK; device testing remains user-owned.
+
 - 0.1.55: added the A–G game-testing workflow: combined guarded frame/Poco observation, typed saved
   cases, independent assertions and bounded evidence, hybrid recorded/node/Jev skill execution,
   project knowledge and persistent checkpoints, verified resets with classified retries, and frozen

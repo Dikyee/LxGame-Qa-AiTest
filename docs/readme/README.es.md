@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ a6724307af56 -->
+<!-- translated-from: README.md @ 38d1b5c738d7 -->
 
 <p align="center"><img src="../media/lxgameqa-icon.png" alt="LxGameQA" width="96" /></p>
 
@@ -35,6 +35,8 @@ Prepara el mismo estado y disposición en la pantalla del asistente y pide una r
 Máximo tres contactos, 120 segundos y 6000 eventos por registro; diez repeticiones y 120 segundos totales. El helper necesita acceso a una única pantalla táctil directa Type-B. `replay_complete` confirma entrada, con `gameplayVerified=false`. [Guía](../LXGAMEQA_RECORDING.md).
 
 ## Pruebas guardadas y Poco
+
+La versión 0.1.56 añade ejecución directa sin chat, parámetros con tipos y preajustes, ámbitos confirmados por personas y recuperación Jev limitada a grabaciones guardadas. La ejecución determinista no solicita modelos; Visual y Adaptive exigen permiso de IA y comparten un límite. No se recuperan automáticamente verificaciones fallidas ni entradas parciales. Consulta [la guía de flujos guardados](../LXGAMEQA_SAVED_FLOWS.md).
 
 La versión 0.1.55 añade pruebas por proyecto. Guarda una grabación con una condición inicial y un resultado esperado independiente; pide al chat que ejecute el caso en su pantalla virtual. Combina variables, pulsaciones de nodos, esperas condicionales, habilidades grabadas y selección limitada con Jev. Las repeticiones exigen reinicio y comprobación del inicio. Las evidencias ausentes, antiguas, ambiguas o sin vincular quedan sin verificar: completar la reproducción no basta para aprobar.
 

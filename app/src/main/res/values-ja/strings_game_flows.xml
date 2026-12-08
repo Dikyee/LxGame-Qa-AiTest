@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_flow_notification">保存済みゲームテストを実行中。通知から停止できます</string>
+    <string name="game_flow_run">ケースを実行</string>
+    <string name="game_flow_edit">フローを編集</string>
+    <string name="game_flow_duplicate">ケースを複製</string>
+    <string name="game_flow_deterministic">決定的なケース：実行時のモデル要求をゼロにできます。</string>
+    <string name="game_flow_needs_ai">画像検証または Adaptive 手順があり、AI が必要です。</string>
+    <string name="game_flow_approved_scope">人が確認済み：ゲーム版 %1$d · %2$s。パラメータとレイアウトも一致が必要です。</string>
+    <string name="game_flow_revoke">確認を取り消す</string>
+    <string name="game_flow_confirm_stable">安定フローを確認</string>
+    <string name="game_flow_confirm_help">合格しモデル要求がゼロの実行を自分で確認したことを承認します。このケース、ゲーム版、端末、レイアウト、録画、パラメータ値にのみ適用します。編集すると確認を取り消します。</string>
+    <string name="game_flow_run_help">専用仮想画面で開始位置を準備し、チャットを使わず実行します。通知から停止できます。このページを離れてもサービスは継続します。</string>
+    <string name="game_flow_parameters">パラメータ</string>
+    <string name="game_flow_no_parameters">パラメータ未定義。フロー編集で追加できます。</string>
+    <string name="game_flow_rounds">実行回数</string>
+    <string name="game_flow_allow_ai">制限付き AI を許可</string>
+    <string name="game_flow_model_limit">モデル要求の上限</string>
+    <string name="game_flow_takeover_limit">引き継ぎの上限</string>
+    <string name="game_flow_ai_help">画像検証と Jev は要求上限を共有します。引き継ぎはケースに保存した候補録画のみで、元手順の入力前に行います。結果の失敗や一部入力を保持します。</string>
+    <string name="game_flow_require_stable">人が確認した範囲の一致を要求</string>
+    <string name="game_flow_stable_help">オフは通常の検証。オンは入力前に人の確認と一致が必要です。ゲーム、端末、レイアウト、録画、パラメータの変更で停止します。</string>
+    <string name="game_flow_presets">パラメータプリセット</string>
+    <string name="game_flow_preset_name">プリセット名</string>
+    <string name="game_flow_save_preset">プリセットを保存</string>
+    <string name="game_flow_prepare">仮想画面を準備</string>
+    <string name="game_flow_paused">ゲーム操作が停止中です。ゲーム自動化設定で再び有効にしてください。</string>
+    <string name="game_flow_ai_required">制限付き AI を有効にするか、画像検証と Adaptive 手順を削除してください。</string>
+    <string name="game_flow_preparing">仮想画面を準備中…</string>
+    <string name="game_flow_ready">プレビューで開始位置を準備して実行を確認してください。ジェスチャーは仮想画面のみに送ります。</string>
+    <string name="game_flow_running">保存したケースを実行中</string>
+    <string name="game_flow_review">実行完了。画面とレポートを確認できます。</string>
+    <string name="game_flow_closed">仮想画面を閉じました。レポートは保存済みです。</string>
+    <string name="game_flow_start">現在位置から実行</string>
+    <string name="game_flow_close_review">仮想画面を閉じる</string>
+    <string name="game_flow_editor_help">変更は新しい改訂として保存し安定確認を取り消します。ID と明示した期待を保持し、録画の参照を確認してください。</string>
+    <string name="game_flow_parameter_key">パラメータキー</string>
+    <string name="game_flow_parameter_default">既定値</string>
+    <string name="game_flow_choices">選択肢は | で区切る</string>
+    <string name="game_flow_add_parameter">パラメータを追加・更新</string>
+    <string name="game_flow_placeholder_help">JSON の期待値やセレクターで ${minimumScore} を使います。録画 ID やプロトコル項目は置換しません。</string>
+    <string name="game_flow_takeover">未対応状態の引き継ぎ</string>
+    <string name="game_flow_takeover_help">手順ごとに有効化し完全な録画を選択します。元入力前の必須 Poco ノード欠落時のみ回復できます。リセット、検証失敗、一部入力後は引き継ぎません。</string>
+    <string name="game_flow_takeover_goal">回復目標</string>
+    <string name="game_flow_plan_json">ケース全体の JSON</string>
+</resources>

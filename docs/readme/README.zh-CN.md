@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ a6724307af56 -->
+<!-- translated-from: README.md @ 38d1b5c738d7 -->
 
 <p align="center"><img src="../media/lxgameqa-icon.png" alt="LxGameQA" width="96" /></p>
 
@@ -66,6 +66,8 @@ System One 自定义接口使用 Bearer 鉴权与 `state` 字段。文字探测�
 `replay_complete` 仅确认输入投递，`gameplayVerified=false`，不证明角色到达目标。见[录制回放指南](../LXGAMEQA_RECORDING.md)。
 
 ## 游戏测试用例与 Poco
+
+0.1.56 新增 App 内直接运行、类型参数与具名预设、人工确认的稳定流程范围，以及有限 Jev 候选录制接管。确定性模式执行阶段不发模型请求；截图和自适应步骤需要明确授权 AI 并共用请求上限。断言失败及部分输入后不自动接管或重跑。详见[固化流程指南](../LXGAMEQA_SAVED_FLOWS.md)。
 
 0.1.55 新增项目内「游戏测试」。从录制创建用例，填写起点与独立预期，再让聊天在任务虚拟屏运行已保存用例。多步骤支持变量、节点点击、条件等待、录制技能和有界 Jev 选择。多轮必须先复位并验证起点；证据缺失、过期、歧义或未绑定保持未验证，回放投递完成本身不代表测试通过。
 

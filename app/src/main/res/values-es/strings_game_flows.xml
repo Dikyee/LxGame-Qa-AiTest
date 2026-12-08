@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_flow_notification">Prueba de juego en curso; detener desde la notificación</string>
+    <string name="game_flow_run">Ejecutar caso</string>
+    <string name="game_flow_edit">Editar flujo</string>
+    <string name="game_flow_duplicate">Duplicar</string>
+    <string name="game_flow_deterministic">Caso determinista: la ejecución puede hacer cero solicitudes al modelo.</string>
+    <string name="game_flow_needs_ai">Este caso incluye verificación visual o pasos Adaptive y requiere IA.</string>
+    <string name="game_flow_approved_scope">Confirmado: versión %1$d · %2$s; también deben coincidir parámetros y diseño.</string>
+    <string name="game_flow_revoke">Revocar confirmación</string>
+    <string name="game_flow_confirm_stable">Confirmar flujo estable</string>
+    <string name="game_flow_confirm_help">Confirma que revisaste personalmente esta ejecución aprobada sin solicitudes al modelo. Solo aplica a este caso, versión, dispositivo, diseño, grabaciones y parámetros. Editarlo revoca la confirmación.</string>
+    <string name="game_flow_run_help">Prepara una pantalla virtual y verifica el inicio para ejecutar sin chat. Detén desde la notificación; el servicio continúa al salir de esta página.</string>
+    <string name="game_flow_parameters">Parámetros</string>
+    <string name="game_flow_no_parameters">No hay parámetros. Añádelos en Editar flujo.</string>
+    <string name="game_flow_rounds">Rondas</string>
+    <string name="game_flow_allow_ai">Permitir IA limitada</string>
+    <string name="game_flow_model_limit">Límite de solicitudes</string>
+    <string name="game_flow_takeover_limit">Límite de recuperaciones</string>
+    <string name="game_flow_ai_help">Las verificaciones visuales y Jev comparten el límite. La recuperación solo usa grabaciones guardadas y ocurre antes de enviar entradas originales. Se conservan los fallos y las entradas parciales.</string>
+    <string name="game_flow_require_stable">Exigir ámbito confirmado</string>
+    <string name="game_flow_stable_help">Desactivado: validación normal. Activado: exigir confirmación coincidente antes de actuar; cambios en juego, dispositivo, diseño, grabaciones o parámetros detienen la prueba.</string>
+    <string name="game_flow_presets">Preajustes de parámetros</string>
+    <string name="game_flow_preset_name">Nombre del preajuste</string>
+    <string name="game_flow_save_preset">Guardar preajuste</string>
+    <string name="game_flow_prepare">Preparar pantalla virtual</string>
+    <string name="game_flow_paused">El control está detenido. Reactívalo en Automatización de juegos.</string>
+    <string name="game_flow_ai_required">Activa IA limitada o elimina los pasos visuales y Adaptive.</string>
+    <string name="game_flow_preparing">Preparando pantalla virtual…</string>
+    <string name="game_flow_ready">Prepara el inicio en la vista previa y confirma la ejecución. Los gestos solo se envían a la pantalla virtual.</string>
+    <string name="game_flow_running">Ejecutando caso guardado</string>
+    <string name="game_flow_review">Finalizado; revisa el resultado y el informe.</string>
+    <string name="game_flow_closed">Pantalla virtual cerrada; informe conservado.</string>
+    <string name="game_flow_start">Ejecutar desde aquí</string>
+    <string name="game_flow_close_review">Cerrar pantalla virtual</string>
+    <string name="game_flow_editor_help">Se guarda una nueva revisión y se revoca la confirmación. Conserva los ID y expectativas; verifica las grabaciones antes de guardar.</string>
+    <string name="game_flow_parameter_key">Clave del parámetro</string>
+    <string name="game_flow_parameter_default">Valor predeterminado</string>
+    <string name="game_flow_choices">Opciones separadas por |</string>
+    <string name="game_flow_add_parameter">Añadir o actualizar parámetro</string>
+    <string name="game_flow_placeholder_help">Usa ${minimumScore} en la expectativa o selector JSON. Nunca se sustituyen ID de grabación ni campos de protocolo.</string>
+    <string name="game_flow_takeover">Recuperar estado no cubierto</string>
+    <string name="game_flow_takeover_help">Habilita por paso y elige grabaciones completas. Solo se recupera un nodo Poco requerido ausente antes de entradas originales. No se recupera durante reinicios, tras fallos de verificación o entradas parciales.</string>
+    <string name="game_flow_takeover_goal">Objetivo de recuperación</string>
+    <string name="game_flow_plan_json">JSON completo del caso</string>
+</resources>

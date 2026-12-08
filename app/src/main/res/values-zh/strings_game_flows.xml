@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_flow_notification">游戏用例执行中，可通过通知停止</string>
+    <string name="game_flow_run">运行用例</string>
+    <string name="game_flow_edit">编辑流程</string>
+    <string name="game_flow_duplicate">复制用例</string>
+    <string name="game_flow_deterministic">确定性用例：执行阶段可实现零模型请求。</string>
+    <string name="game_flow_needs_ai">此用例包含截图断言或自适应步骤，需要 AI。</string>
+    <string name="game_flow_approved_scope">人工确认：游戏版本 %1$d · %2$s；参数和布局也必须匹配。</string>
+    <string name="game_flow_revoke">撤销人工确认</string>
+    <string name="game_flow_confirm_stable">确认流程稳定</string>
+    <string name="game_flow_confirm_help">请确认你已亲自检查本次通过且零模型请求的运行。确认仅适用于当前用例、游戏版本、设备、布局、录制及参数值。修改用例会撤销确认。</string>
+    <string name="game_flow_run_help">准备独立虚拟屏，确认起点后直接执行，无需聊天。可通过通知停止；离开此页后服务继续运行。</string>
+    <string name="game_flow_parameters">运行参数</string>
+    <string name="game_flow_no_parameters">尚未声明参数，可在编辑流程中添加。</string>
+    <string name="game_flow_rounds">执行轮数</string>
+    <string name="game_flow_allow_ai">允许有限 AI 调用</string>
+    <string name="game_flow_model_limit">模型请求上限</string>
+    <string name="game_flow_takeover_limit">接管次数上限</string>
+    <string name="game_flow_ai_help">截图断言与 Jev 共用请求上限。接管仅使用用例中明确保存的候选录制，并要求原步骤零输入；结果失败和部分轨迹会保留。</string>
+    <string name="game_flow_require_stable">要求人工确认范围匹配</string>
+    <string name="game_flow_stable_help">关闭时正常验证用例；开启时需在输入前匹配人工确认。游戏、设备、布局、录制或参数不匹配则停止。</string>
+    <string name="game_flow_presets">参数预设</string>
+    <string name="game_flow_preset_name">预设名称</string>
+    <string name="game_flow_save_preset">保存参数预设</string>
+    <string name="game_flow_prepare">准备虚拟屏</string>
+    <string name="game_flow_paused">游戏控制已停止，请在游戏自动化设置中重新启用。</string>
+    <string name="game_flow_ai_required">开启有限 AI 调用，或移除截图及自适应步骤后使用确定性执行。</string>
+    <string name="game_flow_preparing">正在准备虚拟屏…</string>
+    <string name="game_flow_ready">在预览中准备起点，再确认执行。手势仅发送到虚拟屏。</string>
+    <string name="game_flow_running">正在执行已保存用例</string>
+    <string name="game_flow_review">执行已结束，可检查画面和报告。</string>
+    <string name="game_flow_closed">虚拟屏已关闭，报告已保留。</string>
+    <string name="game_flow_start">从当前起点执行</string>
+    <string name="game_flow_close_review">关闭虚拟屏</string>
+    <string name="game_flow_editor_help">修改会保存新修订并撤销稳定确认。保留 ID 与明确预期，保存前核对实际录制引用。</string>
+    <string name="game_flow_parameter_key">参数键</string>
+    <string name="game_flow_parameter_default">默认值</string>
+    <string name="game_flow_choices">选项以 | 分隔</string>
+    <string name="game_flow_add_parameter">添加或更新参数</string>
+    <string name="game_flow_placeholder_help">在 JSON 预期或选择器中使用 ${minimumScore} 引用声明的参数。录制 ID 和协议字段不会替换。</string>
+    <string name="game_flow_takeover">未覆盖状态接管</string>
+    <string name="game_flow_takeover_help">按步骤开启并选择完整录制。仅在原步骤零输入且必需 Poco 节点缺失时接管。复位、断言失败或部分输入后不接管。</string>
+    <string name="game_flow_takeover_goal">接管目标</string>
+    <string name="game_flow_plan_json">完整用例 JSON</string>
+</resources>

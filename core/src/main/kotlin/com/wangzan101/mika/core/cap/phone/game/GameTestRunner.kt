@@ -9,6 +9,7 @@ data class GameTestActionResult(val status: String, val eventsSent: Int = 0, val
 interface GameTestHost {
     suspend fun open(): String
     suspend fun freeze(snapshot: JsonObject): JsonObject = snapshot
+    suspend fun applicability(snapshot: JsonObject): String? = null
     suspend fun valid(): Boolean
     suspend fun observe(): GameTestObservation
     suspend fun visual(check: GameCheck, observation: GameTestObservation): GameCheckResult
@@ -21,8 +22,12 @@ interface GameTestHost {
 class GameTestRunner(private val host: GameTestHost,
                      private val clock: () -> Long = { System.nanoTime() / 1_000_000 },
                      private val pause: suspend (Long) -> Unit = { delay(it) }) {
-    suspend fun run(case: GameTestCase, rounds: Int, snapshot: JsonObject): GameTestReport {
+    suspend fun run(case: GameTestCase, rounds: Int, snapshot: JsonObject,
+                    options: GameTestRunOptions = GameTestRunOptions()): GameTestReport {
         case.validate(); require(rounds in 1..10 && (rounds == 1 || case.resetEachRound && case.reset.isNotEmpty())) { "repeat_requires_reset" }
+        options.validate()
+        val modelBudget = GameTestModelBudget(options)
+        var takeovers = 0
         val start = clock(); val wall = System.currentTimeMillis(); val runId = UUID.randomUUID().toString()
         var frozen = snapshot; var configHash = testHash(snapshot.toString())
         val events = mutableListOf<GameTestEvent>(); val results = mutableListOf<GameTestRound>()
@@ -30,7 +35,7 @@ class GameTestRunner(private val host: GameTestHost,
         var currentRound = 1; var currentStep = "prepare"
         fun report() = GameTestReport(runId, case.id, case.profileId, wall,
             (clock() - start).coerceAtLeast(0), outcome, reason, rounds, results.toList(), events.toList(),
-            configHash, frozen, modelCalls = events.sumOf { it.modelCalls }, eventsSent = events.sumOf { it.eventsSent })
+            configHash, frozen, modelCalls = maxOf(modelBudget.used, events.sumOf { it.modelCalls }), eventsSent = events.sumOf { it.eventsSent })
         suspend fun event(phase: String, status: String, checks: List<GameCheckResult> = emptyList(), input: GameTestActionResult? = null, elapsed: Long = 0, recovered: Boolean = false) {
             check(events.size < 2500) { "report_limit" }
             events += GameTestEvent(currentRound, currentStep, phase, clock() - start, status, checks,
@@ -54,6 +59,10 @@ class GameTestRunner(private val host: GameTestHost,
                 currentCoroutineContext().ensureActive()
                 if (!host.valid()) throw TestAbort(GameTestOutcome.Error, "target_changed")
                 val observed = observation()
+                if (c.kind == GameCheckKind.Visual && !modelBudget.available()) {
+                    result = GameCheckResult(c.id, GameTestOutcome.Unverified, if (options.allowAi) "model_budget_exhausted" else "ai_disabled", source = "visual")
+                    break
+                }
                 result = if (c.kind == GameCheckKind.Visual) host.visual(c, observed) else GameCheckEvaluator.evaluate(c, observed, clock())
                 calls += result.modelCalls
                 if (!host.valid()) throw TestAbort(GameTestOutcome.Error, "target_changed")
@@ -73,11 +82,42 @@ class GameTestRunner(private val host: GameTestHost,
                     "$phase:${c.id}:${r.reason}")
             }
         }
+        suspend fun takeOver(step: GameTestStep): Boolean {
+            val recovery = step.takeover ?: return false
+            if (!options.allowAi || takeovers >= options.maxTakeovers || !modelBudget.available()) {
+                event("takeover_blocked", if (!options.allowAi) "ai_disabled" else if (takeovers >= options.maxTakeovers) "takeover_budget_exhausted" else "model_budget_exhausted")
+                return false
+            }
+            // Refresh a complete bound tree before deciding; never recover missing capture or a failed assertion.
+            val observed = observation()
+            val state = observed.poco
+            if (state?.complete != true || !state.bound || state.status != "available" || clock() - state.atMs !in 0..1500) return false
+            if (!host.valid()) throw TestAbort(GameTestOutcome.Error, "target_changed")
+            takeovers++
+            val at = clock()
+            val result = host.perform(GameTestStep("${step.id.take(65)}_takeover", recovery.goal,
+                GameTestAction.Adaptive, goal = recovery.goal, candidates = recovery.candidates))
+            event("takeover", result.status, input = result, elapsed = clock() - at, recovered = result.status == "complete" && result.released)
+            if (!result.released) throw TestAbort(GameTestOutcome.Error, "release_unconfirmed")
+            if (result.status != "complete") throw TestAbort(GameTestOutcome.Unverified, "takeover:${result.status}")
+            return true
+        }
         suspend fun execute(step: GameTestStep, resetting: Boolean = false) {
             currentStep = step.id
-            checks(step.before, if (resetting) "reset_precondition" else "precondition", preparation = true)
+            var recovered = false
+            try { checks(step.before, if (resetting) "reset_precondition" else "precondition", preparation = true) }
+            catch (e: TestAbort) {
+                val missing = events.lastOrNull()?.checks?.singleOrNull()
+                val check = step.before.find { it.id == missing?.id }
+                if (!resetting && check?.kind == GameCheckKind.Exists && missing?.reason == "node_missing" && takeOver(step)) {
+                    recovered = true
+                    checks(step.before, "precondition_after_takeover", preparation = true)
+                } else throw e
+            }
             if (!host.valid()) throw TestAbort(GameTestOutcome.Error, "target_changed")
             if (step.action != GameTestAction.Wait) {
+                if (step.action == GameTestAction.Adaptive && !modelBudget.available()) throw TestAbort(GameTestOutcome.Unverified,
+                    if (options.allowAi) "model_budget_exhausted" else "ai_disabled")
                 val at = clock(); var input = host.perform(step)
                 event("action", input.status, input = input, elapsed = clock() - at)
                 // Fall back only before any input. A partially delivered trajectory is never replayed automatically.
@@ -87,6 +127,14 @@ class GameTestRunner(private val host: GameTestHost,
                     event("fallback", input.status, input = input, elapsed = clock() - fallbackAt, recovered = true)
                 }
                 if (!input.released) throw TestAbort(GameTestOutcome.Error, "release_unconfirmed")
+                if (!resetting && !recovered && input.status == "node_missing" && input.eventsSent == 0 &&
+                    input.released && step.action == GameTestAction.Tap && takeOver(step)) {
+                    checks(step.before, "precondition_after_takeover", preparation = true)
+                    if (!host.valid()) throw TestAbort(GameTestOutcome.Error, "target_changed")
+                    val resumedAt = clock(); input = host.perform(step)
+                    event("action_after_takeover", input.status, input = input, elapsed = clock() - resumedAt)
+                    if (!input.released) throw TestAbort(GameTestOutcome.Error, "release_unconfirmed")
+                }
                 if (input.status != "complete") throw TestAbort(if (input.status in setOf("ambiguous_node", "poco_unbound", "stale_state", "frame_unavailable", "low_probability")) GameTestOutcome.Unverified else GameTestOutcome.Error, input.status)
             }
             checks(step.after, if (resetting) "reset_postcondition" else "postcondition", preparation = resetting)
@@ -98,11 +146,13 @@ class GameTestRunner(private val host: GameTestHost,
             }
         }
         try {
-            val completed = withTimeoutOrNull(case.budgetMs.toLong()) {
+            val completed = withContext(modelBudget) { withTimeoutOrNull(case.budgetMs.toLong()) {
+                if (!options.allowAi && case.requiresAi()) throw TestAbort(GameTestOutcome.Unverified, "ai_required")
                 val opened = host.open()
                 if (opened == "ready") { frozen = host.freeze(snapshot); configHash = testHash(frozen.toString()) }
                 event("prepare", opened)
                 if (opened != "ready") throw TestAbort(GameTestOutcome.Error, opened)
+                host.applicability(frozen)?.let { event("applicability", it); throw TestAbort(GameTestOutcome.Unverified, it) }
                 repeat(rounds) { index ->
                     currentRound = index + 1
                     try {
@@ -122,7 +172,7 @@ class GameTestRunner(private val host: GameTestHost,
                 outcome = if (results.any { it.outcome == GameTestOutcome.Failed }) GameTestOutcome.Failed else GameTestOutcome.Passed
                 reason = results.firstOrNull { it.outcome != GameTestOutcome.Passed }?.reason ?: "all_rounds_passed"
                 true
-            }
+            } }
             if (completed == null) throw TestAbort(GameTestOutcome.Error, "budget_exhausted")
         } catch (e: TestAbort) { outcome = e.outcome; reason = e.reason }
         catch (e: CancellationException) {

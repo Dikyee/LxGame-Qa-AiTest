@@ -18,24 +18,141 @@ class GameTestRunnerTest {
         var failFirst = false; var plays = 0; var resets = 0; var action = GameTestActionResult("complete", 2)
         var duration = 0L; var onAction: (() -> Unit)? = null
         var visualCalls = 0; var passVisualAt = 1
+        var missingStartNode = false; var recoveries = 0; var failRecovery = false
         val saved = mutableListOf<GameTestReport>(); val progress = mutableListOf<GameTestProgress>(); val actions = mutableListOf<String>()
         fun now() = 1000 + scope.testScheduler.currentTime
         override suspend fun open() = opened
         override suspend fun valid() = valid
         override suspend fun observe() = GameTestObservation("o", "demo", "com.example.game", 2, 3, now(),
-            poco = if (missing) null else PocoSnapshot("available", now(), listOf(GameNode("/state[0]", "state", buildJsonObject { put("text", state) })), true, true))
+            poco = if (missing) null else PocoSnapshot("available", now(), if (missingStartNode) emptyList() else listOf(GameNode("/state[0]", "state", buildJsonObject { put("text", state) })), true, true))
         override suspend fun visual(check: GameCheck, observation: GameTestObservation): GameCheckResult {
-            visualCalls++; return GameCheckResult(check.id, if (visualCalls >= passVisualAt) GameTestOutcome.Passed else GameTestOutcome.Unverified,
+            check(claimGameTestModelCall()); visualCalls++; return GameCheckResult(check.id, if (visualCalls >= passVisualAt) GameTestOutcome.Passed else GameTestOutcome.Unverified,
                 "visual", observation.id, source = "visual", modelCalls = 1)
         }
         override suspend fun perform(step: GameTestStep): GameTestActionResult {
             actions += step.recording.orEmpty(); onAction?.invoke(); delay(duration)
+            if (step.action == GameTestAction.Adaptive) {
+                check(claimGameTestModelCall()); recoveries++; missingStartNode = false
+                return GameTestActionResult(if (failRecovery) "low_probability" else "complete", if (failRecovery) 0 else 2, modelCalls = 1)
+            }
             if (step.id == "reset") { resets++; state = "start" }
             else { plays++; state = if (failFirst && plays == 1) "lose" else "finish" }
             return action
         }
         override suspend fun save(report: GameTestReport) { report.validate(); saved += report }
         override suspend fun checkpoint(progress: GameTestProgress) { progress.validate(); this.progress += progress }
+    }
+    private suspend fun runOptions(h: Host, c: GameTestCase, options: GameTestRunOptions) =
+        GameTestRunner(h, h::now).run(c, 1, buildJsonObject { put("case", c.id) }, options)
+    private fun recoveryPlan() = plan().let { c -> c.copy(steps = listOf(c.steps.single().copy(
+        before = listOf(GameCheck("ready", GameCheckKind.Exists, GameSelector(name = "state"), timeoutMs = 0)),
+        takeover = GameTakeover("Dismiss the known popup only", listOf("dismiss"))))) }
+    @Test fun deterministicModeCompletesWithoutAnyModelCalls() = runTest {
+        val h = Host(this); val r = runOptions(h, plan(), GameTestRunOptions(allowAi = false, maxModelCalls = 0))
+        assertEquals(GameTestOutcome.Passed, r.outcome); assertEquals(0, r.modelCalls)
+    }
+    @Test fun deterministicModeRejectsVisualOrAdaptiveCasesBeforeOpeningOrInput() = runTest {
+        for (c in listOf(plan().copy(start = listOf(GameCheck("visual", GameCheckKind.Visual, description = "Start"))),
+            plan().copy(steps = listOf(GameTestStep("adapt", "Choose", GameTestAction.Adaptive, goal = "Goal", candidates = listOf("move")))))) {
+            val h = Host(this); h.opened = "would_open"
+            val r = runOptions(h, c, GameTestRunOptions(allowAi = false))
+            assertEquals("ai_required", r.reason); assertTrue(h.actions.isEmpty()); assertEquals(0, h.visualCalls)
+        }
+    }
+    @Test fun assertionPollingCannotExceedTotalModelBudget() = runTest {
+        val h = Host(this); h.passVisualAt = 100
+        val c = plan().copy(start = listOf(GameCheck("visual", GameCheckKind.Visual, description = "Start", timeoutMs = 15000)))
+        val r = runOptions(h, c, GameTestRunOptions(maxModelCalls = 2))
+        assertEquals(2, h.visualCalls); assertEquals(2, r.modelCalls); assertTrue(r.reason.contains("model_budget_exhausted"))
+    }
+    @Test fun explicitlyConfiguredMissingNodeCanUseOneBoundedTakeover() = runTest {
+        val h = Host(this); h.onAction = { if (h.actions.size == 1) h.missingStartNode = false }
+        // Start is verified before an unexpected popup removes the next step's node.
+        h.state = "start"
+        val c = recoveryPlan().copy(start = listOf(check("start", "start")))
+        val wrapper = object : GameTestHost by h {
+            override suspend fun observe(): GameTestObservation {
+                val o = h.observe()
+                if (h.actions.isEmpty() && !h.missingStartNode) h.missingStartNode = true
+                return o
+            }
+        }
+        val r = GameTestRunner(wrapper, h::now).run(c, 1, JsonObject(emptyMap()), GameTestRunOptions(maxModelCalls = 1))
+        assertEquals(1, h.recoveries); assertEquals(GameTestOutcome.Passed, r.outcome)
+        assertEquals(1, r.modelCalls); assertTrue(r.events.any { it.phase == "takeover" && it.recovered })
+        assertTrue(r.events.any { it.phase == "precondition" && it.checks.any { c -> c.reason == "node_missing" } })
+    }
+    @Test fun deterministicExecutionNeverTakesOverAnUnexpectedState() = runTest {
+        val h = Host(this)
+        val wrapper = object : GameTestHost by h {
+            var observed = 0
+            override suspend fun observe(): GameTestObservation { observed++; return if (observed == 1) h.observe() else h.observe().copy(poco = h.observe().poco!!.copy(nodes = emptyList())) }
+        }
+        val r = GameTestRunner(wrapper, h::now).run(recoveryPlan(), 1, JsonObject(emptyMap()), GameTestRunOptions(allowAi = false))
+        assertEquals(GameTestOutcome.Unverified, r.outcome); assertEquals(0, h.recoveries); assertTrue(h.actions.isEmpty())
+    }
+    @Test fun finalAssertionFailureCannotBeRewrittenByTakeover() = runTest {
+        val h = Host(this); h.failFirst = true
+        val r = runOptions(h, recoveryPlan(), GameTestRunOptions())
+        assertEquals(GameTestOutcome.Failed, r.outcome); assertEquals(0, h.recoveries)
+    }
+    @Test fun failedTakeoverStopsWithoutRepeatingTheCandidateOrOriginalStep() = runTest {
+        val h = Host(this); h.failRecovery = true
+        val wrapper = object : GameTestHost by h {
+            var observed = 0
+            override suspend fun observe(): GameTestObservation { observed++; if (observed > 1 && h.recoveries == 0) h.missingStartNode = true; return h.observe() }
+        }
+        val r = GameTestRunner(wrapper, h::now).run(recoveryPlan(), 1, JsonObject(emptyMap()), GameTestRunOptions(maxModelCalls = 2))
+        assertEquals(GameTestOutcome.Unverified, r.outcome); assertEquals(1, h.recoveries)
+        assertEquals(0, h.plays); assertEquals(1, r.modelCalls); assertEquals(1, h.actions.size)
+    }
+    @Test fun missingOrUnboundObservationCannotAuthorizeTakeover() = runTest {
+        val h = Host(this)
+        val wrapper = object : GameTestHost by h {
+            var observed = 0
+            override suspend fun observe(): GameTestObservation { observed++; return h.observe().let {
+                if (observed == 1) it else it.copy(poco = it.poco!!.copy(bound = false, status = "poco_unbound", nodes = emptyList())) }
+            }
+        }
+        val r = GameTestRunner(wrapper, h::now).run(recoveryPlan(), 1, JsonObject(emptyMap()))
+        assertEquals(GameTestOutcome.Unverified, r.outcome); assertEquals(0, h.recoveries); assertTrue(h.actions.isEmpty())
+    }
+    @Test fun missingResetNodeCannotTriggerGameRecovery() = runTest {
+        val h = Host(this); h.missingStartNode = true
+        val c = plan(true).copy(reset = listOf(recoveryPlan().steps.single().copy(id = "reset", before = listOf(
+            GameCheck("resetNode", GameCheckKind.Exists, GameSelector(name = "state"), timeoutMs = 0)))))
+        val r = runOptions(h, c, GameTestRunOptions())
+        assertEquals(GameTestOutcome.Unverified, r.outcome); assertEquals(0, h.recoveries); assertTrue(h.actions.isEmpty())
+    }
+    @Test fun humanScopeMismatchStopsBeforeAnyTestInput() = runTest {
+        val h = Host(this)
+        val wrapper = object : GameTestHost by h { override suspend fun applicability(snapshot: JsonObject) = "stable_scope_mismatch" }
+        val r = GameTestRunner(wrapper, h::now).run(plan(), 1, JsonObject(emptyMap()), GameTestRunOptions(allowAi = false, requireStable = true))
+        assertEquals(GameTestOutcome.Unverified, r.outcome); assertEquals("stable_scope_mismatch", r.reason); assertTrue(h.actions.isEmpty())
+    }
+    @Test fun takeoverLimitIsSharedAcrossStepsInsteadOfResettingAfterRecovery() = runTest {
+        val h = Host(this)
+        val c = recoveryPlan().let { p -> p.copy(steps = p.steps + p.steps.single().copy(id = "next",
+            before = listOf(GameCheck("nextReady", GameCheckKind.Exists, GameSelector(name = "state"), timeoutMs = 0)))) }
+        val wrapper = object : GameTestHost by h {
+            var observed = 0
+            override suspend fun observe(): GameTestObservation {
+                observed++
+                if (observed > 1 && (h.recoveries == 0 || h.plays > 0)) h.missingStartNode = true
+                return h.observe()
+            }
+        }
+        val r = GameTestRunner(wrapper, h::now).run(c, 1, JsonObject(emptyMap()), GameTestRunOptions(maxModelCalls = 3, maxTakeovers = 1))
+        assertEquals(1, h.recoveries); assertEquals(1, h.plays); assertEquals(1, r.modelCalls)
+        assertEquals(GameTestOutcome.Unverified, r.outcome); assertTrue(r.events.any { it.status == "takeover_budget_exhausted" })
+    }
+    @Test fun partialTrajectoryAndUnconfirmedReleaseNeverStartAiRecovery() = runTest {
+        for (input in listOf(GameTestActionResult("node_missing", 1), GameTestActionResult("node_missing", released = false))) {
+            val h = Host(this); h.action = input
+            val c = recoveryPlan().let { it.copy(steps = listOf(it.steps.single().copy(action = GameTestAction.Tap, recording = null, selector = GameSelector(name = "state")))) }
+            val r = runOptions(h, c, GameTestRunOptions())
+            assertEquals(0, h.recoveries); assertEquals(1, h.actions.size); assertNotEquals(GameTestOutcome.Passed, r.outcome)
+        }
     }
     private suspend fun run(h: Host, c: GameTestCase = plan(), rounds: Int = 1) = GameTestRunner(h, h::now).run(c, rounds, buildJsonObject { put("case", c.id) })
     @Test fun passingRequiresIndependentFinalEvidenceAndKeepsProgress() = runTest {

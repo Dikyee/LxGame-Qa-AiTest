@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_flow_notification">آزمون ذخیره‌شده بازی در حال اجراست؛ از اعلان متوقف کنید</string>
+    <string name="game_flow_run">اجرای آزمون</string>
+    <string name="game_flow_edit">ویرایش روند</string>
+    <string name="game_flow_duplicate">تکثیر</string>
+    <string name="game_flow_deterministic">آزمون قطعی: اجرا می‌تواند بدون درخواست مدل باشد.</string>
+    <string name="game_flow_needs_ai">این آزمون بررسی تصویری یا گام Adaptive دارد و به AI نیاز دارد.</string>
+    <string name="game_flow_approved_scope">تأیید انسانی: نسخه بازی %1$d · %2$s؛ پارامتر و چیدمان هم باید یکسان باشد.</string>
+    <string name="game_flow_revoke">لغو تأیید</string>
+    <string name="game_flow_confirm_stable">تأیید روند پایدار</string>
+    <string name="game_flow_confirm_help">تأیید کنید این اجرای موفق بدون درخواست مدل را شخصاً بررسی کرده‌اید. فقط برای همین آزمون، نسخه بازی، دستگاه، چیدمان، ضبط‌ها و پارامترها معتبر است. ویرایش تأیید را لغو می‌کند.</string>
+    <string name="game_flow_run_help">نمایشگر مجازی مستقل را آماده و شروع را بررسی کنید، سپس بدون گفتگو اجرا کنید. از اعلان توقف دهید؛ خدمت پس از خروج از صفحه ادامه دارد.</string>
+    <string name="game_flow_parameters">پارامترها</string>
+    <string name="game_flow_no_parameters">پارامتری تعریف نشده است. در ویرایش روند اضافه کنید.</string>
+    <string name="game_flow_rounds">دور اجرا</string>
+    <string name="game_flow_allow_ai">اجازه AI محدود</string>
+    <string name="game_flow_model_limit">سقف درخواست مدل</string>
+    <string name="game_flow_takeover_limit">سقف واگذاری</string>
+    <string name="game_flow_ai_help">بررسی تصویری و Jev سقف مشترک دارند. واگذاری فقط ضبط‌های نامزد ذخیره‌شده را قبل از ورودی اصلی به کار می‌برد. شکست نتیجه و ورودی ناقص حفظ می‌شود.</string>
+    <string name="game_flow_require_stable">نیاز به محدوده تأیید انسانی</string>
+    <string name="game_flow_stable_help">خاموش: بررسی عادی. روشن: قبل از ورودی، محدوده تأیید باید یکسان باشد؛ تغییر بازی، دستگاه، چیدمان، ضبط یا پارامتر اجرا را متوقف می‌کند.</string>
+    <string name="game_flow_presets">پیش‌تنظیم پارامتر</string>
+    <string name="game_flow_preset_name">نام پیش‌تنظیم</string>
+    <string name="game_flow_save_preset">ذخیره پیش‌تنظیم</string>
+    <string name="game_flow_prepare">آماده‌سازی نمایشگر مجازی</string>
+    <string name="game_flow_paused">کنترل بازی متوقف است. در تنظیمات خودکارسازی بازی دوباره فعال کنید.</string>
+    <string name="game_flow_ai_required">AI محدود را فعال یا گام‌های تصویری و Adaptive را حذف کنید.</string>
+    <string name="game_flow_preparing">در حال آماده‌سازی نمایشگر مجازی…</string>
+    <string name="game_flow_ready">در پیش‌نمایش نقطه شروع را آماده و اجرا را تأیید کنید. حرکت‌ها فقط به نمایشگر مجازی ارسال می‌شوند.</string>
+    <string name="game_flow_running">اجرای آزمون ذخیره‌شده</string>
+    <string name="game_flow_review">اجرا تمام شد؛ نتیجه و گزارش را بررسی کنید.</string>
+    <string name="game_flow_closed">نمایشگر مجازی بسته شد؛ گزارش حفظ شد.</string>
+    <string name="game_flow_start">اجرا از این نقطه</string>
+    <string name="game_flow_close_review">بستن نمایشگر مجازی</string>
+    <string name="game_flow_editor_help">تغییرات نسخه جدیدی ذخیره و تأیید پایداری را لغو می‌کند. شناسه‌ها و انتظارها را حفظ و ضبط‌ها را بررسی کنید.</string>
+    <string name="game_flow_parameter_key">کلید پارامتر</string>
+    <string name="game_flow_parameter_default">مقدار پیش‌فرض</string>
+    <string name="game_flow_choices">گزینه‌ها با | جدا شوند</string>
+    <string name="game_flow_add_parameter">افزودن یا به‌روزرسانی پارامتر</string>
+    <string name="game_flow_placeholder_help">از ${minimumScore} در انتظار یا انتخابگر JSON استفاده کنید. شناسه ضبط و فیلد پروتکل جایگزین نمی‌شوند.</string>
+    <string name="game_flow_takeover">واگذاری وضعیت پوشش‌نیافته</string>
+    <string name="game_flow_takeover_help">برای هر گام فعال و ضبط کامل انتخاب کنید. فقط نبود گره لازم Poco پیش از ورودی اصلی قابل بازیابی است. هنگام بازنشانی، شکست بررسی یا پس از ورودی ناقص واگذاری انجام نمی‌شود.</string>
+    <string name="game_flow_takeover_goal">هدف بازیابی</string>
+    <string name="game_flow_plan_json">JSON کامل آزمون</string>
+</resources>

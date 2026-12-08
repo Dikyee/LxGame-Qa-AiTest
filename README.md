@@ -65,6 +65,8 @@ Limits: three touch pointers, 120 seconds and 6,000 events per recording; ten re
 
 ## Saved game tests and Poco
 
+Version 0.1.56 adds direct case execution without chat, typed parameters and reusable presets, human-confirmed stable scopes, and bounded Jev takeover of explicitly saved candidate recordings. Deterministic execution makes zero model requests; Visual and Adaptive steps require explicit AI permission and share a request cap. Failed assertions and partial input never trigger automatic recovery. See [the saved-flow guide](docs/LXGAMEQA_SAVED_FLOWS.md).
+
 Version 0.1.55 adds a per-project Game testing workspace. Save a recording-based case with a starting condition and independent expected result, then ask chat to run the saved case on its virtual display. Multi-step plans support variables, node taps, conditional waits, recorded skills and bounded Jev selection. Repeated rounds require a reset and verified start. Missing, stale, ambiguous or unbound evidence stays unverified; completing replay does not itself pass a test.
 
 Read-only Poco observation supports the inspected Unity TCP and Cocos JS/Creator WebSocket protocols. The game test build must expose a unique package/display/task identity marker; it is an integration contract, not a built-in Poco property. Project knowledge, persistent progress, frozen configuration hashes, independent assertions, human outcome labels, comparison summaries and report/evidence ZIP export are included. Interrupted runs never resume held inputs automatically. Test evidence can contain screenshots and node text, and selected state is sent to your configured decision model. See [the testing and Poco guide](docs/LXGAMEQA_GAME_TESTING.md) for setup, game-side examples, natural-language commands and limits.

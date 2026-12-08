@@ -18,7 +18,9 @@ class GameTestToolsTest {
         override fun read(caseId: String?, profileId: String?, query: String) = catalog()
         override suspend fun save(case: GameTestCase?, knowledge: GameProjectKnowledge?): JsonObject { saves++; return catalog() }
         override suspend fun observe(profileId: String) = GameTestObservation("o", profileId, "com.example.game", 2, 3, 1000)
-        override suspend fun run(caseId: String, rounds: Int, variables: Map<String, String>, variant: String): GameTestReport {
+        var options = GameTestRunOptions()
+        override suspend fun run(caseId: String, rounds: Int, variables: Map<String, String>, variant: String, options: GameTestRunOptions): GameTestReport {
+            this.options = options
             runs++; this.rounds = rounds; this.variant = variant
             return GameTestReport("r", caseId, "demo", 1000, 100, GameTestOutcome.Unverified, "no_evidence", rounds,
                 emptyList(), emptyList(), testHash("{}"), JsonObject(emptyMap()))
@@ -64,5 +66,15 @@ class GameTestToolsTest {
         assertEquals(3, port.tests.rounds); assertEquals("candidate", port.tests.variant)
         assertFalse(result.getValue("gameplayVerified").jsonPrimitive.boolean); assertFalse(result.getValue("ok").jsonPrimitive.boolean)
         assertEquals("Unverified", result.getValue("outcome").jsonPrimitive.content)
+    }
+    @Test fun deterministicAndBudgetOptionsArePassedWithoutEnablingAi() = runTest {
+        val port = Port(); val d = toolDispatcher(FakeScreen(), game = port, runSpec = spec)
+        d.execute(Part.ToolCall("run", "phone_game_test_run", """{"caseId":"test","allowAi":false,"maxModelCalls":0,"maxTakeovers":0,"requireStable":true}"""))
+        assertEquals(GameTestRunOptions(false, 0, 0, true), port.tests.options); assertEquals(1, port.tests.runs)
+    }
+    @Test fun stableModeCannotSilentlyEnableAi() = runTest {
+        val port = Port(); val d = toolDispatcher(FakeScreen(), game = port, runSpec = spec)
+        val result = d.execute(Part.ToolCall("run", "phone_game_test_run", """{"caseId":"test","allowAi":true,"requireStable":true}""")).content
+        assertFalse(result.getValue("ok").jsonPrimitive.boolean); assertEquals(0, port.tests.runs)
     }
 }

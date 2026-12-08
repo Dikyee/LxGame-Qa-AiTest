@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_flow_notification">Uji game tersimpan berjalan; hentikan dari notifikasi</string>
+    <string name="game_flow_run">Jalankan kasus</string>
+    <string name="game_flow_edit">Edit alur</string>
+    <string name="game_flow_duplicate">Duplikat</string>
+    <string name="game_flow_deterministic">Kasus deterministik: eksekusi dapat tanpa permintaan model.</string>
+    <string name="game_flow_needs_ai">Kasus ini berisi pemeriksaan visual atau langkah Adaptive dan memerlukan AI.</string>
+    <string name="game_flow_approved_scope">Dikonfirmasi manusia: versi game %1$d · %2$s; parameter dan tata letak juga harus cocok.</string>
+    <string name="game_flow_revoke">Cabut konfirmasi</string>
+    <string name="game_flow_confirm_stable">Konfirmasi alur stabil</string>
+    <string name="game_flow_confirm_help">Konfirmasikan bahwa Anda memeriksa sendiri eksekusi lulus tanpa permintaan model ini. Hanya berlaku untuk kasus, versi game, perangkat, tata letak, rekaman, dan nilai parameter ini. Pengeditan mencabut konfirmasi.</string>
+    <string name="game_flow_run_help">Siapkan layar virtual khusus dan verifikasi awal untuk menjalankan tanpa chat. Hentikan dari notifikasi; layanan tetap berjalan saat meninggalkan halaman.</string>
+    <string name="game_flow_parameters">Parameter</string>
+    <string name="game_flow_no_parameters">Belum ada parameter. Tambahkan di Edit alur.</string>
+    <string name="game_flow_rounds">Putaran</string>
+    <string name="game_flow_allow_ai">Izinkan AI terbatas</string>
+    <string name="game_flow_model_limit">Batas permintaan model</string>
+    <string name="game_flow_takeover_limit">Batas pengambilalihan</string>
+    <string name="game_flow_ai_help">Pemeriksaan visual dan Jev berbagi batas permintaan. Pengambilalihan hanya memakai kandidat rekaman tersimpan sebelum input asli. Kegagalan hasil dan input parsial tetap disimpan.</string>
+    <string name="game_flow_require_stable">Wajibkan cakupan terkonfirmasi</string>
+    <string name="game_flow_stable_help">Mati: validasi biasa. Aktif: konfirmasi harus cocok sebelum input; perubahan game, perangkat, tata letak, rekaman, atau parameter menghentikan eksekusi.</string>
+    <string name="game_flow_presets">Preset parameter</string>
+    <string name="game_flow_preset_name">Nama preset</string>
+    <string name="game_flow_save_preset">Simpan preset</string>
+    <string name="game_flow_prepare">Siapkan layar virtual</string>
+    <string name="game_flow_paused">Kontrol game berhenti. Aktifkan kembali di pengaturan Otomatisasi game.</string>
+    <string name="game_flow_ai_required">Aktifkan AI terbatas atau hapus langkah visual dan Adaptive.</string>
+    <string name="game_flow_preparing">Menyiapkan layar virtual…</string>
+    <string name="game_flow_ready">Siapkan titik awal dalam pratinjau lalu konfirmasikan eksekusi. Gestur hanya dikirim ke layar virtual.</string>
+    <string name="game_flow_running">Menjalankan kasus tersimpan</string>
+    <string name="game_flow_review">Selesai; periksa hasil dan laporan.</string>
+    <string name="game_flow_closed">Layar virtual ditutup; laporan disimpan.</string>
+    <string name="game_flow_start">Jalankan dari titik ini</string>
+    <string name="game_flow_close_review">Tutup layar virtual</string>
+    <string name="game_flow_editor_help">Perubahan menyimpan revisi baru dan mencabut konfirmasi stabil. Pertahankan ID dan ekspektasi; periksa rekaman sebelum menyimpan.</string>
+    <string name="game_flow_parameter_key">Kunci parameter</string>
+    <string name="game_flow_parameter_default">Nilai bawaan</string>
+    <string name="game_flow_choices">Pilihan dipisahkan |</string>
+    <string name="game_flow_add_parameter">Tambah atau perbarui parameter</string>
+    <string name="game_flow_placeholder_help">Gunakan ${minimumScore} dalam ekspektasi atau selektor JSON. ID rekaman dan bidang protokol tidak diganti.</string>
+    <string name="game_flow_takeover">Pengambilalihan keadaan baru</string>
+    <string name="game_flow_takeover_help">Izinkan per langkah dan pilih rekaman lengkap. Hanya simpul Poco wajib yang hilang sebelum input asli dapat memicu pemulihan. Tidak saat reset, kegagalan pemeriksaan, atau setelah input parsial.</string>
+    <string name="game_flow_takeover_goal">Tujuan pemulihan</string>
+    <string name="game_flow_plan_json">JSON kasus lengkap</string>
+</resources>

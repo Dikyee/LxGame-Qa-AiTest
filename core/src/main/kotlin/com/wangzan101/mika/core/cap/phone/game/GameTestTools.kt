@@ -11,7 +11,8 @@ interface GameTestPort {
     fun read(caseId: String?, profileId: String?, query: String): JsonObject
     suspend fun save(case: GameTestCase?, knowledge: GameProjectKnowledge?): JsonObject
     suspend fun observe(profileId: String): GameTestObservation
-    suspend fun run(caseId: String, rounds: Int, variables: Map<String, String>, variant: String): GameTestReport
+    suspend fun run(caseId: String, rounds: Int, variables: Map<String, String>, variant: String,
+                    options: GameTestRunOptions = GameTestRunOptions()): GameTestReport
     suspend fun report(id: String?, caseId: String?, label: GameTestOutcome?): JsonObject
 }
 private fun port(ctx: ToolContext) = ctx.phone.game?.testing()
@@ -75,13 +76,20 @@ internal object PhoneGameTestRun : PhoneTool {
         "caseId" to str("Exact saved case ID. Read the case first."),
         "rounds" to int("Explicit repetitions, default 1. More than one requires saved reset steps.", 1, 10),
         "variablesJson" to str("JSON string map of declared variable overrides; do not change assertions."),
-        "variant" to str("Optional experiment label for this frozen configuration; default baseline.")), listOf("caseId"))
+        "variant" to str("Optional experiment label for this frozen configuration; default baseline."),
+        "allowAi" to bool("Permit saved visual/Adaptive actions and explicitly configured takeovers. Set false for zero model requests inside execution."),
+        "maxModelCalls" to int("Total assertion and Jev request cap, default 32. Zero requires allowAi=false; never infer unlimited permission.", 0, 100),
+        "maxTakeovers" to int("Explicit saved candidate takeover cap per run, default 1.", 0, 3),
+        "requireStable" to bool("Require a matching human-confirmed deterministic flow; requires allowAi=false.")), listOf("caseId"))
     override fun available(ctx: ToolContext) = testAvailable(ctx)
     override suspend fun execute(a: Args, ctx: ToolContext): ToolExecution {
         val variables = a.str("variablesJson", max = 4000)?.let {
             runCatching { Json.decodeFromString<Map<String, String>>(it) }.getOrElse { throw ArgError("variablesJson", "must be a string map") }
         }.orEmpty()
-        val report = port(ctx)!!.run(a.str("caseId", max = 80)!!, a.int("rounds", 1, 10) ?: 1, variables, a.str("variant", max = 80) ?: "baseline")
+        val options = GameTestRunOptions(a.bool("allowAi", true), a.int("maxModelCalls", 0, 100) ?: 32,
+            a.int("maxTakeovers", 0, 3) ?: 1, a.bool("requireStable", false))
+        options.validate()
+        val report = port(ctx)!!.run(a.str("caseId", max = 80)!!, a.int("rounds", 1, 10) ?: 1, variables, a.str("variant", max = 80) ?: "baseline", options)
         return ToolExecution(buildJsonObject {
             put("ok", report.outcome == GameTestOutcome.Passed); put("reportId", report.id)
             put("outcome", report.outcome.name); put("reason", report.reason)

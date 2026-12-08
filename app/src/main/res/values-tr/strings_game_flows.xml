@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_flow_notification">Kayıtlı oyun testi çalışıyor; bildirimden durdurun</string>
+    <string name="game_flow_run">Vakayı çalıştır</string>
+    <string name="game_flow_edit">Akışı düzenle</string>
+    <string name="game_flow_duplicate">Çoğalt</string>
+    <string name="game_flow_deterministic">Deterministik vaka: yürütme sırasında model isteği sıfır olabilir.</string>
+    <string name="game_flow_needs_ai">Bu vaka görsel doğrulama veya Adaptive adımları içerir ve AI gerektirir.</string>
+    <string name="game_flow_approved_scope">Elle doğrulandı: oyun sürümü %1$d · %2$s; parametre ve yerleşim de eşleşmeli.</string>
+    <string name="game_flow_revoke">Doğrulamayı kaldır</string>
+    <string name="game_flow_confirm_stable">Kararlı akışı doğrula</string>
+    <string name="game_flow_confirm_help">Geçen ve sıfır model isteği kullanan bu çalışmayı kendiniz denetlediğinizi doğrulayın. Yalnızca bu vaka, oyun sürümü, cihaz, yerleşim, kayıtlar ve parametreler için geçerlidir. Düzenleme doğrulamayı kaldırır.</string>
+    <string name="game_flow_run_help">Ayrı sanal ekranı hazırlayın, başlangıcı doğrulayın ve sohbet olmadan çalıştırın. Bildirimden durdurabilirsiniz; sayfadan çıkınca hizmet devam eder.</string>
+    <string name="game_flow_parameters">Parametreler</string>
+    <string name="game_flow_no_parameters">Parametre tanımlanmamış. Akış düzenlemede ekleyin.</string>
+    <string name="game_flow_rounds">Tur sayısı</string>
+    <string name="game_flow_allow_ai">Sınırlı AI izni</string>
+    <string name="game_flow_model_limit">Model isteği sınırı</string>
+    <string name="game_flow_takeover_limit">Devralma sınırı</string>
+    <string name="game_flow_ai_help">Görsel doğrulama ve Jev aynı sınırı paylaşır. Devralma yalnızca kaydedilen aday kayıtları, asıl girdiden önce kullanır. Başarısız sonuçlar ve kısmi girdiler korunur.</string>
+    <string name="game_flow_require_stable">Elle doğrulanmış kapsamı zorunlu kıl</string>
+    <string name="game_flow_stable_help">Kapalı: normal doğrulama. Açık: girdiden önce eşleşen doğrulama gerekir; oyun, cihaz, yerleşim, kayıt veya parametre değişirse durur.</string>
+    <string name="game_flow_presets">Parametre ön ayarları</string>
+    <string name="game_flow_preset_name">Ön ayar adı</string>
+    <string name="game_flow_save_preset">Ön ayarı kaydet</string>
+    <string name="game_flow_prepare">Sanal ekranı hazırla</string>
+    <string name="game_flow_paused">Oyun kontrolü durduruldu. Oyun otomasyonu ayarlarında yeniden etkinleştirin.</string>
+    <string name="game_flow_ai_required">Sınırlı AI açın veya görsel ve Adaptive adımları kaldırın.</string>
+    <string name="game_flow_preparing">Sanal ekran hazırlanıyor…</string>
+    <string name="game_flow_ready">Ön izlemede başlangıcı hazırlayın ve çalıştırmayı onaylayın. Hareketler yalnızca sanal ekrana gönderilir.</string>
+    <string name="game_flow_running">Kayıtlı vaka çalışıyor</string>
+    <string name="game_flow_review">Çalışma bitti; sonucu ve raporu inceleyin.</string>
+    <string name="game_flow_closed">Sanal ekran kapandı; rapor saklandı.</string>
+    <string name="game_flow_start">Bu noktadan çalıştır</string>
+    <string name="game_flow_close_review">Sanal ekranı kapat</string>
+    <string name="game_flow_editor_help">Değişiklik yeni sürüm kaydeder ve kararlı akış doğrulamasını kaldırır. Kimlikleri ve beklentileri koruyun; kayıtları denetleyin.</string>
+    <string name="game_flow_parameter_key">Parametre anahtarı</string>
+    <string name="game_flow_parameter_default">Varsayılan değer</string>
+    <string name="game_flow_choices">Seçenekleri | ile ayırın</string>
+    <string name="game_flow_add_parameter">Parametre ekle veya güncelle</string>
+    <string name="game_flow_placeholder_help">JSON beklentisinde veya seçicisinde ${minimumScore} kullanın. Kayıt kimlikleri ve protokol alanları değiştirilmez.</string>
+    <string name="game_flow_takeover">Kapsanmayan durumu devral</string>
+    <string name="game_flow_takeover_help">Her adımda izin verin ve tam kayıtlar seçin. Yalnızca asıl girdiden önce eksik zorunlu Poco düğümü kurtarılabilir. Sıfırlama, doğrulama hatası veya kısmi girdiden sonra devralma yoktur.</string>
+    <string name="game_flow_takeover_goal">Kurtarma hedefi</string>
+    <string name="game_flow_plan_json">Tam vaka JSON</string>
+</resources>

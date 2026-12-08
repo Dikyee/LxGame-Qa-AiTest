@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_flow_notification">游戏用例執行中，可通過通知停止</string>
+    <string name="game_flow_run">运行用例</string>
+    <string name="game_flow_edit">編辑流程</string>
+    <string name="game_flow_duplicate">複制用例</string>
+    <string name="game_flow_deterministic">確定性用例：執行阶段可實現零模型請求。</string>
+    <string name="game_flow_needs_ai">此用例包含截圖斷言或自适應步驟，需要 AI。</string>
+    <string name="game_flow_approved_scope">人工確認：游戏版本 %1$d · %2$s；參數和布局也必须匹配。</string>
+    <string name="game_flow_revoke">撤销人工確認</string>
+    <string name="game_flow_confirm_stable">確認流程穩定</string>
+    <string name="game_flow_confirm_help">請確認你已親自检查本次通過且零模型請求的运行。確認僅适用于當前用例、游戏版本、設備、布局、錄制及參數值。修改用例會撤销確認。</string>
+    <string name="game_flow_run_help">准備獨立虛拟螢，確認起點後直接執行，無需聊天。可通過通知停止；离開此页後服务继续运行。</string>
+    <string name="game_flow_parameters">运行參數</string>
+    <string name="game_flow_no_parameters">尚未声明參數，可在編辑流程中添加。</string>
+    <string name="game_flow_rounds">執行轮數</string>
+    <string name="game_flow_allow_ai">允许有限 AI 调用</string>
+    <string name="game_flow_model_limit">模型請求上限</string>
+    <string name="game_flow_takeover_limit">接管次數上限</string>
+    <string name="game_flow_ai_help">截圖斷言與 Jev 共用請求上限。接管僅使用用例中明確保存的候選錄制，並要求原步驟零输入；结果失敗和部分轨迹會保留。</string>
+    <string name="game_flow_require_stable">要求人工確認范圍匹配</string>
+    <string name="game_flow_stable_help">關闭時正常驗證用例；開啟時需在输入前匹配人工確認。游戏、設備、布局、錄制或參數不匹配则停止。</string>
+    <string name="game_flow_presets">參數預設</string>
+    <string name="game_flow_preset_name">預設名称</string>
+    <string name="game_flow_save_preset">保存參數預設</string>
+    <string name="game_flow_prepare">准備虛拟螢</string>
+    <string name="game_flow_paused">游戏控制已停止，請在游戏自動化設置中重新啟用。</string>
+    <string name="game_flow_ai_required">開啟有限 AI 调用，或移除截圖及自适應步驟後使用確定性執行。</string>
+    <string name="game_flow_preparing">正在准備虛拟螢…</string>
+    <string name="game_flow_ready">在預覽中准備起點，再確認執行。手势僅發送到虛拟螢。</string>
+    <string name="game_flow_running">正在執行已保存用例</string>
+    <string name="game_flow_review">執行已结束，可检查画面和报告。</string>
+    <string name="game_flow_closed">虛拟螢已關闭，报告已保留。</string>
+    <string name="game_flow_start">從當前起點執行</string>
+    <string name="game_flow_close_review">關闭虛拟螢</string>
+    <string name="game_flow_editor_help">修改會保存新修订並撤销穩定確認。保留 ID 與明確預期，保存前核對實际錄制引用。</string>
+    <string name="game_flow_parameter_key">參數鍵</string>
+    <string name="game_flow_parameter_default">默認值</string>
+    <string name="game_flow_choices">選項以 | 分隔</string>
+    <string name="game_flow_add_parameter">添加或更新參數</string>
+    <string name="game_flow_placeholder_help">在 JSON 預期或選擇器中使用 ${minimumScore} 引用声明的參數。錄制 ID 和协议字段不會替换。</string>
+    <string name="game_flow_takeover">未覆盖状態接管</string>
+    <string name="game_flow_takeover_help">按步驟開啟並選擇完整錄制。僅在原步驟零输入且必需 Poco 節點缺失時接管。複位、斷言失敗或部分输入後不接管。</string>
+    <string name="game_flow_takeover_goal">接管目標</string>
+    <string name="game_flow_plan_json">完整用例 JSON</string>
+</resources>
