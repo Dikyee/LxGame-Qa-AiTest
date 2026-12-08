@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ 6410fba4c8de -->
+<!-- translated-from: README.md @ a6724307af56 -->
 
 <p align="center"><img src="../media/lxgameqa-icon.png" alt="LxGameQA" width="96" /></p>
 
@@ -33,6 +33,12 @@ Permite reproducción en pantalla virtual y asigna un nombre único y un estado 
 Prepara el mismo estado y disposición en la pantalla del asistente y pide una reproducción por nombre. La IA obtiene ID reales, comprueba `virtualScreenReplay` y llama a `phone_game_replay`. El chat reutiliza la pantalla virtual de su tarea y abre el juego de forma segura si es necesario. Puedes preparar el inicio con `phone_launch_app` en esa misma tarea. Ajustes crea una pantalla dedicada con dimensiones y densidad grabadas. La vista previa permite preparar el inicio con un dedo y confirmar cada repetición. Salir de la página mantiene el servicio; al terminar se inspecciona y cierra la pantalla. Preparación y revisión esperan hasta cinco minutos. Se añaden comprobaciones de disposición, eventos reales e informes locales; el resultado indicado por el usuario se separa del envío de acciones. No necesita imágenes ni Jev; detén desde la notificación o ajustes. Si preparas en la principal, pulsa Home para dejar el juego en segundo plano. No se fuerza el traslado de juegos usados por ti u otras tareas. `phone_game_stop` comparte la parada; tras parar manualmente, habilita el control en ajustes.
 
 Máximo tres contactos, 120 segundos y 6000 eventos por registro; diez repeticiones y 120 segundos totales. El helper necesita acceso a una única pantalla táctil directa Type-B. `replay_complete` confirma entrada, con `gameplayVerified=false`. [Guía](../LXGAMEQA_RECORDING.md).
+
+## Pruebas guardadas y Poco
+
+La versión 0.1.55 añade pruebas por proyecto. Guarda una grabación con una condición inicial y un resultado esperado independiente; pide al chat que ejecute el caso en su pantalla virtual. Combina variables, pulsaciones de nodos, esperas condicionales, habilidades grabadas y selección limitada con Jev. Las repeticiones exigen reinicio y comprobación del inicio. Las evidencias ausentes, antiguas, ambiguas o sin vincular quedan sin verificar: completar la reproducción no basta para aprobar.
+
+La observación Poco de solo lectura admite los protocolos inspeccionados Unity TCP y Cocos JS/Creator WebSocket. El juego de prueba debe exponer un marcador único de paquete, pantalla y tarea; es un contrato de integración, no una propiedad estándar de Poco. Incluye conocimiento del proyecto, progreso persistente, hashes de configuración, aserciones independientes, etiquetas humanas, comparaciones y exportación ZIP de informe y evidencias. No reanuda entradas interrumpidas automáticamente. Las evidencias pueden contener imágenes y texto de nodos; el estado seleccionado se envía al modelo configurado. Consulta [la guía de pruebas y Poco](../LXGAMEQA_GAME_TESTING.md).
 
 ## Compilar
 

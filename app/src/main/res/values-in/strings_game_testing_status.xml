@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_test_saved">Tersimpan</string>
+    <string name="game_test_passed">Lulus</string>
+    <string name="game_test_failed">Gagal</string>
+    <string name="game_test_unverified">Belum diverifikasi</string>
+    <string name="game_test_error">Kesalahan eksekusi</string>
+    <string name="game_test_cancelled">Dibatalkan</string>
+    <string name="game_test_unlabelled">Tanpa label</string>
+    <string name="game_test_export_report">Ekspor laporan dan bukti</string>
+    <string name="game_test_progress">Putaran %1$d · langkah %2$s · %3$s</string>
+    <string name="game_test_interrupted">Terputus; periksa kondisi awal sebelum menjalankan lagi</string>
+    <string name="game_test_operation_error">Operasi gagal: %1$s</string>
+    <string name="game_test_invalid_connection">Periksa port (1024–65535), batas waktu (250–5000 ms), dan nama node identitas.</string>
+    <string name="game_test_missing_fields">Isi nama, pilih rekaman, dan isi kedua harapan.</string>
+    <string name="game_test_node_available">Terhubung dan terikat</string>
+    <string name="game_test_node_unbound">Terhubung, tugas belum terikat</string>
+    <string name="game_test_node_disabled">Nonaktif</string>
+    <string name="game_test_node_timeout">Koneksi kehabisan waktu</string>
+    <string name="game_test_node_error">Kesalahan koneksi atau protokol</string>
+    <string name="game_test_delete_case">Hapus kasus “%1$s”? Laporan lama tetap tersedia.</string>
+</resources>

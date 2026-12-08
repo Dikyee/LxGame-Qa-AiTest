@@ -63,6 +63,12 @@ Limits: three touch pointers, 120 seconds and 6,000 events per recording; ten re
 
 `replay_complete` confirms input timeline delivery, with `gameplayVerified=false`; it does not prove the character reached the goal. See [the recording guide](docs/LXGAMEQA_RECORDING.md).
 
+## Saved game tests and Poco
+
+Version 0.1.55 adds a per-project Game testing workspace. Save a recording-based case with a starting condition and independent expected result, then ask chat to run the saved case on its virtual display. Multi-step plans support variables, node taps, conditional waits, recorded skills and bounded Jev selection. Repeated rounds require a reset and verified start. Missing, stale, ambiguous or unbound evidence stays unverified; completing replay does not itself pass a test.
+
+Read-only Poco observation supports the inspected Unity TCP and Cocos JS/Creator WebSocket protocols. The game test build must expose a unique package/display/task identity marker; it is an integration contract, not a built-in Poco property. Project knowledge, persistent progress, frozen configuration hashes, independent assertions, human outcome labels, comparison summaries and report/evidence ZIP export are included. Interrupted runs never resume held inputs automatically. Test evidence can contain screenshots and node text, and selected state is sent to your configured decision model. See [the testing and Poco guide](docs/LXGAMEQA_GAME_TESTING.md) for setup, game-side examples, natural-language commands and limits.
+
 ## Build from source
 
 Use JDK 17, Android SDK Platform 36 and the checked-in Gradle Wrapper 8.11.1. Set `ANDROID_HOME` or the SDK path in the ignored `local.properties` file.

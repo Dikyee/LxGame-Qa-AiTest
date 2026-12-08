@@ -91,7 +91,7 @@ class GameMacroService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent?.getStringExtra("mode") == "stop") { GameRunControls.stopAll(); stopMacro(); return START_NOT_STICKY }
         if (work != null || control != null) return START_NOT_STICKY
-        if (GameRunControls.running.value > 0) { end(GameInputResult("busy")); return START_NOT_STICKY }
+        if (GameRunControls.running.value > 0 && !GameMacroRuntime.testReplay) { end(GameInputResult("busy")); return START_NOT_STICKY }
         control = GameRunControls.register { stopMacro() }
         if (control == null) { end(GameInputResult("manual_stop")); return START_NOT_STICKY }
         work = scope.launch {
@@ -152,7 +152,7 @@ class GameMacroService : Service() {
                             waitForUser(ready, p, target); replayConfirmation = null
                         }
                         publish("replay_countdown", name = r.name)
-                        repeat(30) {
+                        repeat(if (GameMacroRuntime.testReplay) 0 else 30) {
                             if (!settingsValid(p) || !target.valid()) throw MacroError("target_changed")
                             delay(100)
                         }

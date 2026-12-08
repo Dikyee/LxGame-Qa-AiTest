@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_test_saved">已儲存</string>
+    <string name="game_test_passed">通過</string>
+    <string name="game_test_failed">失敗</string>
+    <string name="game_test_unverified">未驗證</string>
+    <string name="game_test_error">執行異常</string>
+    <string name="game_test_cancelled">已取消</string>
+    <string name="game_test_unlabelled">未標記</string>
+    <string name="game_test_export_report">匯出報告與證據</string>
+    <string name="game_test_progress">第 %1$d 輪 · 步驟 %2$s · %3$s</string>
+    <string name="game_test_interrupted">執行已中斷，重新執行前請核對起點</string>
+    <string name="game_test_operation_error">操作失敗：%1$s</string>
+    <string name="game_test_invalid_connection">請檢查連接埠（1024–65535）、逾時（250–5000 毫秒）及身分節點名稱。</string>
+    <string name="game_test_missing_fields">請填寫名稱、選擇錄製，並填寫起點及結果預期。</string>
+    <string name="game_test_node_available">已連線並綁定</string>
+    <string name="game_test_node_unbound">已連線，未綁定任務</string>
+    <string name="game_test_node_disabled">未啟用</string>
+    <string name="game_test_node_timeout">連線逾時</string>
+    <string name="game_test_node_error">連線或協定異常</string>
+    <string name="game_test_delete_case">刪除已儲存用例「%1$s」？已有報告仍可查看。</string>
+</resources>

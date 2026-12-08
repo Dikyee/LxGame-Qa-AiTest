@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_test_saved">保存しました</string>
+    <string name="game_test_passed">合格</string>
+    <string name="game_test_failed">不合格</string>
+    <string name="game_test_unverified">未検証</string>
+    <string name="game_test_error">実行エラー</string>
+    <string name="game_test_cancelled">キャンセル済み</string>
+    <string name="game_test_unlabelled">未ラベル</string>
+    <string name="game_test_export_report">レポートと証拠を出力</string>
+    <string name="game_test_progress">%1$d 回目 · ステップ %2$s · %3$s</string>
+    <string name="game_test_interrupted">中断しました。再実行前に開始状態を確認してください</string>
+    <string name="game_test_operation_error">操作失敗：%1$s</string>
+    <string name="game_test_invalid_connection">ポート（1024–65535）、タイムアウト（250–5000 ms）、識別ノード名を確認してください。</string>
+    <string name="game_test_missing_fields">名前、記録、開始状態と結果の期待値を入力してください。</string>
+    <string name="game_test_node_available">接続・紐付け済み</string>
+    <string name="game_test_node_unbound">接続済み、タスク未紐付け</string>
+    <string name="game_test_node_disabled">無効</string>
+    <string name="game_test_node_timeout">接続タイムアウト</string>
+    <string name="game_test_node_error">接続またはプロトコルエラー</string>
+    <string name="game_test_delete_case">保存した「%1$s」を削除しますか？レポートは残ります。</string>
+</resources>

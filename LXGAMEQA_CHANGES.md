@@ -5,6 +5,16 @@ Original version: 0.1.49, version code 50. Changes dated 2026-11-20.
 
 ## Changes
 
+- 0.1.55: added the A–G game-testing workflow: combined guarded frame/Poco observation, typed saved
+  cases, independent assertions and bounded evidence, hybrid recorded/node/Jev skill execution,
+  project knowledge and persistent checkpoints, verified resets with classified retries, and frozen
+  reports with human labels and comparison metrics. Added the per-project testing workspace and ZIP export.
+- Poco binding requires a unique game-provided package/display/task marker. Unity TCP and the inspected
+  Cocos JS/Creator WebSocket transports are read-only; game-side examples and limits are documented.
+- Added shared session ownership for nested test playback without allowing concurrent outside actions;
+  partial trajectories are never retried automatically. Kept the manual stop latch, legacy recording format,
+  branding, hidden settings, package identity and existing licenses. Updated all UI languages and README translations.
+
 - 0.1.54 (2026-11-30): decoupled Settings playback from the page coroutine; added virtual-screen
   preparation, explicit starting-point confirmation for each Settings repeat and bounded result review.
 - Added optional density, task app bounds, game version and user control-layout labels without changing

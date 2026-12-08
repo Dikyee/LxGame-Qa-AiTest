@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_test_saved">تم الحفظ</string>
+    <string name="game_test_passed">نجح</string>
+    <string name="game_test_failed">فشل</string>
+    <string name="game_test_unverified">غير متحقق</string>
+    <string name="game_test_error">خطأ تنفيذ</string>
+    <string name="game_test_cancelled">أُلغي</string>
+    <string name="game_test_unlabelled">بلا تصنيف</string>
+    <string name="game_test_export_report">تصدير التقرير والأدلة</string>
+    <string name="game_test_progress">الجولة %1$d · الخطوة %2$s · %3$s</string>
+    <string name="game_test_interrupted">توقف التنفيذ؛ تحقق من حالة البداية قبل تشغيل جديد</string>
+    <string name="game_test_operation_error">فشلت العملية: %1$s</string>
+    <string name="game_test_invalid_connection">تحقق من المنفذ (1024–65535) والمهلة (250–5000 ms) واسم عقدة الهوية.</string>
+    <string name="game_test_missing_fields">أدخل الاسم وحدد التسجيل وتوقعي البداية والنتيجة.</string>
+    <string name="game_test_node_available">متصل ومرتبط</string>
+    <string name="game_test_node_unbound">متصل، المهمة غير مرتبطة</string>
+    <string name="game_test_node_disabled">معطل</string>
+    <string name="game_test_node_timeout">انتهت مهلة الاتصال</string>
+    <string name="game_test_node_error">خطأ اتصال أو بروتوكول</string>
+    <string name="game_test_delete_case">حذف الحالة «%1$s»؟ تبقى التقارير السابقة متاحة.</string>
+</resources>

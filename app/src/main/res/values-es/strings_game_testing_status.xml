@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_test_saved">Guardado</string>
+    <string name="game_test_passed">Correcto</string>
+    <string name="game_test_failed">Fallido</string>
+    <string name="game_test_unverified">Sin verificar</string>
+    <string name="game_test_error">Error de ejecución</string>
+    <string name="game_test_cancelled">Cancelado</string>
+    <string name="game_test_unlabelled">Sin etiqueta</string>
+    <string name="game_test_export_report">Exportar informe y evidencias</string>
+    <string name="game_test_progress">Ronda %1$d · paso %2$s · %3$s</string>
+    <string name="game_test_interrupted">Interrumpido; comprueba el estado inicial antes de ejecutar de nuevo</string>
+    <string name="game_test_operation_error">Operación fallida: %1$s</string>
+    <string name="game_test_invalid_connection">Revisa el puerto (1024–65535), el tiempo límite (250–5000 ms) y el nodo de identidad.</string>
+    <string name="game_test_missing_fields">Introduce un nombre, una grabación y ambas expectativas.</string>
+    <string name="game_test_node_available">Conectado y vinculado</string>
+    <string name="game_test_node_unbound">Conectado, tarea sin vincular</string>
+    <string name="game_test_node_disabled">Desactivado</string>
+    <string name="game_test_node_timeout">Tiempo de conexión agotado</string>
+    <string name="game_test_node_error">Error de conexión o protocolo</string>
+    <string name="game_test_delete_case">¿Eliminar el caso “%1$s”? Los informes existentes se conservan.</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_test_saved">ذخیره شد</string>
+    <string name="game_test_passed">قبول</string>
+    <string name="game_test_failed">شکست</string>
+    <string name="game_test_unverified">تأیید نشده</string>
+    <string name="game_test_error">خطای اجرا</string>
+    <string name="game_test_cancelled">لغو شد</string>
+    <string name="game_test_unlabelled">بدون برچسب</string>
+    <string name="game_test_export_report">صدور گزارش و شواهد</string>
+    <string name="game_test_progress">دور %1$d · مرحله %2$s · %3$s</string>
+    <string name="game_test_interrupted">قطع شد؛ پیش از اجرای دوباره وضعیت شروع را بررسی کنید</string>
+    <string name="game_test_operation_error">عملیات ناموفق: %1$s</string>
+    <string name="game_test_invalid_connection">درگاه (1024–65535)، زمان انتظار (250–5000 ms) و نام گره هویت را بررسی کنید.</string>
+    <string name="game_test_missing_fields">نام، ضبط و هر دو انتظار را وارد کنید.</string>
+    <string name="game_test_node_available">متصل و پیوندشده</string>
+    <string name="game_test_node_unbound">متصل، وظیفه پیوند نشده</string>
+    <string name="game_test_node_disabled">غیرفعال</string>
+    <string name="game_test_node_timeout">مهلت اتصال پایان یافت</string>
+    <string name="game_test_node_error">خطای اتصال یا پروتکل</string>
+    <string name="game_test_delete_case">مورد «%1$s» حذف شود؟ گزارش‌های قبلی باقی می‌مانند.</string>
+</resources>

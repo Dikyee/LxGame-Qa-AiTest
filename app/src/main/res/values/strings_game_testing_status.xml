@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_test_saved">Saved</string>
+    <string name="game_test_passed">Passed</string>
+    <string name="game_test_failed">Failed</string>
+    <string name="game_test_unverified">Unverified</string>
+    <string name="game_test_error">Execution error</string>
+    <string name="game_test_cancelled">Cancelled</string>
+    <string name="game_test_unlabelled">Unlabelled</string>
+    <string name="game_test_export_report">Export report and evidence</string>
+    <string name="game_test_progress">Round %1$d · step %2$s · %3$s</string>
+    <string name="game_test_interrupted">Interrupted; check the starting state before a new run</string>
+    <string name="game_test_operation_error">Operation failed: %1$s</string>
+    <string name="game_test_invalid_connection">Check the port (1024–65535), timeout (250–5000 ms) and identity node name.</string>
+    <string name="game_test_missing_fields">Enter a name, select a recording and fill both expectations.</string>
+    <string name="game_test_node_available">Connected and bound</string>
+    <string name="game_test_node_unbound">Connected, task unbound</string>
+    <string name="game_test_node_disabled">Disabled</string>
+    <string name="game_test_node_timeout">Connection timed out</string>
+    <string name="game_test_node_error">Connection or protocol error</string>
+    <string name="game_test_delete_case">Delete saved case “%1$s”? Existing reports remain available.</string>
+</resources>

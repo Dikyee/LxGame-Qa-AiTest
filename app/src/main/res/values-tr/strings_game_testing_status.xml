@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_test_saved">Kaydedildi</string>
+    <string name="game_test_passed">Başarılı</string>
+    <string name="game_test_failed">Başarısız</string>
+    <string name="game_test_unverified">Doğrulanmadı</string>
+    <string name="game_test_error">Yürütme hatası</string>
+    <string name="game_test_cancelled">İptal edildi</string>
+    <string name="game_test_unlabelled">Etiketsiz</string>
+    <string name="game_test_export_report">Raporu ve kanıtları dışa aktar</string>
+    <string name="game_test_progress">Tur %1$d · adım %2$s · %3$s</string>
+    <string name="game_test_interrupted">Kesildi; yeniden çalıştırmadan önce başlangıç durumunu kontrol edin</string>
+    <string name="game_test_operation_error">İşlem başarısız: %1$s</string>
+    <string name="game_test_invalid_connection">Bağlantı noktasını (1024–65535), süreyi (250–5000 ms) ve kimlik düğümünü kontrol edin.</string>
+    <string name="game_test_missing_fields">Ad, kayıt ve iki beklentiyi girin.</string>
+    <string name="game_test_node_available">Bağlandı ve eşlendi</string>
+    <string name="game_test_node_unbound">Bağlandı, görev eşlenmedi</string>
+    <string name="game_test_node_disabled">Devre dışı</string>
+    <string name="game_test_node_timeout">Bağlantı zaman aşımı</string>
+    <string name="game_test_node_error">Bağlantı veya protokol hatası</string>
+    <string name="game_test_delete_case">“%1$s” silinsin mi? Mevcut raporlar korunur.</string>
+</resources>

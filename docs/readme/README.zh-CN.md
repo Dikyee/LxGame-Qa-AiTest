@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ 6410fba4c8de -->
+<!-- translated-from: README.md @ a6724307af56 -->
 
 <p align="center"><img src="../media/lxgameqa-icon.png" alt="LxGameQA" width="96" /></p>
 
@@ -64,6 +64,12 @@ System One 自定义接口使用 Bearer 鉴权与 `state` 字段。文字探测�
 单条录制最多三个触点、120 秒、6000 个事件；一次回放最多十次重复，累计动作时间最多 120 秒。helper 必须能读取唯一的直接触摸 Type-B 设备；权限不足或不支持时明确报错。
 
 `replay_complete` 仅确认输入投递，`gameplayVerified=false`，不证明角色到达目标。见[录制回放指南](../LXGAMEQA_RECORDING.md)。
+
+## 游戏测试用例与 Poco
+
+0.1.55 新增项目内「游戏测试」。从录制创建用例，填写起点与独立预期，再让聊天在任务虚拟屏运行已保存用例。多步骤支持变量、节点点击、条件等待、录制技能和有界 Jev 选择。多轮必须先复位并验证起点；证据缺失、过期、歧义或未绑定保持未验证，回放投递完成本身不代表测试通过。
+
+Poco 只读观察兼容所检查的 Unity TCP 与 Cocos JS/Creator WebSocket 协议。游戏测试包需要提供唯一的包名、屏幕和任务身份标记，这是接入约定而非 Poco 自带字段。支持项目知识、持久执行进度、配置哈希、独立断言、人工结果标记、比较指标与报告证据 ZIP 导出。中断不自动恢复按住或续跑。测试证据可能包含截图和节点文字，选定状态会发送给已配置决策模型。详见[测试与 Poco 指南](../LXGAMEQA_GAME_TESTING.md)。
 
 ## 从源码构建
 

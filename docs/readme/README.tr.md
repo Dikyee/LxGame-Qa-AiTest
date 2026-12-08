@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ 6410fba4c8de -->
+<!-- translated-from: README.md @ a6724307af56 -->
 
 <p align="center"><img src="../media/lxgameqa-icon.png" alt="LxGameQA" width="96" /></p>
 
@@ -33,6 +33,12 @@ Projede sanal ekran oynatmasına izin verin, benzersiz ad ve başlangıç açık
 Asistanın sanal ekranında aynı başlangıç ve düzeni hazırlayıp adıyla oynatma isteyin. AI gerçek kimlikleri ve `virtualScreenReplay` değerini kontrol edip `phone_game_replay` çağırır. Sohbet kendi görevinin sanal ekranını kullanır, gerekirse oyunu güvenle açar; aynı görevde `phone_launch_app` ile başlangıcı hazırlayabilirsiniz. Ayarlar kaydedilen boyut ve yoğunlukla özel ekran oluşturur. Tek parmakla hazırlık önizlemesi ve her tekrar için başlangıç onayı sunar. Sayfadan çıkınca hizmet sürer; bitince sonucu inceleyip ekranı kapatabilirsiniz. Hazırlık ve inceleme beş dakika bekler. Düzen kontrolü, gerçek olay ilerlemesi ve yerel raporlar eklendi; kullanıcının oyun sonucu işareti giriş iletiminden ayrıdır. Görüntü veya Jev gerekmez; bildirimden ya da ayarlardan durdurun. Ana ekranda hazırladıysanız Home ile oyunu arka plana alın. Kullanıcı veya başka görevlerin oyunu zorla taşınmaz. Elle durdurmadan sonra ayarlarda yeniden etkinleştirin; `phone_game_stop` ortak durdurma yoludur.
 
 En fazla üç temas, kayıt başına 120 saniye ve 6000 olay; oynatma başına on tekrar ve toplam 120 saniye. helper tek bir doğrudan Type-B aygıta erişmelidir. `replay_complete` yalnızca giriş teslimidir, `gameplayVerified=false` olur. [Kayıt rehberi](../LXGAMEQA_RECORDING.md).
+
+## Kaydedilmiş oyun testleri ve Poco
+
+0.1.55 sürümü proje başına oyun testleri ekler. Bir kaydı başlangıç koşulu ve bağımsız beklenen sonuçla kaydedip sohbetten görev sanal ekranında çalıştırabilirsiniz. Değişkenler, düğüm dokunuşları, koşullu bekleme, kayıtlı beceriler ve sınırlı Jev seçimi desteklenir. Tekrarlarda sıfırlama ve başlangıç doğrulaması gerekir. Eksik, eski, belirsiz veya eşlenmemiş kanıt doğrulanmamış kalır; girişin tamamlanması testi geçirmez.
+
+Salt okunur Poco gözlemi incelenen Unity TCP ve Cocos JS/Creator WebSocket protokollerini destekler. Test oyunu benzersiz paket, ekran ve görev kimlik düğümü sağlamalıdır; bu Poco özelliği değil entegrasyon sözleşmesidir. Proje bilgisi, kalıcı ilerleme, yapılandırma karmaları, bağımsız doğrulama, insan etiketleri, karşılaştırmalar ve kanıt ZIP aktarımı vardır. Kesilen girişler otomatik sürdürülmez. Kanıtlar görüntü ve düğüm metni içerebilir; seçili durum yapılandırılmış karar modeline gönderilir.[Test ve Poco kılavuzuna](../LXGAMEQA_GAME_TESTING.md) bakın.
 
 ## Derleme
 

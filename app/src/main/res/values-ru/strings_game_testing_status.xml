@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_test_saved">Сохранено</string>
+    <string name="game_test_passed">Пройдено</string>
+    <string name="game_test_failed">Не пройдено</string>
+    <string name="game_test_unverified">Не проверено</string>
+    <string name="game_test_error">Ошибка выполнения</string>
+    <string name="game_test_cancelled">Отменено</string>
+    <string name="game_test_unlabelled">Без метки</string>
+    <string name="game_test_export_report">Экспорт отчёта и доказательств</string>
+    <string name="game_test_progress">Раунд %1$d · шаг %2$s · %3$s</string>
+    <string name="game_test_interrupted">Прервано; проверьте начальное состояние перед новым запуском</string>
+    <string name="game_test_operation_error">Операция не выполнена: %1$s</string>
+    <string name="game_test_invalid_connection">Проверьте порт (1024–65535), время ожидания (250–5000 мс) и имя узла идентификации.</string>
+    <string name="game_test_missing_fields">Укажите имя, запись и оба ожидаемых состояния.</string>
+    <string name="game_test_node_available">Подключено и привязано</string>
+    <string name="game_test_node_unbound">Подключено, задача не привязана</string>
+    <string name="game_test_node_disabled">Отключено</string>
+    <string name="game_test_node_timeout">Время подключения истекло</string>
+    <string name="game_test_node_error">Ошибка подключения или протокола</string>
+    <string name="game_test_delete_case">Удалить сценарий «%1$s»? Существующие отчёты сохранятся.</string>
+</resources>

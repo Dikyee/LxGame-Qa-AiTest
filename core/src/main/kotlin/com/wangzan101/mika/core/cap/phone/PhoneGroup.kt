@@ -31,6 +31,12 @@ internal object PhoneGroup {
         com.wangzan101.mika.core.cap.phone.game.PhoneGameRun,
         com.wangzan101.mika.core.cap.phone.game.PhoneGameReplay,
         com.wangzan101.mika.core.cap.phone.game.PhoneGameStop,
+        com.wangzan101.mika.core.cap.phone.game.PhoneGameTestList,
+        com.wangzan101.mika.core.cap.phone.game.PhoneGameTestRead,
+        com.wangzan101.mika.core.cap.phone.game.PhoneGameTestSave,
+        com.wangzan101.mika.core.cap.phone.game.PhoneGameObserve,
+        com.wangzan101.mika.core.cap.phone.game.PhoneGameTestRun,
+        com.wangzan101.mika.core.cap.phone.game.PhoneGameTestReport,
         SetWheel, PhoneRun, PhoneCommand, ListApps, LaunchApp, AppAfterTask, ShareText, ShareAudio, OpenLink,
         SetAlarm, SetTimer, ShowAlarms, AddCalendarEvent, BulkAddCalendarEvents,
     )

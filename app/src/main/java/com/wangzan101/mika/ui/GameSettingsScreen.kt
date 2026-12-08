@@ -53,6 +53,7 @@ fun GameSettingsScreen(onBack: () -> Unit) {
     var editing by rememberSaveable { mutableStateOf(false) }
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
     var recordingProject by rememberSaveable { mutableStateOf<String?>(null) }
+    var testingProject by rememberSaveable { mutableStateOf<String?>(null) }
     var error by remember { mutableStateOf(false) }
     var deleting by remember { mutableStateOf<GameProfile?>(null) }
     val clipboard = LocalClipboardManager.current
@@ -60,6 +61,12 @@ fun GameSettingsScreen(onBack: () -> Unit) {
     recordingProject?.let { id ->
         saved.profiles.find { it.id == id }?.let { profile ->
             GameRecordingScreen(profile) { recordingProject = null }
+            return
+        }
+    }
+    testingProject?.let { id ->
+        saved.profiles.find { it.id == id }?.let { profile ->
+            GameTestingScreen(profile) { testingProject = null }
             return
         }
     }
@@ -97,6 +104,7 @@ fun GameSettingsScreen(onBack: () -> Unit) {
                 }
                 TextButton({ deleting = profile }) { Text(stringResource(R.string.game_delete)) }
                 TextButton({ recordingProject = profile.id }) { Text(stringResource(R.string.game_macro_title)) }
+                TextButton({ testingProject = profile.id }) { Text(stringResource(R.string.game_test_title)) }
             }
         }
         GroupLabel(stringResource(R.string.game_control))
@@ -144,7 +152,7 @@ fun GameSettingsScreen(onBack: () -> Unit) {
     deleting?.let { profile ->
         AlertDialog(onDismissRequest = { deleting = null }, title = { Text(stringResource(R.string.game_delete)) },
             text = { Text(profile.name) }, confirmButton = {
-                TextButton({ change { settings.removeProfile(profile.id); com.wangzan101.mika.settings.GameRecordingStore.get(context).removeProject(profile.id) }; deleting = null }) { Text(stringResource(R.string.game_delete)) }
+                TextButton({ change { settings.removeProfile(profile.id); com.wangzan101.mika.settings.GameRecordingStore.get(context).removeProject(profile.id); com.wangzan101.mika.settings.GameTestStore.get(context).removeProject(profile.id) }; deleting = null }) { Text(stringResource(R.string.game_delete)) }
             }, dismissButton = { TextButton({ deleting = null }) { Text(stringResource(R.string.cancel)) } })
     }
 }

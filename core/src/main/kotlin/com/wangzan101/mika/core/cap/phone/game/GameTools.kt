@@ -33,7 +33,7 @@ internal object PhoneGameProfiles : PhoneTool {
             } }))
             putJsonObject("skills") { p.skills().forEach { (k, v) -> put(k, v) } }
         } }))
-    }, followUpTools = listOf(Verb.GameRun, Verb.GameReplay))
+    }, followUpTools = listOf(Verb.GameRun, Verb.GameReplay, Verb.GameTestList))
 }
 
 internal object PhoneGameReplay : PhoneTool {
@@ -121,7 +121,7 @@ internal object PhoneGameStop : PhoneTool {
     }
 }
 
-private fun gameAvailable(ctx: ToolContext): Boolean {
+internal fun gameAvailable(ctx: ToolContext): Boolean {
     val run = ctx.config.runSpec ?: return false
     return ctx[PhoneCapability.KEY]?.game?.enabled() == true && !run.readOnly && run.parent == null &&
         run.provenance.origin == com.wangzan101.mika.core.run.RunOrigin.Ui

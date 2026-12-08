@@ -63,6 +63,7 @@ interface GameEnvironment {
 }
 
 interface GamePort {
+    fun testing(): GameTestPort? = null
     fun enabled(): Boolean
     fun profiles(): List<GameProfile>
     suspend fun run(request: GameRequest): GameRunResult

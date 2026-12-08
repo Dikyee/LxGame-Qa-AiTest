@@ -7,6 +7,7 @@ import com.wangzan101.mika.core.cap.phone.game.GameInputResult
 import com.wangzan101.mika.core.cap.phone.game.GameReplayReport
 import com.wangzan101.mika.core.cap.phone.game.GameTimeline
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
@@ -27,16 +28,24 @@ object GameMacroRuntime {
     internal fun publishPreview(frame: Bitmap?) { mutablePreview.value = frame }
     @Volatile internal var service: GameMacroService? = null
     @Volatile internal var stopPending = false
+    @Volatile internal var testReplay = false
+        private set
     @Volatile internal var replayHost: GameReplayHost? = null
         private set
     private var completion: CompletableDeferred<GameInputResult>? = null
+    private var sessionToken: Any? = null
     @Synchronized internal fun busy() = completion != null
     @Synchronized internal fun publish(state: GameMacroState) { mutable.value = state }
     @Synchronized private fun start(context: Context, intent: Intent, profileId: String, name: String,
-                                    host: GameReplayHost? = null): CompletableDeferred<GameInputResult> {
-        if (completion != null || GameRunControls.running.value > 0) return CompletableDeferred(GameInputResult("busy"))
+                                    host: GameReplayHost? = null, testToken: Any? = null): CompletableDeferred<GameInputResult> {
+        val nestedTest = GameSessionGate.owns(testToken)
+        if (completion != null || GameRunControls.running.value > 0 && !nestedTest) return CompletableDeferred(GameInputResult("busy"))
         if (GameRunControls.paused.value) return CompletableDeferred(GameInputResult("manual_stop"))
+        val token = if (nestedTest) testToken!! else Any()
+        if (!GameSessionGate.acquire(token)) return CompletableDeferred(GameInputResult("busy"))
+        sessionToken = token
         val next = CompletableDeferred<GameInputResult>(); completion = next; stopPending = false; replayHost = host
+        testReplay = nestedTest && host != null
         publish(GameMacroState("preparing", profileId, name))
         try { context.startForegroundService(intent) }
         catch (_: Exception) { finish(GameInputResult("foreground_service_unavailable")) }
@@ -65,7 +74,8 @@ object GameMacroRuntime {
     internal suspend fun replay(context: Context, profileId: String, recordingId: String, repeats: Int,
                                 host: GameReplayHost?): GameInputResult {
         require(repeats in 1..10)
-        val awaited = start(context.applicationContext, replayIntent(context, profileId, recordingId, repeats), profileId, "", host)
+        val awaited = start(context.applicationContext, replayIntent(context, profileId, recordingId, repeats), profileId, "", host,
+            currentCoroutineContext()[GameTestLease]?.token)
         return awaitOwnedGameReplay(awaited, if (host == null) null else suspend {
             if (synchronized(this) { completion === awaited }) stop()
         })
@@ -84,5 +94,7 @@ object GameMacroRuntime {
             maxLateMs = result.maxLateMs, report = report ?: mutable.value.report)
         publishPreview(null)
         completion?.complete(result); completion = null; replayHost = null
+        testReplay = false
+        sessionToken?.let { GameSessionGate.release(it) }; sessionToken = null
     }
 }

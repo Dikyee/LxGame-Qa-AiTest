@@ -23,6 +23,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.util.concurrent.TimeUnit
+import java.net.InetAddress
 import javax.crypto.KeyGenerator
 
 class DecisionSettingsTest {
@@ -202,6 +203,8 @@ class DecisionSettingsTest {
 
     @Test fun testModelHitsGoogleDecisionsEndpointWithApiKeyHeaderAndNeverFallsBackOnError() = runBlocking {
         MockWebServer().use { server ->
+            // Windows hosts files can give the loopback address an unrelated reverse-DNS name.
+            server.start(InetAddress.getByName("127.0.0.1"), 0)
             val recorded = mutableListOf<Pair<UsageSource, Usage?>>()
             val s = DecisionSettings(
                 tmp.root,
@@ -211,10 +214,11 @@ class DecisionSettingsTest {
             )
             val cfg = DecisionConfig(
                 enabled = true,
-                endpoint = server.url("/v1beta/decisions").toString(),
+                endpoint = server.url("/v1beta/decisions").newBuilder().host("127.0.0.1").build().toString(),
                 model = DecisionConfig.GOOGLE_MODEL,
                 protocol = DecisionProtocol.Google,
             )
+            assertTrue("Synthetic local probe endpoint: ${cfg.endpoint}", s.canTest(cfg, ""))
 
             server.enqueue(
                 MockResponse().setResponseCode(200).setHeader("Content-Type", "application/json").setBody(
@@ -261,10 +265,11 @@ class DecisionSettingsTest {
 
     @Test fun customJevConnectionProbeAndSavedModelUseBearerAndState() = runBlocking {
         MockWebServer().use { server ->
+            server.start(InetAddress.getByName("127.0.0.1"), 0)
             val s = settings()
-            val cfg = DecisionConfig(endpoint = server.url("/openrouter/api/alpha/decisions").toString(),
+            val cfg = DecisionConfig(endpoint = server.url("/openrouter/api/alpha/decisions").newBuilder().host("127.0.0.1").build().toString(),
                 model = "typesafe/jev-1.13")
-            assertTrue(s.canTest(cfg, "mock-gateway-key"))
+            assertTrue("Synthetic local probe endpoint: ${cfg.endpoint}", s.canTest(cfg, "mock-gateway-key"))
             val probe = s.testModel(cfg, "mock-gateway-key")
             assertTrue(probe is SystemOneDecisionModel)
             assertFalse(s.state.value.enabled)

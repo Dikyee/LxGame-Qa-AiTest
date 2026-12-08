@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_test_saved">저장됨</string>
+    <string name="game_test_passed">통과</string>
+    <string name="game_test_failed">실패</string>
+    <string name="game_test_unverified">미검증</string>
+    <string name="game_test_error">실행 오류</string>
+    <string name="game_test_cancelled">취소됨</string>
+    <string name="game_test_unlabelled">미표시</string>
+    <string name="game_test_export_report">보고서와 증거 내보내기</string>
+    <string name="game_test_progress">%1$d회 · 단계 %2$s · %3$s</string>
+    <string name="game_test_interrupted">중단됨. 다시 실행하기 전에 시작 상태를 확인하세요</string>
+    <string name="game_test_operation_error">작업 실패: %1$s</string>
+    <string name="game_test_invalid_connection">포트(1024–65535), 제한 시간(250–5000 ms), 식별 노드 이름을 확인하세요.</string>
+    <string name="game_test_missing_fields">이름, 녹화, 시작 및 결과 기대값을 입력하세요.</string>
+    <string name="game_test_node_available">연결 및 바인딩됨</string>
+    <string name="game_test_node_unbound">연결됨, 작업 미바인딩</string>
+    <string name="game_test_node_disabled">비활성화됨</string>
+    <string name="game_test_node_timeout">연결 시간 초과</string>
+    <string name="game_test_node_error">연결 또는 프로토콜 오류</string>
+    <string name="game_test_delete_case">저장된 사례 “%1$s”를 삭제할까요? 기존 보고서는 유지됩니다.</string>
+</resources>

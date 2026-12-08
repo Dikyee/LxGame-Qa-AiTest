@@ -21,6 +21,12 @@ import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicReference
 import kotlin.math.roundToInt
 import kotlin.coroutines.resume
+import kotlin.coroutines.AbstractCoroutineContextElement
+import kotlin.coroutines.CoroutineContext
+
+internal class GameTestLease(val token: Any, val valid: suspend () -> Boolean) : AbstractCoroutineContextElement(Key) {
+    companion object Key : CoroutineContext.Key<GameTestLease>
+}
 
 class AndroidGamePort(
     private val context: Context,
@@ -29,6 +35,16 @@ class AndroidGamePort(
     private val gateReady: () -> Boolean,
     private val settings: GameSettings = GameSettings.get(context),
 ) : GamePort, GameEnvironment {
+    private val testOwner = AtomicReference<Any?>(null)
+    private val testPort by lazy { AndroidGameTesting(context, this, guarded, screen) }
+    override fun testing(): GameTestPort = testPort
+    internal fun reserveTests(token: Any): Boolean {
+        if (!GameSessionGate.acquire(token)) return false
+        if (!testOwner.compareAndSet(null, token)) { GameSessionGate.release(token); return false }
+        return true
+    }
+    internal fun endTests(token: Any) { if (testOwner.compareAndSet(token, null)) GameSessionGate.release(token) }
+    private suspend fun testConflict(): Boolean = testOwner.get()?.let { currentCoroutineContext()[GameTestLease]?.token !== it } == true
     private val owner = AtomicReference<Pair<AndroidScreen, IBinder>?>(null)
     private val running = AtomicReference<Job?>(null)
     @Volatile private var cleanup: GameInputResult? = null
@@ -43,8 +59,10 @@ class AndroidGamePort(
     override fun recordings(profileId: String) = com.wangzan101.mika.settings.GameRecordingStore.get(context).state.value.recordings
         .filter { it.profileId == profileId && it.packageName == profiles().find { p -> p.id == profileId }?.packageName }
     override fun replayAllowed(profileId: String) = profileId in com.wangzan101.mika.settings.GameRecordingStore.get(context).state.value.replayProjects
-    override suspend fun replay(profileId: String, recordingId: String, repeats: Int): GameInputResult =
-        GameMacroRuntime.replay(context, profileId, recordingId, repeats, GameReplayHost { r ->
+    override suspend fun replay(profileId: String, recordingId: String, repeats: Int): GameInputResult {
+        if (testConflict()) return GameInputResult("busy")
+        val lease = currentCoroutineContext()[GameTestLease]
+        val result = GameMacroRuntime.replay(context, profileId, recordingId, repeats, GameReplayHost { r ->
             val p = currentProfile(profileId) ?: throw GameReplayError("profile_unavailable")
             val before = screen()
             if (before?.handedOver() == true) throw GameReplayError("target_changed")
@@ -65,14 +83,20 @@ class AndroidGamePort(
             val layout = readGameReplayLayout(s.shell, s.displayId, t.taskId, p.packageName)
             GameReplayTarget(s.shell, s.displayId, t.taskId, width, height, rotation, layout) {
                 screen() === s && s.target.value == t && s.screenWidth == width && s.screenHeight == height &&
-                    context.getSystemService(DisplayManager::class.java).getDisplay(s.displayId)?.rotation == rotation && valid(p)
+                    context.getSystemService(DisplayManager::class.java).getDisplay(s.displayId)?.rotation == rotation && valid(p) && lease?.valid?.invoke() != false
             }
         })
+        if (result.status == "replay_complete") screen()?.frameGuardSince = System.nanoTime()
+        return result
+    }
     override fun currentProfile(id: String) = profiles().find { enabled() && it.id == id }
 
     override suspend fun run(request: GameRequest): GameRunResult = supervisorScope {
+        if (testConflict()) return@supervisorScope GameRunResult("busy", request.profileId)
         if (!enabled()) return@supervisorScope GameRunResult("unavailable", request.profileId)
-        if (GameMacroRuntime.busy()) return@supervisorScope GameRunResult("busy", request.profileId)
+        val session = currentCoroutineContext()[GameTestLease]?.token ?: Any()
+        if (!GameSessionGate.acquire(session)) return@supervisorScope GameRunResult("busy", request.profileId)
+        try {
         val work = async(start = CoroutineStart.LAZY) { engine.run(request) }
         if (!running.compareAndSet(null, work)) { work.cancel(); return@supervisorScope GameRunResult("busy", request.profileId) }
         cleanup = null
@@ -98,6 +122,7 @@ class AndroidGamePort(
             if (cleanup?.released == false) GameRunControls.stopAll()
             running.compareAndSet(work, null); decisionRevision = null; control.close()
         }
+        } finally { GameSessionGate.release(session) }
     }
 
     override fun stop() = GameRunControls.stopAll()
@@ -155,8 +180,9 @@ class AndroidGamePort(
     }
 
     override suspend fun inject(profile: GameProfile, timeline: GameTimeline): GameInputResult = coroutineScope {
+        val lease = currentCoroutineContext()[GameTestLease]
         timeline.frames()
-        if (!valid(profile)) return@coroutineScope GameInputResult("target_changed")
+        if (!valid(profile) || lease?.valid?.invoke() == false) return@coroutineScope GameInputResult("target_changed")
         val s = screen() ?: return@coroutineScope GameInputResult("unavailable")
         val t = s.target.value ?: return@coroutineScope GameInputResult("target_changed")
         val width = s.screenWidth; val height = s.screenHeight
@@ -169,7 +195,7 @@ class AndroidGamePort(
         val monitor = launch(Dispatchers.Default) {
             while (isActive) {
                 delay(60)
-                if (!valid(profile)) { releaseInput(); break }
+                if (!valid(profile) || lease?.valid?.invoke() == false) { releaseInput(); break }
             }
         }
         try {
