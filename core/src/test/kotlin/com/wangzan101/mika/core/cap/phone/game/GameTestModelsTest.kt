@@ -67,4 +67,13 @@ class GameTestModelsTest {
         assertTrue(result.toString().length < 30000)
         assertEquals(100, o.poco!!.nodes.size)
     }
+    @Test fun pocoOnlyDecisionsUseStringStateAndImagesRemainStructured() {
+        val o = observation()
+        val text = o.decisionState("Check score")
+        assertTrue(text is JsonPrimitive && text.isString)
+        assertEquals("Check score", Json.parseToJsonElement(text.jsonPrimitive.content).jsonObject.getValue("goal").jsonPrimitive.content)
+        val image = buildJsonObject { put("type", "image_url") }
+        val state = o.decisionState("Check score", image).jsonArray
+        assertEquals(2, state.size); assertEquals(image, state[1])
+    }
 }

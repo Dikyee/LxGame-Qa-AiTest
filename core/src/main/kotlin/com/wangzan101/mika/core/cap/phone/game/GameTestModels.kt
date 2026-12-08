@@ -50,6 +50,11 @@ fun GameTestObservation.summary(limit: Int = 32, query: String = ""): JsonObject
         put("note", "Node and attribute sample only. Do not infer absence or perform assertions from it. Saved test assertions query the full fresh tree.")
     }
 }
+fun GameTestObservation.decisionState(goal: String, image: JsonObject? = null): JsonElement {
+    val metadata = JsonPrimitive(buildJsonObject { put("goal", goal); put("state", summary(24, goal)) }.toString())
+    // Text-only System One gateways require string state, not an array containing one string.
+    return if (image == null) metadata else JsonArray(listOf(metadata, image))
+}
 
 @Serializable enum class GameCheckKind { Exists, Absent, Equals, Contains, GreaterOrEqual, LessOrEqual, Visual }
 @Serializable data class GameCheck(
