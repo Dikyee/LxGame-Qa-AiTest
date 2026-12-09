@@ -2,116 +2,78 @@
 
 # LxGameQA
 
-An Android AI automation assistant based on [Mika](https://github.com/wangzan101/Mika), with calibrated game controls, Jev decisions, and project-scoped recording and natural-language replay of manual touch actions.
+An Android game-testing assistant based on [Mika](https://github.com/wangzan101/Mika). Describe a task, record reusable actions, and run tests on the assistant's virtual screen.
+
+**[下载 APK / 中文使用说明](docs/readme/README.zh-CN.md)** · [APK release](https://github.com/Dikyee/LxGame-Qa-AiTest/releases/tag/v0.1.58)
 
 English · [简体中文](docs/readme/README.zh-CN.md) · [繁體中文](docs/readme/README.zh-Hant.md) · [日本語](docs/readme/README.ja.md) · [한국어](docs/readme/README.ko.md) · [Español](docs/readme/README.es.md) · [Türkçe](docs/readme/README.tr.md)
 
-Version **0.1.58** adds compiled local visual matching, immutable frame and stale-decision safeguards, a direct Game automation workspace entry, and generated property checks. Specific desktop hot paths exceed 100×; whole-app speed, real-game P95, half-code removal and universal proof are not established. See [measurements and verification scope](docs/LXGAMEQA_ASSURANCE.md) and [local control setup](docs/LXGAMEQA_LOCAL_REALTIME.md).
+## What it does
 
-## Overview
+- Natural-language tasks with persistent project knowledge and memory.
+- Record manual touches once, save them by project, and replay on a virtual screen.
+- Save test cases with parameters, starting conditions and independent expected results.
+- Reuse taught visual rules locally; keep movement active while pressing other buttons.
+- Optionally use Jev for decisions or Poco for game-node observation.
 
-LxGameQA retains Mika's chat, phone-control, browser, memory, file and sandbox architecture and adds game projects and reusable touch recordings.
-
-| Capability | Behavior |
-| --- | --- |
-| Natural-language automation | The main model discovers tools and operates supported apps and web pages. |
-| Calibrated game controls | Joystick movement can overlap with jumping or attacking without releasing the movement pointer between actions. |
-| Jev decisions | Select calibrated skills or update movement and button intentions while observing the game's virtual screen. |
-| Recording and replay | Record manual actions on the main screen, save them under a game project, and replay by name on the assistant virtual display. |
-| Branding | LxGameQA labels and assistant identity, the supplied main mark as the launcher icon, and the full artwork on the welcome screen. |
-
-The settings entries for About Mika, AI phone calls, WeChat, proactive capabilities, opening the personal assistant at startup, and open-source licenses are hidden. Existing subsystem code and saved settings are retained. Licensing remains documented in the repository.
-
-Upstream Mika application update checks, downloads and installation are disabled. No LxGameQA update endpoint is configured; upgrades are manual.
+Chat, phone control, browser, files and sandbox features are retained. The app uses LxGameQA branding and the supplied artwork. Selected settings entries are hidden; details remain in the customization history. Upstream Mika app updates are disabled; install updates manually from this repository.
 
 ## Quick start
 
-1. Install a maintainer-provided APK or [build from source](docs/LXGAMEQA_BUILD.md). [Releases](https://github.com/Dikyee/LxGame-Qa-AiTest/releases) is the distribution location when release assets have been published.
-2. In Settings → Model, configure a main model that supports tool calls with your own endpoint and credentials.
-3. Follow [phone-control setup](docs/setup-guide.en.md). After upgrading, restart the phone helper; Shizuku users must restart its corresponding service too.
-4. In Settings → Game automation, enable the feature, create a project, select the installed game and set its orientation.
-5. Choose calibrated controls with Jev or manual recording and replay. Manual recording does not require Jev.
+1. Download **LxGameQA-0.1.58-universal.apk** from the [release page](https://github.com/Dikyee/LxGame-Qa-AiTest/releases/tag/v0.1.58) and install it.
+2. Configure your main model in Settings → Model using your own endpoint and key.
+3. Complete [phone-control setup](docs/setup-guide.en.md). After upgrading, restart the phone helper and the corresponding Shizuku service if used.
+4. Open Game automation from the chat sidebar or Settings, create a project, select the game and set its orientation.
+5. Start with a short recording or saved test, then add local rules or Jev when needed.
 
-The APK declares Android 10 / API 29 as its installation minimum. Phone-control features have additional OS and device requirements; the inherited setup guide recommends Android 12+ for app control and Android 14+ for independent background-screen focus. The bundled Linux sandbox is arm64-only. Actual device compatibility requires testing.
+Minimum installation version: Android 10. Phone control has additional device requirements; the inherited guide recommends Android 12+ and Android 14+ for independent background-screen focus. The bundled Linux sandbox supports arm64 only. Device compatibility still needs user testing.
 
-## Game automation and Jev
+## How to use it
 
-Calibrate the joystick center and radius and any jump/attack buttons against the actual game layout. Configure Jev in Settings → Model → Decision mode → Jev, then enable the corresponding project options.
+**Record and replay:** prepare the starting point on the main screen, record manual actions, then stop and save. Enable virtual-screen replay for the project. Prepare the same starting state and layout on the assistant screen, then say: “Replay ‘start to finish’ from the ‘Chicken Adventure’ project once on the virtual screen.” You can also start replay from the project page and stop it from settings or the notification.
 
-| Mode | Purpose |
-| --- | --- |
-| `skill` | Execute a complete calibrated short skill. |
-| `move` | Hold a direction for the requested duration with optional independent buttons. |
-| `adaptive` | Observe, let Jev select a short skill, execute it and observe again. |
-| `realtime` | Continue observing during movement; update intentions in the same control session. |
-| `probe` | Observe and measure responses without injecting input. |
+**Saved tests:** create a case with a starting condition and expected result. Run it directly in the app, or ask: “Run the saved ‘level one’ case and show the report.” Deterministic steps make no model requests during execution. Visual/adaptive steps require AI permission. Replay completion confirms input delivery; a test passes only when its expected result is verified.
 
-Start with the project's copied observation-test example. After it succeeds, request bounded control: “Use this game's configuration, move right and jump over visible obstacles, make at most ten decisions in fifteen seconds, and stop if uncertain.”
+**Local control:** calibrate the controls and teach/confirm visual rules for a familiar scene. The app then matches those rules locally and applies continuous movement and button actions. This is taught template reuse, not a universally trained game-playing model.
 
-System One custom endpoints use Bearer authorization and a `state` body field. Text probes use string state; image decisions require an endpoint accepting structured image state and multiple questions. No gateway address or API key is bundled.
+**Jev / Poco:** Jev is optional and is configured under Model → Decision mode. Test observation before enabling bounded control. Custom System One endpoints use Bearer authorization and a `state` field. Poco requires a compatible game test build and the documented identity-binding integration. No credentials are bundled. Selected observations are sent to your configured decision service; exported evidence may contain screenshots and node text.
 
-The main model uses `phone_game_profiles` and `phone_game_run`; Jev supplies decisions inside the game engine. Jev is not a separate chat tool named `jev`. The executor validates the target, layout, command expiry and stop conditions and attempts to release touches on interruption. “Realtime” means an ongoing feedback session, not guaranteed frame-by-frame latency. See [continuous-control details](docs/dev/lxgameqa-realtime-control.md).
+## Changes in 0.1.58
 
-## Record once, replay by name
+- Faster matching of familiar visual scenes, with less repeated scanning.
+- Ignore stale/duplicate frames and reject outdated cloud decisions.
+- Protect captured images from accidental changes; isolate errors during stopping.
+- Add a direct Game automation entry in the chat sidebar.
+- Simplify helper forwarding and add repeatable property and invariant checks.
 
-1. Open a project's “Operation recording and replay” page, allow virtual-screen replay, and enter a unique action name and starting-state description.
-2. Open the game for recording and prepare the starting point yourself. Tap Start recording, wait for the preparation interval, then perform your actions.
-3. Tap Stop and save. Recordings survive app restarts and support renaming, starting-state edits, deletion and JSON import/export.
-4. Prepare the same starting point, logical dimensions and control layout on the assistant display. Say: “Replay ‘start to finish’ from the ‘Chicken Adventure’ project once on the virtual screen.”
-
-The assistant queries `phone_game_profiles` for actual IDs, checks `virtualScreenReplay`, then calls `phone_game_replay`. Chat playback reuses the task's virtual display, safely opening the game there if needed. You may first use `phone_launch_app` in the same task to prepare the starting state. Settings playback creates a dedicated virtual display with the recorded dimensions and density, shows a preparation preview, and requires starting-point confirmation before each repeat. Leaving the page keeps the service running. Completion keeps the display for result inspection until you close it; preparation and review time out after five minutes. Optional layout metadata detects known density or app-bound mismatches and warns about missing fields or a changed game version. Actual helper event counts, timing and release are saved in bounded replay reports; user game-outcome labels remain distinct from input delivery. It needs neither screenshots nor Jev; stop from the notification or Game automation settings. If preparing on the main screen, press Home and leave the game in the background before replaying. User foreground games and other tasks are never forcibly moved. Old archives and project permissions remain valid. `phone_game_stop` uses the common stop channel; after a manual stop, re-enable game control in settings.
-
-Limits: three touch pointers, 120 seconds and 6,000 events per recording; ten repeats and 120 seconds of combined action time per replay. Capture requires helper access to a unique directly attached Type-B touchscreen. Unsupported hardware or insufficient permission produces an explicit error.
-
-`replay_complete` confirms input timeline delivery, with `gameplayVerified=false`; it does not prove the character reached the goal. See [the recording guide](docs/LXGAMEQA_RECORDING.md).
-
-## Saved game tests and Poco
-
-Version 0.1.56 adds direct case execution without chat, typed parameters and reusable presets, human-confirmed stable scopes, and bounded Jev takeover of explicitly saved candidate recordings. Deterministic execution makes zero model requests; Visual and Adaptive steps require explicit AI permission and share a request cap. Failed assertions and partial input never trigger automatic recovery. See [the saved-flow guide](docs/LXGAMEQA_SAVED_FLOWS.md).
-
-Version 0.1.55 adds a per-project Game testing workspace. Save a recording-based case with a starting condition and independent expected result, then ask chat to run the saved case on its virtual display. Multi-step plans support variables, node taps, conditional waits, recorded skills and bounded Jev selection. Repeated rounds require a reset and verified start. Missing, stale, ambiguous or unbound evidence stays unverified; completing replay does not itself pass a test.
-
-Read-only Poco observation supports the inspected Unity TCP and Cocos JS/Creator WebSocket protocols. The game test build must expose a unique package/display/task identity marker; it is an integration contract, not a built-in Poco property. Project knowledge, persistent progress, frozen configuration hashes, independent assertions, human outcome labels, comparison summaries and report/evidence ZIP export are included. Interrupted runs never resume held inputs automatically. Test evidence can contain screenshots and node text, and selected state is sent to your configured decision model. See [the testing and Poco guide](docs/LXGAMEQA_GAME_TESTING.md) for setup, game-side examples, natural-language commands and limits.
+These changes build on virtual-screen replay, saved tests, Poco, parameter presets and local continuous control. See the [plain-language release record](docs/LXGAMEQA_RELEASE_0.1.58.md). Desktop benchmarks show large gains in specific matching paths; whole-app 100× speed or real-game P95 below 200 ms has not been established.
 
 ## Build from source
 
-Use JDK 17, Android SDK Platform 36 and the checked-in Gradle Wrapper 8.11.1. Set `ANDROID_HOME` or the SDK path in the ignored `local.properties` file.
+Use JDK 17, Android SDK Platform 36 and the checked-in Gradle Wrapper. Set your SDK path, then run:
 
 ```powershell
-# Windows PowerShell, from the repository root
 .\gradlew.bat :app:assemblePerf -PsingleApk --max-workers=1 '-Pkotlin.daemon.jvmargs=-Xmx4g'
 ```
 
-```bash
-# Linux / macOS, from the repository root
-./gradlew :app:assemblePerf -PsingleApk --max-workers=1
-```
+On Linux/macOS use `./gradlew` instead. Outputs are under app/build/outputs/apk/perf/. The non-debuggable perf APK uses the build machine's Android debug/test certificate. A different certificate may prevent an in-place upgrade. See [build instructions](docs/LXGAMEQA_BUILD.md).
 
-The `perf` variant is non-debuggable and uses the build machine's Android debug/test certificate. It is not signed with the upstream release key. APKs are under app/build/outputs/apk/perf/. A new machine's test certificate will differ from the previous delivery, so do not assume it can overwrite an installed APK while preserving data. See [build and test instructions](docs/LXGAMEQA_BUILD.md).
+## Verification and limits
 
-## Verification and known limits
+The 0.1.58 APK passed build, resources, signature, alignment and archive checks. Related checks passed: **259 core + 94 Android-host JVM checks**. Full suites still have **53 core and 84 Android-host failures**; they are existing failures, but may affect the associated features. Full-suite success is not claimed.
 
-The delivered 0.1.52 APKs were built from commit `6e92a5b512f00123ec1a7207c67ae1714a3f08b3`. Focused verification passed 165 core JVM tests and 42 Android JVM tests, resource checks, APK signatures, alignment and archive integrity. These are selected suites, not all repository tests. See [the delivery record](docs/LXGAMEQA_RELEASE_0.1.52.md).
+No physical-device, emulator or actual-game tests were performed. Device acceptance is performed by the user. Capture can still fail on a device; game timing, random obstacles and changed starting states can affect outcomes. Stop conditions and layout checks remain active. Export recordings before uninstalling if you need to preserve them.
 
-- No physical-device, emulator or actual-game tests were performed; device acceptance is performed by the user.
-- Jev realtime/probe and adaptive modes now retry the first frame within a five-second limit and report capture diagnostics. Actual devices may still return `frame_unavailable`; retries preserve guarded capture and never extend input leases. Virtual-screen recorded replay does not require a captured frame.
-- Replay requires matching game, current Android user and exact logical dimensions. A virtual display's natural rotation may differ from the original capture; changes to the playback target, dimensions or rotation stop input.
-- Random obstacles, timing and a different starting state can change results. There is no universal game solver or local physics predictor.
-- Observations go to your configured Jev endpoint. Private recordings contain touch/project data, not API keys, video or screenshots. Export recordings before uninstalling if you want to keep them.
+The release contains one universal APK: version **0.1.58 / code 59**, applicationId **com.wangzan101.mika**, local Android test signature; arm64-v8a, armeabi-v7a, x86 and x86_64. Full measurements and proof scope are in the [assurance report](docs/LXGAMEQA_ASSURANCE.md).
 
 ## Documentation
 
-| Guide | Scope |
-| --- | --- |
-| [Recording and replay](docs/LXGAMEQA_RECORDING.md) | Setup, natural-language calls, import/export and diagnostic codes. |
-| [Continuous Jev control](docs/dev/lxgameqa-realtime-control.md) | Observation probes, command expiry, movement and stopping. |
-| [Calibrated short actions](docs/dev/lxgameqa-game-automation.md) | Control calibration and earlier action behavior. |
-| [Build and tests](docs/LXGAMEQA_BUILD.md) | Toolchain, commands, signing and APK outputs. |
-| [0.1.52 delivery](docs/LXGAMEQA_RELEASE_0.1.52.md) | Source revision, results and checksums. |
-| [Customization history](LXGAMEQA_CHANGES.md) | Branding, protocol fixes and compatibility decisions. |
-| [Inherited architecture](docs/dev/architecture.md) | Core loop, tools, Android host, browser and sandbox. |
-
-Remaining Mika docs describe inherited features. Their About, license, calls, WeChat, proactive and update entry instructions may not apply to this customized settings UI.
+- [Recording and replay](docs/LXGAMEQA_RECORDING.md)
+- [Saved reusable flows](docs/LXGAMEQA_SAVED_FLOWS.md)
+- [Game tests and Poco](docs/LXGAMEQA_GAME_TESTING.md)
+- [Local continuous control](docs/LXGAMEQA_LOCAL_REALTIME.md)
+- [Jev continuous control](docs/dev/lxgameqa-realtime-control.md)
+- [Customization history](LXGAMEQA_CHANGES.md) and [inherited architecture](docs/dev/architecture.md)
 
 <details>
 <summary>Inherited knowledge and model-provider presets</summary>
@@ -132,16 +94,8 @@ Presets for DeepSeek, 通义千问, Kimi, 智谱, 智谱 Coding Plan, 硅基流�
 
 </details>
 
-## Contributing
+## License and feedback
 
-Report customization issues in [this repository](https://github.com/Dikyee/LxGame-Qa-AiTest/issues), including app version, phone model, Android version, request and actual result. Remove credentials and personal information from attachments.
+Based on Mika by **wangzan101**; this is a customized distribution. [Apache-2.0](LICENSE), [NOTICE](NOTICE) and [third-party notices](licenses/THIRD_PARTY_NOTICES.md) are retained. Package/class names, tool names, protocol keys and storage paths retain Mika identifiers for compatibility. Branding artwork was supplied by the user.
 
-Preserve package, protocol and storage contracts unless a migration is designed. Update relevant tests and documentation with behavior changes. Refresh generated README blocks using `./gradlew updateReadme`; update translated text and source fingerprints together.
-
-## License and attribution
-
-Based on Mika by **wangzan101**, starting at commit `55f9d837e23c8aa8f0daf6d08228d0c7eb08db8d` (0.1.49 / versionCode 50). This is a customized distribution, not an official upstream release. Branding artwork was supplied for the customization.
-
-[Apache-2.0](LICENSE) · [Original NOTICE](NOTICE) · [Third-party notices](licenses/THIRD_PARTY_NOTICES.md)
-
-Original copyrights and third-party attribution are retained. `com.wangzan101.mika`, package/class names, existing tool names, storage paths and protocol keys remain for compatibility. Current app version: **0.1.58 / versionCode 59**.
+Report issues with app version, phone/Android version, steps and actual result in [Issues](https://github.com/Dikyee/LxGame-Qa-AiTest/issues). Remove keys and personal information. Behavior changes should update the relevant tests and docs; use `./gradlew updateReadme` to refresh generated lists and update translations together.
