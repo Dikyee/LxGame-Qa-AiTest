@@ -59,7 +59,7 @@ class GameRealtimeAutomation(
                 coroutineScope {
                     val latest = MutableStateFlow<GameObservation?>(null)
                     val observer = launch {
-                        var signature: Int? = null
+                        var previousFrame: GameObservation? = null
                         var changedAt = clock()
                         var firstAt: Long? = null
                         var gapSince: Long? = null
@@ -97,9 +97,8 @@ class GameRealtimeAutomation(
                                 if (firstAt == null) firstAt = clock()
                                 observationDiagnostics = observationDiagnostics.copy(reason = "frame_available",
                                     framesAccepted = observationDiagnostics.framesAccepted + 1, firstFrameWaitMs = firstAt!! - started)
-                                val hash = frame.signature()
-                                if (hash != signature || intent.get()?.direction == null) changedAt = clock()
-                                signature = hash
+                                if (previousFrame?.sameVisualContent(frame) != true || intent.get()?.direction == null) changedAt = clock()
+                                previousFrame = frame
                                 if (!probe && clock() - changedAt >= maxOf(3000, profile.decisionMs + profile.controlLeaseMs))
                                     throw ControlAbort("stalled")
                                 latest.value = frame

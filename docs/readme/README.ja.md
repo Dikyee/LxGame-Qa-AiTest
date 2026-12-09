@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ 077958bae629 -->
+<!-- translated-from: README.md @ bc8ca1188ddf -->
 
 <p align="center"><img src="../media/lxgameqa-icon.png" alt="LxGameQA" width="96" /></p>
 
@@ -8,7 +8,7 @@
 
 [English](../../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Türkçe](README.tr.md)
 
-**0.1.57** は、処理時間の記録、フレーム駆動のRGB観察、保存された人間確認済みの視覚スキル、非同期の連続ジョイスティック・ボタン・カメラ制御を追加します。一致する既知の場面ではJevへの要求は不要で、未知の場面では入力を解放します。P95が200ms未満という目標は、実機と独立した画面フィードバックによる検証が必要です。[設定と制限](../LXGAMEQA_LOCAL_REALTIME.md)を参照してください。
+**0.1.58** は、コンパイル済みのローカル視覚照合、不変フレームと古い判断の保護、サイドバーのゲーム自動化入口、再現可能なプロパティテストを追加します。特定のデスクトップ処理は100倍以上高速ですが、アプリ全体、実ゲームのP95、コード半減、無限範囲の証明は未検証です。[計測と検証範囲](../LXGAMEQA_ASSURANCE.md)および[ローカル制御設定](../LXGAMEQA_LOCAL_REALTIME.md)を参照してください。
 
 ## 概要
 

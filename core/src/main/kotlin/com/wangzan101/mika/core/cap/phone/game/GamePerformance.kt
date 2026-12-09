@@ -28,14 +28,15 @@ import kotlin.math.ceil
 /** Bounded per-call trace. Missing/expired/failed actions remain visible; absent evidence never becomes zero. */
 class GamePerformanceTrace(val session: String) {
     private val samples = mutableListOf<GameActionTiming>()
+    private val firstIndex = HashMap<Long, Int>()
     private var omitted = 0
     var local = 0; var cloud = 0; var discarded = 0
     @Synchronized fun add(sample: GameActionTiming) {
-        if (samples.size < 1800) samples += sample else omitted++
+        if (samples.size < 1800) { firstIndex.putIfAbsent(sample.sequence, samples.size); samples += sample } else omitted++
     }
     @Synchronized fun feedback(sequence: Long, at: Long) {
-        val index = samples.indexOfFirst { it.sequence == sequence }
-        if (index >= 0 && samples[index].inputAtMs?.let { at > it } == true && samples[index].feedbackAtMs == null)
+        val index = firstIndex[sequence] ?: return
+        if (samples[index].inputAtMs?.let { at > it } == true && samples[index].feedbackAtMs == null)
             samples[index] = samples[index].copy(feedbackAtMs = at)
     }
     @Synchronized fun report() = GamePerformanceReport(session, samples.toList(), local, cloud, discarded,

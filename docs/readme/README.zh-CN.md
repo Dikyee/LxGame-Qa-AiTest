@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ 077958bae629 -->
+<!-- translated-from: README.md @ bc8ca1188ddf -->
 
 <p align="center"><img src="../media/lxgameqa-icon.png" alt="LxGameQA" width="96" /></p>
 
@@ -8,7 +8,7 @@
 
 [English](../../README.md) · 简体中文 · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Türkçe](README.tr.md)
 
-**0.1.57** 新增第一阶段本地实时优化：关联耗时报告、帧驱动RGB观察、人工确认并持久化的视觉技能，以及异步连续摇杆、按钮和视角控制。熟悉且匹配的场景不请求Jev，陌生场景先释放操作。P95低于200ms仍需真机及独立画面反馈验收。见[使用与限制](../LXGAMEQA_LOCAL_REALTIME.md)。
+**0.1.58** 增加编译本地视觉匹配、不可变画面与过期决策保护、侧栏游戏自动化入口，以及可重放属性测试。特定桌面热路径超过100倍加速；整体速度、真实游戏P95、删除全仓一半和无界形式化证明均未建立。见[测量及验证范围](../LXGAMEQA_ASSURANCE.md)和[本地控制设置](../LXGAMEQA_LOCAL_REALTIME.md)。
 
 ## 项目概览
 
@@ -146,4 +146,4 @@ Poco 只读观察兼容所检查的 Unity TCP 与 Cocos JS/Creator WebSocket 协
 
 [Apache-2.0](../../LICENSE) · [原始 NOTICE](../../NOTICE) · [第三方许可](../../licenses/THIRD_PARTY_NOTICES.md)
 
-保留原作者版权、第三方署名及用于兼容的 `com.wangzan101.mika`、类名、包名、工具名、路径和协议键。当前版本：**0.1.57 / versionCode 58**。
+保留原作者版权、第三方署名及用于兼容的 `com.wangzan101.mika`、类名、包名、工具名、路径和协议键。当前版本：**0.1.58 / versionCode 59**。

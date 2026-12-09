@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ 077958bae629 -->
+<!-- translated-from: README.md @ bc8ca1188ddf -->
 
 <p align="center"><img src="../media/lxgameqa-icon.png" alt="LxGameQA" width="96" /></p>
 
@@ -8,7 +8,7 @@
 
 [English](../../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Türkçe](README.tr.md)
 
-**0.1.57** 新增第一階段本地即時優化：關聯耗時報告、影格驅動RGB觀察、人工確認並持久儲存的視覺技能，以及非同步連續搖桿、按鈕和視角控制。熟悉且匹配的場景不請求Jev，陌生場景先釋放操作。P95低於200ms仍需實機及獨立畫面回饋驗收。見[使用與限制](../LXGAMEQA_LOCAL_REALTIME.md)。
+**0.1.58** 增加編譯本地視覺匹配、不可變畫面與過期決策保護、側欄遊戲自動化入口，以及可重放屬性測試。特定桌面熱路徑超過100倍加速；整體速度、真實遊戲P95、刪除全倉一半和無界形式化證明均未建立。見[測量及驗證範圍](../LXGAMEQA_ASSURANCE.md)和[本地控制設定](../LXGAMEQA_LOCAL_REALTIME.md)。
 
 ## 專案概覽
 

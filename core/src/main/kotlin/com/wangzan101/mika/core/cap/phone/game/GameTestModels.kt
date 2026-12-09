@@ -123,7 +123,7 @@ fun GameTestObservation.decisionState(goal: String, image: JsonObject? = null): 
         require(overrides.keys.all { it in variables } && overrides.values.all { it.length <= 200 }) { "unknown_variable" }
         val values = variables + overrides
         parameters.forEach { (key, spec) -> require(spec.accepts(values.getValue(key))) { "parameter_value:$key" } }
-        fun text(s: String) = Regex("\\$\\{([A-Za-z][A-Za-z0-9_]*)}").replace(s) { m -> values[m.groupValues[1]] ?: error("missing_variable") }
+        fun text(s: String) = PLACEHOLDER.replace(s) { m -> values[m.groupValues[1]] ?: error("missing_variable") }
         fun selector(s: GameSelector?) = s?.copy(name = text(s.name), path = text(s.path), text = text(s.text))
         fun check(c: GameCheck) = c.copy(selector = selector(c.selector), expected = text(c.expected), description = text(c.description)).also {
             if (it.kind in setOf(GameCheckKind.GreaterOrEqual, GameCheckKind.LessOrEqual)) require(it.expected.toDoubleOrNull()?.isFinite() == true) { "numeric_expectation_invalid" }
@@ -140,6 +140,7 @@ fun GameTestObservation.decisionState(goal: String, image: JsonObject? = null): 
             }
         }
     }
+    companion object { private val PLACEHOLDER = Regex("\\$\\{([A-Za-z][A-Za-z0-9_]*)\\}") }
 }
 
 @Serializable data class GameProjectKnowledge(val profileId: String, val revision: Long = 1,

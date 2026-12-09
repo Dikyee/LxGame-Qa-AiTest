@@ -37,7 +37,8 @@ class GameLocalRealtimeAutomation(
         var inference: Deferred<CloudIntent>? = null
         val firstUse = mutableMapOf<String, Long>()
         // Only a bounded set of independently taught feedback conditions is followed.
-        val pendingFeedback = linkedMapOf<Long, GameVisualAnchor>()
+        val pendingFeedback = linkedMapOf<Long, GameAnchorMatcher>()
+        val feedbackMatchers = profile.localSkills.mapNotNull { skill -> skill.feedback?.let { skill.id to GameAnchorMatcher(it) } }.toMap()
         var diagnostics = GameObservationDiagnostics()
         var unknownSince: Long? = null
         var activeSkillId: String? = null
@@ -59,7 +60,7 @@ class GameLocalRealtimeAutomation(
                         var last = -1L
                         var lastGood = start
                         var first = true
-                        var signature: Int? = null
+                        var previousFrame: GameObservation? = null
                         var changedAt = start
                         while (isActive) {
                             val iteration = clock()
@@ -82,9 +83,8 @@ class GameLocalRealtimeAutomation(
                                     if ((frame.width > frame.height) != profile.landscape) throw LocalAbort("orientation_mismatch")
                                     last = frame.capturedAtMs; lastGood = clock(); first = false
                                     diagnostics = diagnostics.copy(reason = "frame_available", framesAccepted = diagnostics.framesAccepted + 1)
-                                    val hash = frame.signature()
-                                    if (signature != hash || !moving.get()) changedAt = clock()
-                                    signature = hash
+                                    if (previousFrame?.sameVisualContent(frame) != true || !moving.get()) changedAt = clock()
+                                    previousFrame = frame
                                     if (moving.get() && clock() - changedAt >= maxOf(3000, profile.decisionMs + profile.controlLeaseMs))
                                         throw LocalAbort("stalled")
                                     latest.value = frame
@@ -107,8 +107,8 @@ class GameLocalRealtimeAutomation(
                             observation.pixels?.let { pixels ->
                                 val iterator = pendingFeedback.iterator()
                                 while (iterator.hasNext()) {
-                                    val (seq, anchor) = iterator.next()
-                                    if (anchor.score(pixels) >= anchor.threshold) { trace.feedback(seq, observation.capturedAtMs); iterator.remove() }
+                                    val (seq, matcher) = iterator.next()
+                                    if (matcher.matchScore(pixels) != null) { trace.feedback(seq, observation.capturedAtMs); iterator.remove() }
                                 }
                             }
                             val decisionStarted = clock()
@@ -155,7 +155,7 @@ class GameLocalRealtimeAutomation(
                                     if (answer.values.any { it.applicable?.let { p -> p.isFinite() && p in profile.minProbability..1.0 } != true })
                                         throw LocalAbort("low_applicability")
                                     // Never apply a cloud answer to an changed or aged scene just by re-stamping it.
-                                    if (clock() - intent.frame.capturedAtMs !in 0..200 || intent.frame.signature() != observation.signature()) {
+                                    if (clock() - intent.frame.capturedAtMs !in 0..200 || !intent.frame.sameVisualContent(observation)) {
                                         trace.discarded++
                                         trace.add(GameActionTiming(intent.frame.frameId, ++sequence, "cloud", profileRevision = profile.revision,
                                             capturedAtMs = intent.frame.capturedAtMs, readyAtMs = intent.frame.readyAtMs,
@@ -225,8 +225,8 @@ class GameLocalRealtimeAutomation(
                             moving.set(direction != null || joystick?.stopped == false || camera?.stopped == false)
                             if (steps.size < 20) steps += GameStepResult(local?.skill?.name ?: direction?.name ?: "stop", input.status,
                                 input.eventsSent, input.maxLateMs, input.released, local?.score)
-                            val feedback = local?.skill?.feedback
-                            if (feedback != null && input.inputAtMs != null && observation.pixels?.let { feedback.score(it) < feedback.threshold } == true) {
+                            val feedback = local?.skill?.id?.let { feedbackMatchers[it] }
+                            if (feedback != null && input.inputAtMs != null && observation.pixels?.let { feedback.matchScore(it) == null } == true) {
                                 if (pendingFeedback.size >= 32) pendingFeedback.remove(pendingFeedback.keys.first())
                                 pendingFeedback[sequence] = feedback
                             }

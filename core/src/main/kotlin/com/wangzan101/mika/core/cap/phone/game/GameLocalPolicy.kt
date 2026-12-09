@@ -4,11 +4,17 @@ import kotlinx.serialization.Serializable
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
-/** Immutable, bounded RGB snapshot. Logical dimensions remain in GameObservation. */
-class GamePixels(val width: Int, val height: Int, val rgb: IntArray) {
+/** Owns its pixels. A cached fingerprint is only a rejection hint, never an equality proof. */
+class GamePixels(val width: Int, val height: Int, rgb: IntArray) {
     init { require(width in 2..640 && height in 2..640 && rgb.size == width * height) }
-    fun pixel(x: Int, y: Int) = rgb[y.coerceIn(0, height - 1) * width + x.coerceIn(0, width - 1)]
-    fun signature(): Int = rgb.contentHashCode()
+    private val data = rgb.copyOf()
+    val rgb: IntArray get() = data.copyOf()
+    private val hash by lazy { data.contentHashCode() }
+    fun pixel(x: Int, y: Int) = data[y.coerceIn(0, height - 1) * width + x.coerceIn(0, width - 1)]
+    internal fun pixelAt(index: Int) = data[index]
+    fun signature(): Int = hash
+    fun sameContent(other: GamePixels) = this === other || width == other.width && height == other.height &&
+        signature() == other.signature() && data.contentEquals(other.data)
 }
 
 @Serializable data class GameAxis(val x: Double = 0.0, val y: Double = 0.0) {
@@ -29,33 +35,17 @@ class GamePixels(val width: Int, val height: Int, val rgb: IntArray) {
         val luma = rgb.map { (((it shr 16) and 255) + ((it shr 8) and 255) + (it and 255)) / 3 }
         require(luma.max() - luma.min() >= 24) { "anchor_flat" }
     }
-    fun score(frame: GamePixels): Double {
-        var error = 0L
-        var close = 0
-        rgb.indices.forEach { index ->
-            val x = ((left + (right - left) * (index % SIDE + .5) / SIDE) * (frame.width - 1) / 999).roundToInt()
-            val y = ((top + (bottom - top) * (index / SIDE + .5) / SIDE) * (frame.height - 1) / 999).roundToInt()
-            val actual = frame.pixel(x, y)
-            var largest = 0
-            var shift = 16
-            while (shift >= 0) {
-                val delta = abs(((actual shr shift) and 255) - ((rgb[index] shr shift) and 255))
-                error += delta; largest = maxOf(largest, delta)
-                shift -= 8
-            }
-            if (largest <= 32) close++
-        }
-        // An average alone can hide a small but significant changed part of an anchor.
-        return minOf(1.0 - error / (rgb.size * 3.0 * 255), close.toDouble() / rgb.size)
+    fun score(frame: GamePixels): Double = GameAnchorMatcher(this).score(frame)
+    internal fun offsets(width: Int, height: Int) = IntArray(SIDE * SIDE) { index ->
+        val x = ((left + (right - left) * (index % SIDE + .5) / SIDE) * (width - 1) / 999).roundToInt().coerceIn(0, width - 1)
+        val y = ((top + (bottom - top) * (index / SIDE + .5) / SIDE) * (height - 1) / 999).roundToInt().coerceIn(0, height - 1)
+        y * width + x
     }
     companion object {
         const val SIDE = 16
         fun sample(frame: GamePixels, left: Int, top: Int, right: Int, bottom: Int): List<Int> =
-            (0 until SIDE * SIDE).map { index ->
-                val x = (left + (right - left) * (index % SIDE + .5) / SIDE) * (frame.width - 1) / 999
-                val y = (top + (bottom - top) * (index / SIDE + .5) / SIDE) * (frame.height - 1) / 999
-                frame.pixel(x.roundToInt(), y.roundToInt()) and 0xffffff
-            }
+            GameVisualAnchor(left, top, right, bottom, emptyList()).offsets(frame.width, frame.height)
+                .map { frame.pixelAt(it) and 0xffffff }
     }
 }
 
@@ -84,25 +74,73 @@ data class GameLocalMatch(val skill: GameLocalSkill, val score: Double,
 
 class GameLocalPolicy(private val profile: GameProfile, goal: String) {
     private val goal = normalize(goal)
+    // The profile is a run snapshot. Filter goals once, cache primitive templates and sampling geometry.
+    private val skills = profile.localSkills.filter { it.confirmed && normalize(it.goal) == this.goal }
+        .map { it to GameAnchorMatcher(it.scene) }
     private var previousId: String? = null
     private var previousAt = -1L
     private var count = 0
     private var firstMatchAt: Long? = null
     private var firstFrameId = -1L
     fun match(frame: GameObservation): GameLocalMatch? {
+        if (frame.capturedAtMs < 0 || frame.capturedAtMs <= previousAt) return null
+        previousAt = frame.capturedAtMs
         val pixels = frame.pixels ?: return reset()
-        val candidates = profile.localSkills.filter { it.confirmed && normalize(it.goal) == goal &&
-            it.width == frame.width && it.height == frame.height }.map { GameLocalMatch(it, it.scene.score(pixels)) }
-            .filter { it.score >= it.skill.scene.threshold }.sortedByDescending { it.score }
-        if (candidates.isEmpty() || candidates.size > 1 && candidates[0].score - candidates[1].score < .03) return reset()
-        val best = candidates.first()
-        if (best.skill.id != previousId) {
-            previousId = best.skill.id; count = 0; firstMatchAt = frame.capturedAtMs; firstFrameId = frame.frameId
+        var best: GameLocalSkill? = null
+        var bestScore = -1.0
+        var secondScore = -1.0
+        for ((skill, matcher) in skills) {
+            if (skill.width != frame.width || skill.height != frame.height) continue
+            val score = matcher.matchScore(pixels) ?: continue
+            if (score > bestScore) { secondScore = bestScore; bestScore = score; best = skill }
+            else if (score > secondScore) secondScore = score
         }
-        if (frame.capturedAtMs > previousAt) { count++; previousAt = frame.capturedAtMs }
-        if (frame.capturedAtMs - (firstMatchAt ?: frame.capturedAtMs) >= best.skill.maxRunMs) return reset()
-        return best.copy(onsetFrameId = firstFrameId, onsetCapturedAtMs = firstMatchAt!!).takeIf { count >= profile.localStableFrames }
+        val skill = best ?: return reset()
+        if (secondScore >= 0 && bestScore - secondScore < .03) return reset()
+        if (skill.id != previousId) {
+            previousId = skill.id; count = 0; firstMatchAt = frame.capturedAtMs; firstFrameId = frame.frameId
+        }
+        count = minOf(count + 1, profile.localStableFrames)
+        if (frame.capturedAtMs - firstMatchAt!! >= skill.maxRunMs) return reset()
+        return if (count >= profile.localStableFrames) GameLocalMatch(skill, bestScore, firstFrameId, firstMatchAt!!) else null
     }
     private fun reset(): GameLocalMatch? { previousId = null; count = 0; firstMatchAt = null; return null }
-    companion object { fun normalize(goal: String) = goal.trim().replace(Regex("\\s+"), " ") }
+    companion object {
+        private val whitespace = Regex("\\s+")
+        fun normalize(goal: String) = goal.trim().replace(whitespace, " ")
+    }
+}
+
+/** One bounded geometry cache per anchor. Call from one controller; no growing per-frame maps. */
+internal class GameAnchorMatcher(anchor: GameVisualAnchor) {
+    private val anchor = anchor
+    private val expected = anchor.rgb.toIntArray()
+    private var width = -1
+    private var height = -1
+    private var offsets = IntArray(0)
+    fun score(frame: GamePixels): Double = evaluate(frame, false)!!
+    fun matchScore(frame: GamePixels): Double? = evaluate(frame, true)
+    private fun evaluate(frame: GamePixels, prune: Boolean): Double? {
+        require(expected.size == GameVisualAnchor.SIDE * GameVisualAnchor.SIDE) { "anchor_pixels" }
+        if (width != frame.width || height != frame.height) {
+            offsets = anchor.offsets(frame.width, frame.height); width = frame.width; height = frame.height
+        }
+        var error = 0L
+        var mismatches = 0
+        val denominator = expected.size * 3.0 * 255
+        for (index in expected.indices) {
+            val actual = frame.pixelAt(offsets[index])
+            val target = expected[index]
+            val r = abs(((actual shr 16) and 255) - ((target shr 16) and 255))
+            val g = abs(((actual shr 8) and 255) - ((target shr 8) and 255))
+            val b = abs((actual and 255) - (target and 255))
+            error += r + g + b
+            if (maxOf(r, g, b) > 32) mismatches++
+            // Remaining samples can add only error/mismatches. These bounds never reject a match.
+            if (prune && (1.0 - error / denominator < anchor.threshold ||
+                    (expected.size - mismatches).toDouble() / expected.size < anchor.threshold)) return null
+        }
+        val score = minOf(1.0 - error / denominator, (expected.size - mismatches).toDouble() / expected.size)
+        return score.takeIf { !prune || it >= anchor.threshold }
+    }
 }

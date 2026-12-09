@@ -402,6 +402,7 @@ fun ChatDrawer(
     onNew: () -> Unit,
     onScreens: () -> Unit = {},
     onSettings: () -> Unit,
+    onGames: (() -> Unit)? = null,
     onOpen: (DrawerConversation) -> Unit,
     onAbout: () -> Unit = {},
     /** 有新版本:「关于 Mika」带小红点。 */
@@ -628,6 +629,10 @@ fun ChatDrawer(
         if (selecting) {
             SelectBar(selectedCount, allSelected, onSelectAll, archivedView, onArchiveSelected, onUnarchiveSelected, onDeleteSelected)
         } else {
+            onGames?.let { open ->
+                NavEntry(MikaIcons.Phone, stringResource(R.string.game_title),
+                    Modifier.fillMaxWidth().testTag("drawer-games"), onClick = open)
+            }
             // 设置固定在侧栏最底下靠左;有新版时右边才出现「更新」带红点,点它进「关于 Mika」
             Row(
                 Modifier.fillMaxWidth().drawBehind { drawLine(c.hair, Offset(0f, 0f), Offset(size.width, 0f), 0.5.dp.toPx()) }
@@ -1249,6 +1254,7 @@ fun ChatWithDrawer(
     search: ConversationSearch? = null,
     onScreens: () -> Unit = {},
     onSettings: () -> Unit,
+    onGames: (() -> Unit)? = null,
     onAbout: () -> Unit = {},
     /** 有新版本:侧栏「关于 Mika」带小红点。 */
     updateAvailable: Boolean = false,
@@ -1565,6 +1571,7 @@ fun ChatWithDrawer(
                     onSearchFilterChange = { searchFilter = it },
                     onNew = { close { vm.newConversation(); onRegularChat() } },
                     onSettings = { leave(onSettings) },
+                    onGames = onGames?.let { open -> { leave(open) } },
                     onScreens = { leave(onScreens) },
                     onAbout = { leave(onAbout) },
                     aboutDot = updateAvailable,

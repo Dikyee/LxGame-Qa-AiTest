@@ -73,7 +73,6 @@ object GameControlRunner {
         var from = profile.joystick
         var destination = profile.joystick
         var blendAt = start
-        var direction: GameDirection? = null
         var axis: GameAxis? = null
         var camera: GameAxis? = null
         var cameraX = profile.camera?.x?.toDouble() ?: 0.0
@@ -138,7 +137,7 @@ object GameControlRunner {
                     val wanted = command.joystick ?: command.direction?.let { GameAxis(it.dx, it.dy) }
                     if (wanted == null || wanted.stopped) {
                         active[0]?.let { emit(0, GameTouch.Up, it) }
-                        direction = null; axis = null
+                        axis = null
                     } else if (axis != wanted) {
                         if (0 !in active && !emit(0, GameTouch.Down, profile.joystick)) return@let
                         from = active.getValue(0)
@@ -147,7 +146,6 @@ object GameControlRunner {
                             (profile.joystick.y + wanted.y * r * 999 / (height - 1)).roundToInt())
                         if (runCatching { destination.validate() }.isFailure) { status = "invalid_axis"; return@let }
                         blendAt = now
-                        direction = command.direction
                         axis = wanted
                     }
                     camera = command.camera?.takeUnless { it.stopped }

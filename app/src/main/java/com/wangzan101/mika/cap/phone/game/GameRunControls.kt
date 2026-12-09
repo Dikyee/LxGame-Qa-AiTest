@@ -20,7 +20,8 @@ object GameRunControls {
     }
     fun stopAll() {
         val callbacks = synchronized(this) { latch.value = true; stops.values.toList() }
-        callbacks.forEach { it() }
+        // One broken run must not prevent the other registered controls from releasing their touches.
+        callbacks.forEach { runCatching { it() } }
     }
     /** Only an explicit Settings action re-arms game control; models cannot clear the stop latch. */
     @Synchronized fun resume(): Boolean {

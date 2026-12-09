@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ 077958bae629 -->
+<!-- translated-from: README.md @ bc8ca1188ddf -->
 
 <p align="center"><img src="../media/lxgameqa-icon.png" alt="LxGameQA" width="96" /></p>
 
@@ -8,7 +8,7 @@ Asistente de automatización con IA para Android basado en [Mika](https://github
 
 [English](../../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Türkçe](README.tr.md)
 
-La versión **0.1.57** añade trazas de rendimiento, observación RGB por fotogramas, habilidades visuales guardadas y confirmadas por una persona, y control continuo asíncrono de joystick, botones y cámara. Las escenas conocidas coincidentes no requieren Jev; las desconocidas liberan la entrada. El objetivo P95 inferior a 200ms aún necesita validación en dispositivo y con evidencia visual independiente. Consulte [configuración y límites](../LXGAMEQA_LOCAL_REALTIME.md).
+La versión **0.1.58** añade coincidencia visual local compilada, fotogramas inmutables, protección contra decisiones caducadas, acceso directo a la automatización de juegos y pruebas de propiedades reproducibles. Algunas operaciones de escritorio superan 100×; no se ha demostrado esa mejora para toda la app, el P95 en juegos, eliminar la mitad del código ni una prueba universal. Consulte [mediciones y alcance](../LXGAMEQA_ASSURANCE.md) y [configuración local](../LXGAMEQA_LOCAL_REALTIME.md).
 
 ## Descripción
 

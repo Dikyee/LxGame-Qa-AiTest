@@ -20,6 +20,9 @@ import org.junit.Test
 import java.io.File
 import java.io.IOException
 import java.nio.file.Files
+import java.net.InetAddress
+import java.util.concurrent.TimeUnit
+import okhttp3.mockwebserver.RecordedRequest
 import javax.net.SocketFactory
 
 /** 设了网络代理时更新包由 Mika 自己经代理下:请求确实发给代理,下完整才留下文件,出错不留半截。 */
@@ -27,10 +30,15 @@ class ProxiedApkDownloadTest {
     private lateinit var proxy: MockWebServer
     private val dir: File = Files.createTempDirectory("apk").toFile()
 
-    @Before fun setUp() { proxy = MockWebServer().also { it.start() } }
+    @Before fun setUp() { proxy = MockWebServer().also { it.start(InetAddress.getByName("127.0.0.1"), 0) } }
     @After fun tearDown() { proxy.shutdown() }
 
-    private fun client() = NetProxy { "http://${proxy.hostName}:${proxy.port}" }.client()
+    private fun localUrl(server: MockWebServer, path: String) =
+        server.url(path).newBuilder().host("127.0.0.1").build()
+    private fun awaitRequest(server: MockWebServer): RecordedRequest =
+        server.takeRequest(2, TimeUnit.SECONDS) ?: error("Synthetic server received no request within 2 seconds")
+
+    private fun client() = NetProxy { "http://127.0.0.1:${proxy.port}" }.client()
 
     @Test fun downloadsThroughTheProxyWithProgress() = runTest {
         val body = ByteArray(200_000) { (it % 251).toByte() }
@@ -39,7 +47,7 @@ class ProxiedApkDownloadTest {
         val seen = mutableListOf<Pair<Long, Long>>()
         ProxiedApkDownload.fetch(client(), "http://releases.example.test/mika.apk", target) { done, total -> seen += done to total }
         assertTrue(target.readBytes().contentEquals(body))
-        assertEquals("GET http://releases.example.test/mika.apk HTTP/1.1", proxy.takeRequest().requestLine)
+        assertEquals("GET http://releases.example.test/mika.apk HTTP/1.1", awaitRequest(proxy).requestLine)
         assertEquals(body.size.toLong() to body.size.toLong(), seen.last())
         assertFalse(File(dir, "update.apk.part").exists())
     }
@@ -57,50 +65,50 @@ class ProxiedApkDownloadTest {
     }
 
     @Test fun wifiRoutesRedirectsByEachTargetHost() = runTest {
-        val local = MockWebServer().also { it.start() }
+        val local = MockWebServer().also { it.start(InetAddress.getByName("127.0.0.1"), 0) }
         try {
             val http = ProxiedApkDownload.wifiBoundClient(client(), SocketFactory.getDefault(), Dns.SYSTEM)
-            proxy.enqueue(MockResponse().setResponseCode(302).setHeader("Location", local.url("/local")))
+            proxy.enqueue(MockResponse().setResponseCode(302).setHeader("Location", localUrl(local, "/local")))
             local.enqueue(MockResponse().setResponseCode(302).setHeader("Location", "http://remote.test/final"))
             proxy.enqueue(MockResponse().setBody("good"))
             val target = File(dir, "redirect.apk")
             ProxiedApkDownload.fetch(http, "http://remote.test/start", target) { _, _ -> }
             assertEquals("good", target.readText())
-            assertEquals("GET http://remote.test/start HTTP/1.1", proxy.takeRequest().requestLine)
-            assertEquals("/local", local.takeRequest().path)
-            assertEquals("GET http://remote.test/final HTTP/1.1", proxy.takeRequest().requestLine)
+            assertEquals("GET http://remote.test/start HTTP/1.1", awaitRequest(proxy).requestLine)
+            assertEquals("/local", awaitRequest(local).path)
+            assertEquals("GET http://remote.test/final HTTP/1.1", awaitRequest(proxy).requestLine)
         } finally {
             local.shutdown()
         }
     }
 
     @Test fun wifiSocksFailureFallsBackToLocalSource() = runTest {
-        val local = MockWebServer().also { it.start() }
+        val local = MockWebServer().also { it.start(InetAddress.getByName("127.0.0.1"), 0) }
         try {
             val socks = NetProxy { "socks5://127.0.0.1:1080" }.client()
             val http = ProxiedApkDownload.wifiBoundClient(socks, SocketFactory.getDefault(), Dns.SYSTEM)
             local.enqueue(MockResponse().setBody("good"))
             val target = File(dir, "socks-fallback.apk")
             val download = ProxiedApkDownload(http, this)
-            download.start(listOf("http://remote.test/apk", local.url("/apk").toString()), target)
+            download.start(listOf("http://remote.test/apk", localUrl(local, "/apk").toString()), target)
             advanceUntilIdle()
             assertEquals(DownloadPhase.Ready, download.state(target).phase)
             assertEquals("good", target.readText())
-            assertEquals("/apk", local.takeRequest().path)
+            assertEquals("/apk", awaitRequest(local).path)
         } finally {
             local.shutdown()
         }
     }
 
     @Test fun wifiRejectsSocksOnRedirect() = runTest {
-        val local = MockWebServer().also { it.start() }
+        val local = MockWebServer().also { it.start(InetAddress.getByName("127.0.0.1"), 0) }
         try {
             val socks = NetProxy { "socks5://127.0.0.1:1080" }.client()
             val http = ProxiedApkDownload.wifiBoundClient(socks, SocketFactory.getDefault(), Dns.SYSTEM)
             local.enqueue(MockResponse().setResponseCode(302).setHeader("Location", "http://remote.test/apk"))
             val target = File(dir, "socks-redirect.apk")
             try {
-                ProxiedApkDownload.fetch(http, local.url("/start").toString(), target) { _, _ -> }
+                ProxiedApkDownload.fetch(http, localUrl(local, "/start").toString(), target) { _, _ -> }
                 fail("expected SOCKS to be rejected")
             } catch (e: IllegalStateException) {
                 assertTrue(e.message.orEmpty().contains("SOCKS"))

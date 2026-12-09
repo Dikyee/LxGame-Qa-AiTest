@@ -91,6 +91,7 @@ val chatgptSignInCheck by tasks.registering(JavaExec::class) {
 }
 
 tasks.test {
+    providers.gradleProperty("propertySeed").orNull?.let { systemProperty("lxgameqa.propertySeed", it) }
     // 跨语言 CLI 契约由 cliTest 显式运行;纯 JVM 测试不要求电脑安装 Python。
     exclude("**/RemoteCliContractTest*")
     // 真网关跨语言测试显式运行,普通 JVM 测试不要求安装 Go。
@@ -115,6 +116,21 @@ tasks.test {
         systemProperty("mika.updateSnapshots", "true")
         outputs.upToDateWhen { false }
     }
+}
+
+// Desktop microbenchmarks, isolated from production/test artifacts. These are not Android latency claims.
+val gamePerformance by sourceSets.creating {
+    compileClasspath += sourceSets.main.get().output
+    runtimeClasspath += sourceSets.main.get().output
+}
+configurations[gamePerformance.implementationConfigurationName].extendsFrom(configurations.implementation.get())
+tasks.register<JavaExec>("gamePerformanceCheck") {
+    group = "verification"
+    description = "Compare local game hot paths against frozen 9ddfa3ea algorithms; emits desktop-only JSON"
+    classpath = gamePerformance.runtimeClasspath
+    mainClass.set("com.wangzan101.mika.core.cap.phone.game.GameHotPathBenchmarkKt")
+    args(providers.gradleProperty("benchmarkOutput").getOrElse(layout.buildDirectory.file("game-performance.json").get().asFile.absolutePath))
+    outputs.upToDateWhen { false }
 }
 
 val relayGatewayBinary = tasks.register<Exec>("relayGatewayBinary") {

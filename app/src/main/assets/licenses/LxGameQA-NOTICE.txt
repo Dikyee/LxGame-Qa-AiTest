@@ -42,3 +42,12 @@ Modifications dated 2026-11-30 (LxGameQA 0.1.54):
   guarded screenshots, command expiry and cancellation release safeguards.
 - Preserved existing application identity, recordings, hidden settings,
   licensing, original copyrights and disabled upstream application updates.
+
+Modifications dated 2026-12-09 (LxGameQA 0.1.58):
+- Compiled local visual matching, bounded early rejection and indexed timing.
+- Immutable RGB/PNG frames, full-content identity and strict frame sequence gates.
+- Compiler-generated Shizuku forwarding with preserved Binder security/lifecycle.
+- Independent manual-stop callbacks and Android-compatible case parameter regex.
+- Direct game workspace access and reproducible property/model/benchmark checks.
+- Preserved general automation, memory, recordings, protocols, saved data,
+  user artwork, original and third-party attribution and upstream-update block.

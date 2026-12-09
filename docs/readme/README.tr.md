@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ 077958bae629 -->
+<!-- translated-from: README.md @ bc8ca1188ddf -->
 
 <p align="center"><img src="../media/lxgameqa-icon.png" alt="LxGameQA" width="96" /></p>
 
@@ -8,7 +8,7 @@
 
 [English](../../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Türkçe](README.tr.md)
 
-**0.1.57** sürümü performans izleri, kare tabanlı RGB gözlem, insan tarafından onaylanmış kalıcı görsel beceriler ve eşzamansız sürekli joystick, düğme ve kamera kontrolü ekler. Eşleşen tanıdık sahnelerde Jev isteği gerekmez; bilinmeyen sahnelerde giriş bırakılır. 200ms altındaki P95 hedefi cihazda ve bağımsız görsel geri bildirimle doğrulanmalıdır. [Kurulum ve sınırlar](../LXGAMEQA_LOCAL_REALTIME.md).
+**0.1.58** derlenmiş yerel görsel eşleştirme, değişmez kareler, eski karar koruması, oyun otomasyonu kısayolu ve yeniden üretilebilir özellik testleri ekler. Bazı masaüstü işlemleri 100 katı aşar; tüm uygulama, gerçek oyun P95, kodun yarısının silinmesi ve sınırsız ispat doğrulanmamıştır. [Ölçümler ve kapsam](../LXGAMEQA_ASSURANCE.md) ile [yerel kontrol ayarları](../LXGAMEQA_LOCAL_REALTIME.md) sayfalarına bakın.
 
 ## Genel bakış
 

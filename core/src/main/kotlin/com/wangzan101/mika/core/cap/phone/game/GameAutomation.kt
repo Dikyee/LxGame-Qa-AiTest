@@ -15,8 +15,18 @@ class GameObservation(val width: Int, val height: Int, val capturedAtMs: Long, p
                       val pixels: GamePixels? = null, val frameId: Long = capturedAtMs,
                       val readyAtMs: Long = capturedAtMs, encoder: (() -> ByteArray)? = null) {
     /** Encoding occurs only if a remote/legacy consumer actually asks for an image. */
-    val png: ByteArray by lazy { if (png.isNotEmpty()) png else encoder?.invoke() ?: byteArrayOf() }
-    fun signature() = pixels?.signature() ?: png.contentHashCode()
+    private val suppliedPng = png.copyOf()
+    private val encodedPng: ByteArray by lazy { if (suppliedPng.isNotEmpty()) suppliedPng else encoder?.invoke()?.copyOf() ?: byteArrayOf() }
+    val png: ByteArray get() = encodedPng.copyOf()
+    private val pngHash by lazy { encodedPng.contentHashCode() }
+    fun signature() = pixels?.signature() ?: pngHash
+    fun sameVisualContent(other: GameObservation): Boolean {
+        if (this === other) return true
+        if (width != other.width || height != other.height) return false
+        return if (pixels != null && other.pixels != null) pixels.sameContent(other.pixels)
+        else if (pixels == null && other.pixels == null) signature() == other.signature() && encodedPng.contentEquals(other.encodedPng)
+        else false
+    }
 }
 
 @Serializable data class GameObservationDiagnostics(
@@ -115,7 +125,7 @@ class GameAutomation(
             val decision = if (adaptive && profile.useJev) model() else null
             if (adaptive && decision == null) return result("jev_unavailable")
             val bounded = withTimeoutOrNull(request.budgetMs.toLong()) {
-                var previousFrame: Int? = null
+                var previousFrame: GameObservation? = null
                 var unchanged = 0
                 repeat(if (adaptive) request.steps else request.repeats) { index ->
                     currentCoroutineContext().ensureActive()
@@ -128,9 +138,8 @@ class GameAutomation(
                     previousCapturedAt = observation.capturedAtMs
                     if ((observation.width > observation.height) != profile.landscape) return@withTimeoutOrNull result("orientation_mismatch")
                     if (clock() - observation.capturedAtMs !in 0..350) return@withTimeoutOrNull result("stale_frame")
-                    val signature = observation.png.contentHashCode()
-                    unchanged = if (previousFrame == signature) unchanged + 1 else 0
-                    previousFrame = signature
+                    unchanged = if (previousFrame?.sameVisualContent(observation) == true) unchanged + 1 else 0
+                    previousFrame = observation
                     if (adaptive && unchanged >= 3) return@withTimeoutOrNull result("stalled")
                     var probability: Double? = null
                     val selected = if (adaptive) {

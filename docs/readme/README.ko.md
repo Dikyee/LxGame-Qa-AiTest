@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ 077958bae629 -->
+<!-- translated-from: README.md @ bc8ca1188ddf -->
 
 <p align="center"><img src="../media/lxgameqa-icon.png" alt="LxGameQA" width="96" /></p>
 
@@ -8,7 +8,7 @@
 
 [English](../../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Türkçe](README.tr.md)
 
-**0.1.57**은 처리 시간 추적, 프레임 기반 RGB 관찰, 사람이 확인하고 저장한 시각 스킬, 비동기 연속 조이스틱·버튼·카메라 제어를 추가합니다. 익숙한 장면이 일치하면 Jev 요청 없이 실행하며, 알 수 없는 장면에서는 입력을 해제합니다. P95 200ms 미만 목표는 실제 기기와 독립적인 화면 피드백으로 검증해야 합니다. [설정과 제한](../LXGAMEQA_LOCAL_REALTIME.md)을 참고하세요.
+**0.1.58**은 컴파일된 로컬 시각 매칭, 불변 프레임 및 오래된 결정 차단, 사이드바의 게임 자동화 바로가기, 재현 가능한 속성 테스트를 추가합니다. 특정 데스크톱 연산은 100배 이상 빠르지만 전체 앱, 실제 게임 P95, 코드 절반 삭제, 무한 범위 증명은 확인되지 않았습니다. [측정과 검증 범위](../LXGAMEQA_ASSURANCE.md) 및 [로컬 제어 설정](../LXGAMEQA_LOCAL_REALTIME.md)을 참고하세요.
 
 ## 개요
 

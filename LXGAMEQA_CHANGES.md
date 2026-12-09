@@ -3,6 +3,32 @@
 Based on Mika main at commit `55f9d837e23c8aa8f0daf6d08228d0c7eb08db8d`.
 Original version: 0.1.49, version code 50. Changes dated 2026-11-20.
 
+## Local game performance and assurance (2026-12-09)
+
+- Version 0.1.58 / versionCode 59 starts from clean commit
+  `9ddfa3eaf66ca59ff012afd82adf49a0387983c2` on `lxgameqa-branding`.
+- Compile local visual templates once per run, cache sampling geometry,
+  prune provably nonmatching templates and choose the two highest scores in
+  one pass. Preserve thresholds, scope, confirmation and ambiguity handling.
+- Reuse feedback matchers and index timing samples. Own RGB/PNG snapshots,
+  cache fingerprints and require full content equality after a matching hash.
+- Reject duplicate/out-of-order local frames; isolate failing manual-stop
+  callbacks; escape and cache the saved-case parameter regex for Android.
+- Replace 201 handwritten Shizuku forwarding lines with compiler-generated
+  delegation, retaining UID checks, wrapper Binder, reflection constructors,
+  destroy transactions and pipe cleanup. Existing AIDL numbers stay unchanged.
+- Add direct Game automation access in the chat drawer, generated properties,
+  a finite mailbox model check and a non-shipping desktop benchmark source set.
+- Inventory 242 fix-like historical commits, with explicit unmapped coverage;
+  document proofs, counterexamples, benchmark scope and unresolved assumptions
+  in [the assurance guide](docs/LXGAMEQA_ASSURANCE.md).
+- Specific desktop matching operations improve about 6–240 times; first-frame
+  defensive copying adds cost. No whole-app 100-times, 50-percent repository
+  deletion, universal-proof or device P95 claim is made.
+- Keep general tasks, persistent memory, recordings, saved tests, Poco/Jev,
+  app/protocol/storage identity, user artwork, hidden settings, upstream-update
+  blocking, original copyright and third-party attribution.
+
 ## Changes
 
 - 0.1.57 (2026-12-09): added bounded correlated timing reports with producer frame IDs, action sequences,
