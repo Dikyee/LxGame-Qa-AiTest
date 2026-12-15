@@ -31,6 +31,18 @@ Original version: 0.1.49, version code 50. Changes dated 2026-11-20.
 
 ## Changes
 
+### 0.1.59-files 修改说明（2026-12-15）
+
+- 在 AndroidManifest.xml 中声明所有文件访问权限 `MANAGE_EXTERNAL_STORAGE`。
+- 在“设置 > 高级”增加所有文件访问入口，支持中文和英文；Android 11 及以上显示。
+- 点击入口打开系统授权页面，返回应用时刷新实际授权状态；系统页面不可用时显示提示。
+- 版本号更新为 `0.1.59-files`，versionCode 更新为 60。
+- 增加真机测试，验证安装包权限声明及公共 Download 目录中文件的写入、读取和删除。
+- 验证结果：Debug 构建通过、12 项 ManifestProvidersTest 通过、1 项小米 14 真机测试通过；
+  手动验证授权开启和关闭后，应用状态均正确刷新。
+- 真机使用并存包 `com.wangzan101.mika.dev` 验证，原版应用保留；原签名不可用，
+  当前本地签名安装包不能直接覆盖手机上的原版应用。
+
 - 0.1.59-files (2026-12-15): added optional all-files access in Settings > Advanced
   on Android 11 and later, with Chinese/English labels and status refreshed on return.
   The entry opens Android special app access settings; the user must enable it there.
