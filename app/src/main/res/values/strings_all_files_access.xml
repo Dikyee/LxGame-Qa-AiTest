@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="all_files_access_group">File permissions</string>
+    <string name="all_files_access_title">All files access</string>
+    <string name="all_files_access_description">Allow access to shared storage files. Other apps’ private directories remain protected. Tap to manage access in system settings.</string>
+    <string name="all_files_access_granted">Allowed</string>
+    <string name="all_files_access_not_granted">Not allowed</string>
+    <string name="all_files_access_unavailable">This device cannot open the authorization page. Search for “All files access” in system settings.</string>
+</resources>

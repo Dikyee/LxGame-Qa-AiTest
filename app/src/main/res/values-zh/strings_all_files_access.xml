@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="all_files_access_group">文件权限</string>
+    <string name="all_files_access_title">所有文件访问</string>
+    <string name="all_files_access_description">允许访问公共存储空间的文件，其他应用的私有目录仍受保护。点击前往系统设置管理授权。</string>
+    <string name="all_files_access_granted">已允许</string>
+    <string name="all_files_access_not_granted">未允许</string>
+    <string name="all_files_access_unavailable">此设备无法打开授权页面，请在系统设置中搜索“所有文件访问”。</string>
+</resources>

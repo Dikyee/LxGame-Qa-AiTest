@@ -31,6 +31,13 @@ Original version: 0.1.49, version code 50. Changes dated 2026-11-20.
 
 ## Changes
 
+- 0.1.59-files (2026-12-15): added optional all-files access in Settings > Advanced
+  on Android 11 and later, with Chinese/English labels and status refreshed on return.
+  The entry opens Android special app access settings; the user must enable it there.
+  Added the manifest declaration and a device test for shared Download file access.
+  Validated debug builds, 12 ManifestProvidersTest checks and one Xiaomi 14 device test;
+  manually verified both enabled and disabled status after returning from settings.
+
 - 0.1.57 (2026-12-09): added bounded correlated timing reports with producer frame IDs, action sequences,
   profile revisions and frame/decision/queue/consumption/input times plus optional independent visual feedback.
   Missing evidence stays null; first-scene timing includes consecutive-frame confirmation. Added demand-driven

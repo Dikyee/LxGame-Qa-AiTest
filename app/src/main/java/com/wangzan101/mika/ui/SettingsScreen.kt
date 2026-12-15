@@ -589,6 +589,7 @@ fun AdvancedSettingsContent(
     onQuit: () -> Unit = {},
 ) {
     PageScaffold(stringResource(R.string.settings_advanced), onBack) {
+        AllFilesAccessSection()
         val sandboxRow = sandbox?.takeIf { it !is SandboxStatus.Unsupported }
         if (computerAccess != null || mcpServersCount != null || pluginsCount != null || showRoot) {
             GroupLabel(stringResource(R.string.settings_extensions))
